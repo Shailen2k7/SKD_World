@@ -44,7 +44,7 @@
 .faces span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;border:3px solid #fff;margin-left:-12px;font-size:15px}
 .faces span:first-child{margin-left:0;background:#EE8A2E}.faces span:nth-child(2){background:#7FB08E}.faces span:nth-child(3){background:#C8963E}.faces span:nth-child(4){background:#5B8FB0}
 .faces .more{background:var(--ink)!important;font-size:12px;width:52px;border-radius:26px}
-.trust-nums{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust-nums{display:grid;grid-template-columns:repeat(3,1fr)}
 .trust-nums div{padding:0 24px;border-left:1px solid var(--line)}
 .trust-nums div:first-child{border-left:0;padding-left:0}
 .trust-nums b{display:block;font-size:32px;font-weight:800;letter-spacing:-.04em;line-height:1}
@@ -172,9 +172,10 @@
   .finder-wrap{margin-top:-72px}
   .finder-tabs button{flex:1;padding:0 8px;font-size:14px}
   .finder-row{grid-template-columns:1fr}
-  .trust-nums{grid-template-columns:1fr 1fr;gap:22px 0}
-  .trust-nums div:nth-child(3){border-left:0;padding-left:0}
-  .trust-nums b{font-size:32px}
+  .trust-nums{grid-template-columns:repeat(3,1fr);gap:0}
+  .trust-nums div{padding:0 12px}
+  .trust-nums b{font-size:26px}
+  .trust-nums span{font-size:13.5px}
   .trust-rating{flex-direction:column;align-items:flex-start;gap:12px}
   .finder-tabs button{line-height:1.2}
   .cor{height:540px;border-radius:24px}
@@ -277,7 +278,6 @@
     <div class="trust-nums reveal">
       <div><b>15+</b><span>years on the expressway</span></div>
       <div><b>5,000+</b><span>clients helped</span></div>
-      <div><b>100+</b><span>YEIDA plot deals</span></div>
       <div><b>21.16</b><span>acres in Dholera</span></div>
     </div>
   </div>
