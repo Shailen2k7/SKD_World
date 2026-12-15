@@ -451,3 +451,51 @@ select:focus{outline:none;border-color:var(--saffron)}
   .page-hero.glass .wrap{padding-bottom:72px}
   .home-hero .hero-content{padding-bottom:100px}
 }
+
+/* ---------- legal pages ---------- */
+.lg-hero{background:var(--cream);padding:128px 0 34px;border-bottom:1px solid var(--line)}
+.lg-crumbs{font-size:14px;color:var(--ink-3);margin-bottom:14px}
+.lg-crumbs a:hover{color:var(--ink);text-decoration:underline}
+.lg-hero h1{font-size:clamp(28px,3vw,40px);color:var(--ink);letter-spacing:-.02em}
+.lg-updated{margin-top:10px;color:var(--ink-3);font-size:14.5px}
+.lg-switch{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.lg-switch a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600;color:var(--ink-2);transition:border-color .2s,color .2s}
+.lg-switch a:hover{border-color:var(--saffron);color:var(--ink)}
+.lg-switch a[aria-current="page"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.lg-body{padding:48px 0 88px}
+.lg-grid{display:grid;grid-template-columns:240px minmax(0,760px);gap:56px;align-items:start}
+.lg-toc{position:sticky;top:100px;font-size:14px}
+.lg-toc p{font-weight:700;color:var(--ink);margin-bottom:10px}
+.lg-toc ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.lg-toc li a{display:block;padding:6px 0 6px 14px;margin-left:-2px;border-left:2px solid transparent;color:var(--ink-3);line-height:1.35}
+.lg-toc li a:hover{color:var(--ink);border-left-color:var(--saffron)}
+.lg-doc{min-width:0;font-size:16px;line-height:1.75;color:var(--ink-2)}
+.lg-intro{font-size:17px;color:var(--ink);padding-bottom:26px;border-bottom:1px solid var(--line)}
+.lg-sec{padding-top:30px;scroll-margin-top:96px}
+.lg-doc h2{font-size:21px;line-height:1.3;color:var(--ink);margin-bottom:10px;letter-spacing:-.01em}
+.lg-doc h3{font-size:16.5px;color:var(--ink);margin:18px 0 6px}
+.lg-doc p+p{margin-top:12px}
+.lg-doc ul{margin:10px 0 0;padding-left:22px}
+.lg-doc li{margin:6px 0}
+.lg-doc ul+p{margin-top:12px}
+.lg-doc a{color:var(--saffron-d);text-decoration:underline;text-underline-offset:2px}
+.lg-doc strong{color:var(--ink)}
+.lg-note{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--peach,#FDF0E3);border:1px solid #F3D3B4;color:var(--ink)}
+.lg-contact{margin-top:14px;padding:18px 20px;border-radius:16px;background:var(--cream);border:1px solid var(--line)}
+.lg-contact p+p{margin-top:10px}
+.lg-table{overflow-x:auto;margin-top:10px;border:1px solid var(--line);border-radius:14px}
+.lg-table table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.5}
+.lg-table th,.lg-table td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.lg-table th{background:var(--cream);color:var(--ink);font-weight:700;white-space:nowrap}
+.lg-table tr:last-child td{border-bottom:0}
+.lg-table td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+@media (max-width:900px){
+  .lg-grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .lg-toc{display:none}
+  .lg-hero{padding:108px 0 26px}
+  .lg-body{padding:28px 0 64px}
+  .lg-table table{min-width:560px}
+}
+/* small consent line under enquiry forms */
+.form-consent{margin-top:12px;font-size:13px;line-height:1.5;color:var(--ink-3)}
+.form-consent a{color:inherit;text-decoration:underline;text-underline-offset:2px}

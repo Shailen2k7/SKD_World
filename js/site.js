@@ -98,8 +98,18 @@
     form.appendChild(i);
   }
 
+  function addConsent(form) {
+    if (form.querySelector('.form-consent')) return;
+    var c = document.createElement('p');
+    c.className = 'form-consent';
+    c.innerHTML = 'By sending this, you agree that SKD Group may call or WhatsApp you about your enquiry. See our <a href="privacy.html">Privacy Policy</a>.';
+    var btn = form.querySelector('[type="submit"]');
+    if (btn && btn.parentNode === form) btn.insertAdjacentElement('afterend', c); else form.appendChild(c);
+  }
+
   function handleForm(form, kind, intro) {
     addTrap(form);
+    addConsent(form);
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var btn = form.querySelector('[type="submit"]');
