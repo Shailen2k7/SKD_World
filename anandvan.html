@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKD Anandvan · SKD Group</title>
+<meta name="description" content="SKD Anandvan: a 21.16-acre gated plotted township at Anandpur, Dholera, 0.93 km from the Ahmedabad–Dholera Expressway. 473 plots of 200, 250 and 300+ sq yd with clubhouse, pool, temple and gardens.">
+<link rel="icon" href="assets/brand/skd-emblem.png">
+<link rel="stylesheet" href="css/site.css?v=6">
+<style>
+/* page: SKD Anandvan */
+.av-hero{width:100%;height:min(49.5vw,92vh);min-height:520px}
+.av-hero::after{background:linear-gradient(180deg,rgba(10,16,20,.5) 0%,rgba(10,16,20,0) 16%)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.welcome{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.welcome .tall-media{min-height:0;height:auto;aspect-ratio:3/2}
+.welcome>div:last-child{display:flex;flex-direction:column;justify-content:center}
+.welcome p.body{font-size:17px;color:var(--ink-2);margin:18px 0 0;line-height:1.7}
+.trust-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.trust-chips span{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--sage-ink);background:var(--sage);border-radius:999px;padding:8px 14px}
+.trust-chips span::before{content:"";width:14px;height:8px;border-left:2.2px solid currentColor;border-bottom:2.2px solid currentColor;transform:rotate(-45deg) translateY(-2px)}
+.plan-card{position:relative;border-radius:28px;overflow:hidden;background:#FBFAF6;border:1px solid var(--line);box-shadow:var(--shadow);display:block}
+.plan-card img{width:100%;display:block;transition:transform .6s}
+.plan-card:hover img{transform:scale(1.02)}
+.plan-card .zoom{position:absolute;right:18px;bottom:18px;display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-size:14px;font-weight:700;padding:10px 16px;border-radius:999px}
+.plan-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.plan-facts div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.plan-facts b{display:block;font-size:24px;font-weight:800;letter-spacing:-.03em}
+.plan-facts span{display:block;font-size:14px;color:var(--ink-3);margin-top:4px}
+.plan-note{font-size:13.5px;color:var(--ink-3);margin-top:14px}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.size-card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.size-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.size-card.hl{border:2px solid var(--sage-ink)}
+.size-card .top{display:flex;justify-content:space-between;align-items:center}
+.size-card .big{font-size:52px;font-weight:800;letter-spacing:-.05em;line-height:1;margin-top:20px}
+.size-card .big small{font-size:17px;font-weight:600;letter-spacing:0;color:var(--ink-3);margin-left:6px}
+.size-card ul{list-style:none;padding:0;margin:22px 0 24px;border-top:1px solid var(--line)}
+.size-card li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+.size-card li b{color:var(--ink);text-align:right}
+.size-card .price{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto}
+.size-card .price small{display:block;font-size:13px;color:var(--ink-3)}
+.size-card .price b{font-size:18px;white-space:nowrap}
+.size-note{display:flex;gap:14px;align-items:center;margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px;font-size:15px;color:var(--ink-2)}
+.size-note b{color:var(--ink)}
+.life{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:16px}
+.scene{position:relative;border-radius:22px;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;padding:18px}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s}
+.scene:hover img{transform:scale(1.05)}
+.scene::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,12,16,.7) 0%,rgba(8,12,16,0) 50%)}
+.scene b{color:#fff;font-size:17px}
+.scene.big{grid-column:span 2;grid-row:span 2;padding:26px}
+.scene.big b{font-size:24px}
+.scene.wide{grid-column:span 2}
+.amen{display:grid;grid-template-columns:repeat(8,1fr);gap:16px;margin-top:48px}
+.amen figure{margin:0;text-align:center}
+.amen img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 10px 26px rgba(20,30,36,.1);transition:transform .3s}
+.amen figure:hover img{transform:translateY(-4px)}
+.amen figcaption{font-size:14px;font-weight:600;margin-top:10px}
+.papers{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pgrid div{background:#fff;border:1px solid rgba(47,74,55,.14);border-radius:20px;padding:22px}
+.pgrid .bi{background:var(--sage);color:var(--sage-ink)}
+.pgrid b{display:block;font-size:17px;margin-top:14px}
+.pgrid span{display:block;font-size:14.5px;color:var(--ink-2);margin-top:4px}
+.dtable{background:#fff;border-radius:24px;border:1px solid rgba(47,74,55,.14);padding:8px 26px}
+.dtable div{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);font-size:15.5px;color:var(--ink-2)}
+.dtable div:last-child{border-bottom:0}
+.dtable b{color:var(--ink);text-align:right}
+.near{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ncard{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.ncard:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.ncard .ni{position:relative;aspect-ratio:16/9;overflow:hidden}
+.ncard .ni img{width:100%;height:100%;object-fit:cover}
+.ncard .ni .km{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.95);font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px}
+.ncard .nb{padding:16px 20px 20px}
+.ncard .nb b{display:block;font-size:17px}
+.ncard .nb span{font-size:14px;color:var(--ink-3)}
+.loc{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center;margin-top:56px}
+.map-card{border-radius:24px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.map-card img{width:100%;display:block}
+.dist{list-style:none;padding:0;margin:0}
+.dist li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px;color:var(--ink-2)}
+.dist li:first-child{border-top:1px solid var(--line)}
+.dist li b{color:var(--ink);font-size:17px;white-space:nowrap}
+.bsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.bstep{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;position:relative}
+.bstep::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sage-ink);color:#fff;font-weight:800;font-size:18px}
+.bstep b{display:block;font-size:18px;margin-top:18px}
+.bstep span{display:block;font-size:14.5px;color:var(--ink-2);margin-top:6px}
+.founder-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.founder p.body{font-size:17px;color:var(--ink-2);line-height:1.7;margin:18px 0 0}
+@media (max-width:1100px){.amen{grid-template-columns:repeat(4,1fr)}.life{grid-template-columns:1fr 1fr}}
+@media (max-width:960px){
+  .welcome,.papers,.loc{grid-template-columns:1fr}
+  .sizes,.near{grid-template-columns:1fr 1fr}
+  .bsteps,.plan-facts{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .av-hero{height:320px;min-height:0}
+  .av-hero video{object-position:0% 50%}
+  .av-hero+.stat-card-wrap{margin-top:20px}
+  .sizes,.near,.pgrid,.bsteps{grid-template-columns:1fr}
+  .life{grid-template-columns:1fr;grid-auto-rows:auto}
+  .scene{min-height:220px}
+  .scene.big,.scene.wide{grid-column:auto;grid-row:auto}
+  .scene.big{min-height:300px}
+  .amen{gap:12px}
+  .amen figcaption{font-size:12.5px}
+  .plan-facts b{font-size:20px}
+  .size-card{padding:24px}
+  .size-card li{flex-wrap:wrap;gap:2px 12px}
+  .size-card li b{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER (copy exactly on every page; inner pages without a dark hero add class "light") ===== -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="index.html" class="brand"><img src="assets/brand/skd-emblem.png" alt=""><span>SKD Group<small>Since 2011</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="yamuna-expressway.html">Yamuna Expressway</a>
+      <a href="dholera.html" data-match="anandvan.html">Dholera</a>
+      <a href="plots.html">Available plots</a>
+      <a href="about.html">About us</a>
+      <a href="contact.html">Contact us</a>
+    </nav>
+    <div class="header-cta">
+      <a class="phone" href="tel:+919091010909">+91 90910 10909</a>
+      <a class="btn btn-primary btn-sm" href="contact.html">Book a site visit</a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile">
+    <a href="yamuna-expressway.html">Yamuna Expressway</a>
+    <a href="dholera.html">Dholera</a>
+    <a href="anandvan.html">SKD Anandvan</a>
+    <a href="plots.html">Available plots</a>
+    <a href="about.html">About us</a>
+    <a href="contact.html">Contact us</a>
+    <a href="contact.html">Book a site visit</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ===== HERO: SKD Anandvan 3D film ===== -->
+<section class="hero av-hero">
+  <video data-bg autoplay muted loop playsinline preload="auto" poster="assets/video/anandvan-film-poster.jpg?v=2">
+    <source src="assets/video/anandvan-film.mp4?v=2" type="video/mp4">
+  </video>
+  <h1 class="sr-only">SKD Anandvan, a gated plotted township at Anandpur, Dholera</h1>
+  <div class="hero-note">SKD Anandvan, 3D walkthrough</div>
+</section>
+
+<!-- ===== NUMBERS ===== -->
+<div class="wrap stat-card-wrap">
+  <div class="stat-card reveal">
+    <div><b>473</b><span>plots in a gated township</span></div>
+    <div><b>21.16 acres</b><span>at Anandpur, Dholera</span></div>
+    <div><b style="white-space:nowrap">200–300+</b><span>sq yd plots</span></div>
+    <div><b>0.93 km</b><span>to the Ahmedabad–Dholera Expressway</span></div>
+  </div>
+</div>
+
+<!-- ===== WELCOME ===== -->
+<section class="section">
+  <div class="wrap welcome">
+    <div class="tall-media reveal">
+      <img src="assets/anandvan/av-gate.jpg" alt="The SKD Anandvan entry gate with the SKD emblem">
+      <span class="img-note">3D walkthrough</span>
+    </div>
+    <div class="reveal">
+      <h2>Welcome to SKD Anandvan</h2>
+      <p class="body">Anandvan means a grove of joy. It is our own gated township at Anandpur, just off the Ahmedabad–Dholera Expressway, with tree-lined avenues, a clubhouse and pool, a temple and garden squares a short walk from every plot.</p>
+      <div class="trust-chips"><span>Free zone</span><span>NA approved</span><span>NOC received</span><span>Clear title</span></div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#visit">Book a free site visit</a>
+        <a class="btn btn-ghost" href="https://wa.me/919091010909?text=Please%20send%20me%20the%20SKD%20Anandvan%20brochure">Get the brochure</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MASTER PLAN ===== -->
+<section class="section bg-cream" id="master-plan">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <div class="head"><h2>The Master Plan</h2></div>
+      <a class="btn btn-ghost" href="assets/dholera/anandvan-layout-full.jpg" target="_blank" rel="noopener">Open full size</a>
+    </div>
+    <a class="plan-card reveal" href="assets/dholera/anandvan-layout-full.jpg" target="_blank" rel="noopener">
+      <img src="assets/dholera/anandvan-layout.jpg" alt="SKD Anandvan layout: 473 plots on 40 ft and 25 ft roads, with a clubhouse, kids' play area, temple, three garden squares, an entry park and the grand entry gate with fountain">
+      <span class="zoom">Tap to zoom</span>
+    </a>
+    <div class="plan-facts reveal">
+      <div><b>473</b><span>Plots, each a straight rectangle</span></div>
+      <div><b>40 ft</b><span>Tree-lined main avenue</span></div>
+      <div><b>4 parks</b><span>3 garden squares and an entry park</span></div>
+      <div><b>38.8%</b><span>Land kept for roads and amenities</span></div>
+    </div>
+    <p class="plan-note">Concept layout on Survey 41 and 48. Every plot is labelled with its actual land area. Final plan subject to approval.</p>
+  </div>
+</section>
+
+<!-- ===== PLOT SIZES ===== -->
+<section class="section" id="plots">
+  <div class="wrap">
+    <div class="head reveal"><h2>Choose Your Plot Size</h2></div>
+    <div class="sizes">
+      <div class="size-card reveal">
+        <div class="top"><span class="chip sage">Most popular</span><span class="small">321 plots</span></div>
+        <div class="big">200<small>sq yd</small></div>
+        <ul>
+          <li>Actual land<b>120 sq yd</b></li>
+          <li>Plot size<b>21.6 × 50 ft</b></li>
+          <li>Roads<b>25 ft and 40 ft</b></li>
+        </ul>
+        <div class="price"><div><small>Price</small><b>On request</b></div><a class="btn btn-sm btn-primary" href="https://wa.me/919091010909?text=Hello%20SKD%20Group%2C%20please%20share%20the%20price%20of%20a%20200%20sq%20yd%20plot%20in%20SKD%20Anandvan.">Ask on WhatsApp</a></div>
+      </div>
+      <div class="size-card hl reveal">
+        <div class="top"><span class="chip sage">More space</span><span class="small">134 plots</span></div>
+        <div class="big">250<small>sq yd</small></div>
+        <ul>
+          <li>Actual land<b>150 to 152.8 sq yd</b></li>
+          <li>Plot size<b>27 × 50, 22.5 × 60, 25 × 55 ft</b></li>
+          <li>Roads<b>25 ft and 40 ft</b></li>
+        </ul>
+        <div class="price"><div><small>Price</small><b>On request</b></div><a class="btn btn-sm btn-primary" href="https://wa.me/919091010909?text=Hello%20SKD%20Group%2C%20please%20share%20the%20price%20of%20a%20250%20sq%20yd%20plot%20in%20SKD%20Anandvan.">Ask on WhatsApp</a></div>
+      </div>
+      <div class="size-card reveal">
+        <div class="top"><span class="chip">Premium</span><span class="small">18 plots</span></div>
+        <div class="big">300+<small>sq yd</small></div>
+        <ul>
+          <li>Actual land<b>183 to 283 sq yd</b></li>
+          <li>Position<b>First or last plot of a lane</b></li>
+          <li>Extra<b>Wider, with green alongside</b></li>
+        </ul>
+        <div class="price"><div><small>Price</small><b>On request</b></div><a class="btn btn-sm btn-primary" href="https://wa.me/919091010909?text=Hello%20SKD%20Group%2C%20please%20share%20details%20of%20premium%20plots%20in%20SKD%20Anandvan.">Ask on WhatsApp</a></div>
+      </div>
+    </div>
+    <div class="size-note reveal"><span class="chip line" style="flex:none">Clear numbers</span><p style="margin:0"><b>Sale size includes your share of roads, parks and the clubhouse.</b> The actual land in your name is shown above and on every plot in the layout.</p></div>
+  </div>
+</section>
+
+<!-- ===== LIFE INSIDE ===== -->
+<section class="section bg-sage">
+  <div class="wrap">
+    <div class="head reveal"><h2>Life Inside SKD Anandvan</h2></div>
+    <div class="life">
+      <div class="scene big reveal"><img src="assets/anandvan/av-family.jpg" alt="A family relaxing in the garden of their home"><b>Evenings With Family</b></div>
+      <div class="scene reveal"><img src="assets/anandvan/av-avenue.jpg" alt="The tree-lined 40 ft main avenue" loading="lazy"><b>40 ft Main Avenue</b></div>
+      <div class="scene reveal"><img src="assets/anandvan/av-clubhouse.jpg" alt="The clubhouse with a swimming pool" loading="lazy"><b>Clubhouse and Pool</b></div>
+      <div class="scene reveal"><img src="assets/anandvan/av-play.jpg" alt="A colourful children's play area" loading="lazy"><b>Kids' Play Area</b></div>
+      <div class="scene reveal"><img src="assets/anandvan/av-temple.jpg" alt="The temple inside the township" loading="lazy"><b>Temple</b></div>
+      <div class="scene wide reveal"><img src="assets/anandvan/av-homes.jpg" alt="Rows of homes along the avenues" loading="lazy"><b>Build the Home You Imagined</b></div>
+      <div class="scene wide reveal"><img src="assets/anandvan/av-gardens.jpg" alt="Garden squares with trees and walking paths" loading="lazy"><b>Garden Squares</b></div>
+    </div>
+    <div class="amen reveal"><figure><img src="assets/dholera/icons/am_gate.jpg" alt="" loading="lazy"><figcaption>Grand entry gate</figcaption></figure><figure><img src="assets/dholera/icons/am_clubhouse.jpg" alt="" loading="lazy"><figcaption>Clubhouse</figcaption></figure><figure><img src="assets/dholera/icons/am_pool.jpg" alt="" loading="lazy"><figcaption>Swimming pool</figcaption></figure><figure><img src="assets/dholera/icons/am_gym.jpg" alt="" loading="lazy"><figcaption>Gym</figcaption></figure><figure><img src="assets/dholera/icons/am_park.jpg" alt="" loading="lazy"><figcaption>Garden squares</figcaption></figure><figure><img src="assets/dholera/icons/am_play.jpg" alt="" loading="lazy"><figcaption>Kids' play area</figcaption></figure><figure><img src="assets/dholera/icons/am_temple.jpg" alt="" loading="lazy"><figcaption>Temple</figcaption></figure><figure><img src="assets/dholera/icons/am_yoga.jpg" alt="" loading="lazy"><figcaption>Yoga lawn</figcaption></figure></div>
+  </div>
+</section>
+
+<!-- ===== PAPERS ===== -->
+<section class="section">
+  <div class="wrap papers">
+    <div class="reveal">
+      <h2>Papers You Can Check</h2>
+      <div class="pgrid" style="margin-top:26px">
+        <div><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><b>Free Zone</b><span>Outside the SIR town planning schemes</span></div>
+        <div><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14l2 2 4-4"/></svg></span><b>NA Approved</b><span>Non-agricultural land use</span></div>
+        <div><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>NOC Received</b><span>Copies shared before you pay</span></div>
+        <div><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M8 12l-2 9 6-3 6 3-2-9"/></svg></span><b>Clear Title</b><span>Checked by our legal team</span></div>
+      </div>
+    </div>
+    <div class="dtable reveal">
+      <div>Village<b>Anandpur, Dholera, Gujarat</b></div>
+      <div>Survey numbers<b>41 (old 15) and 48 (old 22)</b></div>
+      <div>Total land<b>21.16 acres, 85,633 sq m</b></div>
+      <div>Plots<b>473 (200, 250 and 300+ sq yd)</b></div>
+      <div>Roads<b>60 ft entry, 40 ft avenue, 30 and 25 ft</b></div>
+      <div>Developer<b>SKD Group, since 2011</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AROUND ===== -->
+<section class="section bg-cream">
+  <div class="wrap">
+    <div class="head reveal"><h2>Around SKD Anandvan</h2></div>
+    <div class="near"><div class="ncard reveal"><div class="ni"><img src="assets/anandvan/near-airport.jpg" alt="Dholera International Airport" loading="lazy"><span class="km">9.3 km</span></div><div class="nb"><b>Dholera International Airport</b><span>Flights to the world, minutes from home</span></div></div><div class="ncard reveal"><div class="ni"><img src="assets/anandvan/near-tata.jpg" alt="Tata Semiconductor" loading="lazy"><span class="km">Dholera SIR</span></div><div class="nb"><b>Tata Semiconductor</b><span>India's chip-making story begins here</span></div></div><div class="ncard reveal"><div class="ni"><img src="assets/anandvan/near-lothal.jpg" alt="Lothal" loading="lazy"><span class="km">7.9 km</span></div><div class="nb"><b>Lothal</b><span>The ancient Harappan port city</span></div></div><div class="ncard reveal"><div class="ni"><img src="assets/anandvan/near-nmhc.jpg" alt="National Maritime Heritage Complex" loading="lazy"><span class="km">At Lothal</span></div><div class="nb"><b>National Maritime Heritage Complex</b><span>A world-class museum coming up</span></div></div><div class="ncard reveal"><div class="ni"><img src="assets/anandvan/near-kamiyala.jpg" alt="Kamiyala Dham" loading="lazy"><span class="km">3.5 km</span></div><div class="nb"><b>Kamiyala Dham</b><span>Hanumanji temple, close by</span></div></div><div class="ncard reveal"><div class="ni"><img src="assets/anandvan/near-sir.jpg" alt="Dholera SIR" loading="lazy"><span class="km">920 sq km</span></div><div class="nb"><b>Dholera SIR</b><span>A planned smart city bigger than Singapore</span></div></div></div>
+    <div class="loc">
+      <div class="map-card reveal"><img src="assets/dholera/dh-locmap.jpg" alt="Location map of SKD Anandvan at Anandpur, near the Ahmedabad–Dholera Expressway, the airport and Lothal" loading="lazy"></div>
+      <div class="reveal">
+        <ul class="dist">
+          <li>Ahmedabad–Dholera Expressway<b>0.93 km</b></li>
+          <li>Kamiyala Dham<b>3.5 km</b></li>
+          <li>Dholera SIR boundary<b>About 7 km</b></li>
+          <li>Lothal heritage site<b>7.9 km</b></li>
+          <li>Dholera International Airport<b>9.3 km</b></li>
+          <li>Ahmedabad<b>About 1 hour</b></li>
+        </ul>
+        <div class="btn-row"><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Anandpur+Dholera+Gujarat" target="_blank" rel="noopener">Get directions</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW BOOKING WORKS ===== -->
+<section class="section">
+  <div class="wrap">
+    <div class="head reveal"><h2>How Booking Works</h2></div>
+    <div class="bsteps">
+      <div class="bstep reveal"><b>Visit the Site</b><span>We drive you from Ahmedabad and walk the land with you, free.</span></div>
+      <div class="bstep reveal"><b>Pick Your Plot</b><span>Choose the size and position on the layout, with the actual land shown.</span></div>
+      <div class="bstep reveal"><b>Book With a Token</b><span>Pay a token amount and get a written receipt and cost sheet.</span></div>
+      <div class="bstep reveal"><b>Registry in Your Name</b><span>A registered sale deed with plot number and dimensions.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DEVELOPER ===== -->
+<section class="section bg-sage">
+  <div class="wrap founder">
+    <div class="portrait reveal">
+      <img src="assets/people/pawan-mishra.jpg" alt="Er. Pawan Mishra, founder of SKD Group">
+      <div class="tag"><b>Er. Pawan Mishra</b><span>Founder and managing director, SKD Group</span></div>
+    </div>
+    <div class="reveal">
+      <h2>Built by SKD Group</h2>
+      <p class="body">For fifteen years we have helped more than 5,000 clients own verified plots on the Yamuna Expressway. SKD Anandvan is where we put that experience, and our own name, into the ground.</p>
+      <div class="founder-btns">
+        <a class="btn btn-sage" href="about.html">Our story</a>
+        <a class="btn btn-ghost" href="dholera.html">Why Dholera</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section">
+  <div class="wrap split" style="align-items:start">
+    <div class="reveal faq-side">
+      <h2>Questions Buyers Ask</h2>
+      <img class="faq-art" src="assets/illus/build-your-home_5opd.svg" alt="">
+      <div class="btn-row"><a class="btn btn-primary" href="https://wa.me/919091010909">Ask on WhatsApp</a></div>
+    </div>
+    <div class="faq reveal">
+      <details open><summary>Where exactly is SKD Anandvan?</summary><p>At Anandpur village in the Dholera region of Gujarat, on Survey 41 and 48, 0.93 km from the Ahmedabad–Dholera Expressway.</p></details>
+      <details><summary>Is it inside the Dholera SIR?</summary><p>No. It is in a free zone outside the SIR town planning schemes, so your plot is not reshaped by a TP scheme.</p></details>
+      <details><summary>Why is the actual land smaller than the sale size?</summary><p>The sale size includes your share of the roads, parks, clubhouse and temple. A 200 sq yd plot has 120 sq yd of actual land, and a 250 sq yd plot has 150 sq yd. Both are written on the layout.</p></details>
+      <details><summary>What approvals does the land have?</summary><p>The land is NA approved, the NOC is received and the title is clear. We share copies before you pay anything.</p></details>
+      <details><summary>What is the price, and is there a payment plan?</summary><p>Prices depend on the plot size and position. Call or WhatsApp us on +91 90910 10909 for the current price list.</p></details>
+      <details><summary>When can I build?</summary><p>Ask us for the current development timeline on your visit. We will show you what is done and what comes next.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VISIT ===== -->
+<section class="section bg-peach" id="visit">
+  <div class="wrap visit">
+    <div class="visit-img reveal">
+      <img src="assets/people/stock/family-dholera.jpg" alt="A smiling young family with their baby, outdoors among green trees" style="object-position:center 35%">
+      <div class="c-badge float-a"><span class="ic">☎</span><div><b>+91 90910 10909</b><small>Call or WhatsApp, Mon to Sat</small></div></div>
+    </div>
+    <div class="reveal">
+      <h2 style="margin-bottom:24px">Book Your Site Visit</h2>
+      <form class="form" data-whatsapp>
+        <div class="row2">
+          <label class="field"><span>Your name</span><input name="Name" required autocomplete="name"></label>
+          <label class="field"><span>Phone or WhatsApp</span><input name="Phone" required inputmode="tel" autocomplete="tel"></label>
+        </div>
+        <label class="field"><span>Plot size</span>
+          <select name="Interested in"><option>SKD Anandvan, 200 sq yd</option><option>SKD Anandvan, 250 sq yd</option><option>SKD Anandvan, 300+ sq yd</option><option>Not sure yet, please advise me</option></select></label>
+        <label class="field"><span>Anything else (optional)</span><textarea name="Message" placeholder="For example: visiting from Ahmedabad this Sunday"></textarea></label>
+        <button class="btn btn-primary" type="submit">Book my free site visit</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER (copy exactly on every page) ===== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a href="index.html" class="brand"><img src="assets/brand/skd-emblem.png" alt=""><span>SKD Group</span></a>
+        <p class="about">Verified plots on the Yamuna Expressway since 2011, and developers of SKD Anandvan in Dholera.</p>
+      </div>
+      <div><h4>Places</h4><ul><li><a href="yamuna-expressway.html">Yamuna Expressway</a></li><li><a href="plots.html">Available plots</a></li><li><a href="dholera.html">Why Dholera</a></li><li><a href="anandvan.html">SKD Anandvan</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="about.html#careers">Careers</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="plots.html">Available plots</a></li><li><a href="anandvan.html">SKD Anandvan</a></li><li><a href="contact.html">Contact us</a></li></ul></div>
+      <div><h4>Talk to us</h4><ul><li><a href="tel:+919091010909">+91 90910 10909</a></li><li><a href="mailto:info@skdpropworld.com">info@skdpropworld.com</a></li><li style="color:var(--ink-2)">Alpha 1 Commercial Belt, Greater Noida</li></ul></div>
+    </div>
+    <div class="legal">
+      <span>© <span data-year>2026</span> SKD Group. SKD PropWorld Pvt. Ltd. and SKD Empire Developers LLP.</span>
+      <span>Prices, sizes and layouts are indicative and subject to final approvals. Videos marked "artist's impression" are illustrative.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="float">
+  <a class="call" href="tel:+919091010909" aria-label="Call us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+  <a class="wa" href="https://wa.me/919091010909" aria-label="WhatsApp us"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+</div>
+
+<script src="js/config.js?v=3"></script>
+<script src="js/site.js?v=5"></script>
+</body>
+</html>

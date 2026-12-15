@@ -1,0 +1,20 @@
+SKD Group website: upload package
+=================================
+
+website/   <- UPLOAD THIS FOLDER. It is the complete website (8 pages + Plot Manager).
+setup/     <- Notes for you. Do NOT upload these to the website.
+               DEPLOY.md  : step-by-step guide (Netlify + Supabase)
+               schema.sql : run once in Supabase (enquiries, plots, admin login)
+
+Quickest way to put it online (Netlify Drop)
+1. Go to app.netlify.com/drop and sign in.
+2. Drag the "website" folder (or website.zip) onto the page.
+3. Netlify gives you a link. Add your own domain under Domain management.
+
+Pages: index (home), yamuna-expressway, dholera, anandvan, plots, about, contact
+Plot Manager: /admin.html (not linked in the menu)
+
+Before going fully live
+- Plot Manager and enquiry saving work in demo mode until the Supabase keys
+  are added to website/js/config.js (see setup/DEPLOY.md).
+- Contact: +91 90910 10909 is used for all Call and WhatsApp buttons.

@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Plot Manager · SKD Group</title>
+<link rel="icon" href="assets/brand/skd-emblem.png">
+<link rel="stylesheet" href="css/site.css?v=6">
+<style>
+[hidden]{display:none!important}
+body{background:#F6F3EC}
+.ad-top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.ad-top .in{max-width:1320px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px}
+.ad-brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:17px;color:var(--ink)}
+.ad-brand img{width:38px;height:38px}
+.ad-brand small{display:block;font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.mode{font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;background:#FFF4D6;color:#8A5A00}
+.mode.live{background:var(--sage);color:var(--sage-ink)}
+.ad-top .sp{flex:1}
+.ad-top .who{font-size:14px;color:var(--ink-2)}
+.ad-wrap{max-width:1320px;margin:0 auto;padding:28px 24px 80px}
+.btn-s{height:40px;padding:0 16px;font-size:14.5px}
+.btn-line{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-line:hover{border-color:var(--ink)}
+.btn-dark{background:var(--ink);color:#fff}
+.banner{display:flex;gap:14px;align-items:flex-start;background:#FFF8E6;border:1px solid #F2DDA4;border-radius:18px;padding:16px 20px;font-size:14.5px;color:#6B4A00;margin-bottom:22px}
+.banner b{color:#4D3500}
+/* login */
+.login{min-height:calc(100vh - 70px);display:grid;place-items:center;padding:24px}
+.login .card{background:#fff;border-radius:26px;padding:36px;width:100%;max-width:420px;box-shadow:var(--shadow)}
+.login h1{font-size:28px;margin:14px 0 22px}
+.err{color:#C9372C;font-size:14px;font-weight:600;margin-top:10px;min-height:20px}
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.kpi small{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--ink-3)}
+.kpi small i{width:9px;height:9px;border-radius:50%}
+.kpi b{display:block;font-size:30px;font-weight:800;letter-spacing:-.04em;margin-top:6px}
+/* toolbar */
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.tools .search{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:#fff}
+.tools .search:focus-within{border-color:var(--saffron)}
+.tools .search svg{width:17px;height:17px;color:var(--ink-3)}
+.tools .search input{border:0;outline:0;font:inherit;font-size:15px;width:100%;background:transparent}
+.tools select{height:44px;border:1.5px solid var(--line);border-radius:12px;background-color:#fff;font:inherit;font-size:14.5px;font-weight:600;padding:0 38px 0 14px;color:var(--ink)}
+/* table */
+.tbl{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.tbl table{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;font-size:12.5px;font-weight:700;color:var(--ink-3);padding:12px 14px;background:#FBF9F4;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:10px 14px;border-bottom:1px solid var(--line);font-size:14.5px;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tr:hover td{background:#FDFBF7}
+.tbl tr.off td{opacity:.55}
+.th-img{width:64px;height:46px;border-radius:10px;object-fit:cover;background:var(--cream);display:block}
+.pl b{display:block;font-size:15px}
+.pl span{font-size:13px;color:var(--ink-3)}
+.st.st{height:34px;border-radius:999px;border:0;font:inherit;font-size:13px;font-weight:700;padding:0 28px 0 12px!important;cursor:pointer;appearance:none;-webkit-appearance:none;background-repeat:no-repeat;background-position:right 10px center;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E")}
+.st.available{background-color:#E2F4E8;color:#1E6B3C}
+.st.on_hold{background-color:#FFF1CF;color:#8A5A00}
+.st.sold{background-color:#F1E3E1;color:#9B2C22}
+.sw{position:relative;display:inline-block;width:42px;height:24px}
+.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;border-radius:999px;background:#D9D3C7;transition:.2s;cursor:pointer}
+.sw span::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw input:checked+span{background:#2BAA5E}
+.sw input:checked+span::after{transform:translateX(18px)}
+.acts-c{display:flex;gap:6px;justify-content:flex-end}
+.ib{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink-2)}
+.ib:hover{border-color:var(--ink);color:var(--ink)}
+.ib.del:hover{border-color:#C9372C;color:#C9372C}
+.ib svg{width:16px;height:16px}
+.none{padding:48px;text-align:center;color:var(--ink-3)}
+/* drawer */
+.drawer{border:0;padding:0;margin:0 0 0 auto;height:100vh;max-height:100vh;width:min(620px,100%);max-width:100%;box-shadow:-30px 0 80px rgba(10,16,20,.25)}
+.drawer::backdrop{background:rgba(14,22,28,.45)}
+.drawer[open]{animation:dr .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes dr{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.drawer form{display:flex;flex-direction:column;height:100%}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:20px 26px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:22px}
+.db{flex:1;overflow:auto;padding:22px 26px}
+.df{display:flex;gap:10px;justify-content:flex-end;padding:16px 26px;border-top:1px solid var(--line);background:#FBF9F4}
+.grp{margin-bottom:22px}
+.grp>h4{font-size:13px;font-weight:800;color:var(--ink-3);margin:0 0 12px;letter-spacing:.01em}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.field{margin-bottom:12px}
+.field span{font-size:13.5px}
+.field input,.field select,.field textarea{height:44px;font-size:15px;border-radius:12px}
+.field textarea{height:84px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pills label{cursor:pointer}
+.pills input{position:absolute;opacity:0}
+.pills span{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);font-size:14px;font-weight:700;color:var(--ink-2);background:#fff}
+.pills input:checked+span{border-color:var(--ink);background:var(--ink);color:#fff}
+.pills input:focus-visible+span{outline:2px solid var(--saffron);outline-offset:2px}
+.checks{display:flex;gap:18px;flex-wrap:wrap}
+.checks label{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;cursor:pointer}
+.checks input{width:18px;height:18px;accent-color:var(--ink)}
+.drop{border:2px dashed var(--line);border-radius:18px;padding:18px;display:flex;gap:16px;align-items:center;cursor:pointer;background:#FDFBF7;transition:border-color .2s,background .2s}
+.drop.over{border-color:var(--saffron);background:var(--peach)}
+.drop img{width:120px;height:84px;object-fit:cover;border-radius:12px;background:var(--cream)}
+.drop b{display:block;font-size:15px}
+.drop small{font-size:13px;color:var(--ink-3)}
+.hint{font-size:12.5px;color:var(--ink-3);margin-top:-6px;margin-bottom:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,150%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:14.5px;font-weight:600;z-index:1000;transition:transform .35s;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.toast.show{transform:translate(-50%,0)}
+.toast.bad{background:#C9372C}
+.mob{display:none}
+@media (max-width:900px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .tbl table{display:none}
+  .mob{display:block}
+  .mcard{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:14px;border-bottom:1px solid var(--line)}
+  .mcard:last-child{border-bottom:0}
+  .mcard .th-img{width:72px;height:60px}
+  .mcard .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+  .ad-top .who{display:none}
+}
+@media (max-width:560px){.g2,.g3{grid-template-columns:1fr}.ad-wrap{padding:18px 14px 60px}.ad-top .in{padding:10px 14px;gap:10px}.ad-brand small{display:none}.dh,.db,.df{padding-left:18px;padding-right:18px}}
+</style>
+</head>
+<body>
+
+<header class="ad-top">
+  <div class="in">
+    <a class="ad-brand" href="index.html"><img src="assets/brand/skd-emblem.png" alt=""><div>SKD Group<small>Plot Manager</small></div></a>
+    <span class="mode" id="mode">Demo mode</span>
+    <span class="sp"></span>
+    <span class="who" id="who"></span>
+    <a class="btn btn-s btn-line" href="plots.html" target="_blank" rel="noopener">View plots page</a>
+    <button class="btn btn-s btn-line" id="signout" hidden>Sign out</button>
+  </div>
+</header>
+
+<!-- LOGIN (live mode) -->
+<section class="login" id="v-login" hidden>
+  <form class="card" id="login-form">
+    <img src="assets/brand/skd-emblem.png" alt="" width="52" height="52">
+    <h1>Sign In to Plot Manager</h1>
+    <label class="field"><span>Email</span><input type="email" name="email" required autocomplete="username"></label>
+    <label class="field"><span>Password</span><input type="password" name="password" required autocomplete="current-password"></label>
+    <button class="btn btn-primary" style="width:100%;margin-top:6px" type="submit">Sign in</button>
+    <div class="err" id="login-err" role="alert"></div>
+  </form>
+</section>
+
+<!-- DASHBOARD -->
+<main class="ad-wrap" id="v-app" hidden>
+  <div class="banner" id="demo-banner" hidden>
+    <span>⚠️</span>
+    <div><b>Demo mode.</b> Changes are saved in this browser only and show on the plots page in this browser. Once the Supabase keys are added to <code>js/config.js</code>, this panel asks for a login and saves to the live database for every visitor.</div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><small><i style="background:#2BAA5E"></i>Available</small><b id="k-av">0</b></div>
+    <div class="kpi"><small><i style="background:#E3A21A"></i>On hold</small><b id="k-hold">0</b></div>
+    <div class="kpi"><small><i style="background:#C9372C"></i>Sold</small><b id="k-sold">0</b></div>
+    <div class="kpi"><small><i style="background:var(--ink)"></i>Available value</small><b id="k-val">₹0</b></div>
+  </div>
+
+  <div class="tools">
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="q" placeholder="Search plot, sector, feature" aria-label="Search"></label>
+    <select id="fp" aria-label="Project"><option value="all">All projects</option><option value="yamuna">Yamuna Expressway</option><option value="anandvan">SKD Anandvan</option></select>
+    <select id="fs" aria-label="Status"><option value="all">All statuses</option><option value="available">Available</option><option value="on_hold">On hold</option><option value="sold">Sold</option></select>
+    <button class="btn btn-s btn-line" id="b-import">Import CSV</button>
+    <button class="btn btn-s btn-line" id="b-export">Export CSV</button>
+    <button class="btn btn-s btn-primary" id="b-add">+ Add plot</button>
+    <input type="file" id="csv-file" accept=".csv,text/csv" hidden>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <thead><tr><th></th><th>Plot</th><th>Size</th><th>Price</th><th>Registry</th><th>Status</th><th>On website</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="mob" id="mrows"></div>
+    <div class="none" id="none" hidden>No plots match. Try another search, or add a plot.</div>
+  </div>
+  <p class="hint" style="margin-top:14px" id="demo-reset-wrap" hidden><button class="linkbtn" id="b-reset" style="border:0;background:none;color:var(--saffron-d);font:inherit;font-weight:700;cursor:pointer;padding:0">Reset demo data</button> to the original 16 plots.</p>
+</main>
+
+<!-- EDIT DRAWER -->
+<dialog class="drawer" id="drawer" aria-labelledby="d-title">
+  <form id="pf" novalidate>
+    <div class="dh"><h2 id="d-title">Add Plot</h2><button type="button" class="ib" id="d-x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="db">
+      <div class="grp"><h4>Location</h4>
+        <div class="pills" style="margin-bottom:12px">
+          <label><input type="radio" name="project" value="yamuna" checked><span>Yamuna Expressway</span></label>
+          <label><input type="radio" name="project" value="anandvan"><span>SKD Anandvan, Dholera</span></label>
+        </div>
+        <div class="g2">
+          <label class="field"><span>Sector or block</span><input name="sector" maxlength="40" placeholder="e.g. 18 or 22D"></label>
+          <label class="field"><span>Display location (optional)</span><input name="location" maxlength="120" placeholder="Auto: Sector 18, YEIDA"></label>
+        </div>
+      </div>
+      <div class="grp"><h4>Plot</h4>
+        <div class="g3">
+          <label class="field"><span>Plot number *</span><input name="plot_no" required maxlength="40" placeholder="7C/263"></label>
+          <label class="field"><span>Size *</span><input name="size" type="number" step="0.01" min="1" required placeholder="300"></label>
+          <label class="field"><span>Unit</span><select name="size_unit"><option>sq m</option><option>sq yd</option></select></label>
+        </div>
+      </div>
+      <div class="grp"><h4>Price and Availability</h4>
+        <div class="g2">
+          <label class="field"><span>Price in crore (₹)</span><input name="price_cr" type="number" step="0.01" min="0.01" placeholder="2.40"></label>
+          <div class="field"><span>&nbsp;</span><div class="checks" style="height:44px;align-items:center"><label><input type="checkbox" name="on_request"> Price on request</label></div></div>
+        </div>
+        <div class="pills">
+          <label><input type="radio" name="status" value="available" checked><span>Available</span></label>
+          <label><input type="radio" name="status" value="on_hold"><span>On hold</span></label>
+          <label><input type="radio" name="status" value="sold"><span>Sold</span></label>
+        </div>
+      </div>
+      <div class="grp"><h4>Details</h4>
+        <div class="g3">
+          <label class="field"><span>Registry</span><select name="registry"><option value="">Not shown</option><option value="registered">Registered</option><option value="unregistered">Unregistered</option></select></label>
+          <label class="field"><span>Facing</span><select name="facing"><option value="">Not shown</option><option>North</option><option>East</option><option>South</option><option>West</option><option>North-east</option><option>North-west</option><option>South-east</option><option>South-west</option></select></label>
+          <label class="field"><span>Road width</span><input name="road" maxlength="40" placeholder="18 m"></label>
+        </div>
+        <div class="checks" style="margin-bottom:14px">
+          <label><input type="checkbox" name="corner"> Corner plot</label>
+          <label><input type="checkbox" name="park_facing"> Park facing</label>
+        </div>
+        <label class="field"><span>Other features (comma separated)</span><input name="features" maxlength="300" placeholder="Green belt at back, Near school"></label>
+        <label class="field"><span>Note for customers (optional)</span><textarea name="notes" maxlength="2000" placeholder="Shown in the plot's detail view"></textarea></label>
+      </div>
+      <div class="grp"><h4>Photo and Map</h4>
+        <label class="drop" id="drop">
+          <img id="ph-prev" src="assets/img/yamuna-home-1.jpg" alt="">
+          <div><b id="ph-label">Upload a photo</b><small>Drag and drop, or click. JPG, PNG or WebP. Resized automatically.</small><br><button type="button" class="linkbtn" id="ph-clear" style="border:0;background:none;color:var(--saffron-d);font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:0;margin-top:6px" hidden>Remove photo</button></div>
+          <input type="file" id="ph-file" accept="image/jpeg,image/png,image/webp" hidden>
+        </label>
+        <input type="hidden" name="photo_url">
+        <label class="field" style="margin-top:12px"><span>Google Maps link (optional)</span><input name="map_url" type="url" maxlength="500" placeholder="https://maps.app.goo.gl/…"></label>
+      </div>
+      <div class="grp"><h4>On the Website</h4>
+        <div class="checks" style="margin-bottom:12px">
+          <label><input type="checkbox" name="published" checked> Show on website</label>
+          <label><input type="checkbox" name="featured"> Featured (shown first)</label>
+        </div>
+        <label class="field" style="max-width:200px"><span>Sort order</span><input name="sort" type="number" step="1" value="100"></label>
+        <p class="hint">Lower numbers show first. Sold plots are hidden from customers automatically.</p>
+      </div>
+    </div>
+    <div class="df">
+      <button type="button" class="btn btn-s btn-line" id="d-cancel">Cancel</button>
+      <button type="submit" class="btn btn-s btn-primary" id="d-save">Save plot</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="js/config.js?v=3"></script>
+<script src="js/plots-data.js?v=1"></script>
+<script type="module">
+const D = window.SKDPlots, F = D.fmt, cfg = window.SKD_CONFIG || {};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeUrl = (u) => /^(https:\/\/|assets\/|data:image\/)/.test(u || '') ? u : '';
+const FIELDS = ['project','sector','location','plot_no','size','size_unit','price_cr','status','registry','corner','park_facing','facing','road','features','photo_url','map_url','notes','featured','published','sort'];
+const pick = (p) => Object.fromEntries(FIELDS.map((k) => [k, p[k]]));
+
+function toast(msg, bad) {
+  const t = document.createElement('div'); t.className = 'toast' + (bad ? ' bad' : ''); t.textContent = msg; document.body.appendChild(t);
+  requestAnimationFrame(() => t.classList.add('show'));
+  setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 400); }, 2400);
+}
+
+/* ---------- image: resize in the browser before upload ---------- */
+async function compress(file, max = 1600, type = 'image/webp', q = 0.82) {
+  const bmp = await createImageBitmap(file);
+  const s = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const c = Object.assign(document.createElement('canvas'), { width: Math.round(bmp.width * s), height: Math.round(bmp.height * s) });
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return new Promise((res) => c.toBlob((b) => res(b), type, q));
+}
+const blobToDataUrl = (b) => new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(b); });
+
+/* ---------- data backends ---------- */
+function demoApi() {
+  let list = D.loadDemo();
+  const persist = () => { try { D.saveDemo(list); } catch (e) { throw new Error('This browser is out of storage space. Use smaller photos or fewer plots in demo mode.'); } };
+  return {
+    async list() { return D.sortList(list.slice()); },
+    async save(p) {
+      const row = D.norm({ ...p, updated_at: new Date().toISOString() });
+      if (p.id) { list = list.map((x) => (x.id === p.id ? { ...row, id: p.id } : x)); }
+      else { row.id = 'p-' + (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)); list.push(row); }
+      persist(); return row;
+    },
+    async remove(id) { list = list.filter((x) => x.id !== id); persist(); },
+    async upload(file) { return blobToDataUrl(await compress(file, 1100, 'image/jpeg', 0.78)); },
+    async reset() { localStorage.removeItem(D.KEY); list = D.loadDemo(); },
+  };
+}
+function liveApi(sb) {
+  return {
+    async list() { const { data, error } = await sb.from('plots').select('*').order('featured', { ascending: false }).order('sort'); if (error) throw error; return data.map(D.norm); },
+    async save(p) {
+      const row = pick(D.norm(p));
+      const q = p.id ? sb.from('plots').update(row).eq('id', p.id) : sb.from('plots').insert(row);
+      const { data, error } = await q.select().single(); if (error) throw error; return D.norm(data);
+    },
+    async remove(id) { const { error } = await sb.from('plots').delete().eq('id', id); if (error) throw error; },
+    async upload(file) {
+      const blob = await compress(file);
+      const path = `plots/${new Date().toISOString().slice(0, 10)}/${crypto.randomUUID()}.webp`;
+      const { error } = await sb.storage.from('plot-photos').upload(path, blob, { contentType: 'image/webp', cacheControl: '31536000' });
+      if (error) throw error;
+      return sb.storage.from('plot-photos').getPublicUrl(path).data.publicUrl;
+    },
+  };
+}
+
+let api, PLOTS = [];
+
+/* ---------- boot ---------- */
+async function boot() {
+  if (!D.LIVE) {
+    api = demoApi();
+    $('demo-banner').hidden = false; $('demo-reset-wrap').hidden = false;
+    show('app'); await refresh(); return;
+  }
+  $('mode').textContent = 'Live'; $('mode').classList.add('live');
+  const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+  const sb = createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, { auth: { persistSession: true } });
+  api = liveApi(sb);
+  const enter = async (session) => {
+    if (!session) { show('login'); return; }
+    const { data: ok } = await sb.rpc('is_admin');
+    if (!ok) { await sb.auth.signOut(); $('login-err').textContent = 'This account is not on the admin list.'; show('login'); return; }
+    $('who').textContent = session.user.email; $('signout').hidden = false;
+    show('app'); await refresh();
+  };
+  $('login-form').addEventListener('submit', async (e) => {
+    e.preventDefault(); $('login-err').textContent = '';
+    const f = new FormData(e.target);
+    const { data, error } = await sb.auth.signInWithPassword({ email: f.get('email').trim(), password: f.get('password') });
+    if (error) { $('login-err').textContent = 'Email or password is not right.'; return; }
+    enter(data.session);
+  });
+  $('signout').addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });
+  const { data } = await sb.auth.getSession(); enter(data.session);
+}
+function show(v) { $('v-login').hidden = v !== 'login'; $('v-app').hidden = v !== 'app'; }
+
+async function refresh() {
+  try { PLOTS = await api.list(); } catch (e) { toast('Could not load plots: ' + e.message, true); PLOTS = []; }
+  render();
+}
+
+/* ---------- list ---------- */
+function thumb(p) { return safeUrl(p.photo_url) || (p.project === 'anandvan' ? 'assets/anandvan/av-homes.jpg' : 'assets/img/yamuna-home-1.jpg'); }
+const statusSel = (p) => `<select class="st ${p.status}" data-status="${esc(p.id)}" aria-label="Status of ${esc(F.title(p))}">${[['available','Available'],['on_hold','On hold'],['sold','Sold']].map(([v,l]) => `<option value="${v}"${p.status === v ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
+const pubSw = (p) => `<label class="sw" title="Show on website"><input type="checkbox" data-pub="${esc(p.id)}"${p.published ? ' checked' : ''} aria-label="Show ${esc(F.title(p))} on website"><span></span></label>`;
+const IC = {
+  edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+  dup: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>',
+  del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>',
+};
+const actions = (p) => `<div class="acts-c"><button class="ib" data-edit="${esc(p.id)}" aria-label="Edit">${IC.edit}</button><button class="ib" data-dup="${esc(p.id)}" aria-label="Duplicate">${IC.dup}</button><button class="ib del" data-del="${esc(p.id)}" aria-label="Delete">${IC.del}</button></div>`;
+
+function filtered() {
+  const q = $('q').value.trim().toLowerCase(), fp = $('fp').value, fs = $('fs').value;
+  return PLOTS.filter((p) => (fp === 'all' || p.project === fp) && (fs === 'all' || p.status === fs) &&
+    (!q || (F.title(p) + ' ' + F.place(p) + ' ' + F.tags(p).join(' ') + ' ' + p.notes).toLowerCase().includes(q)));
+}
+function render() {
+  const av = PLOTS.filter((p) => p.status === 'available');
+  $('k-av').textContent = av.length;
+  $('k-hold').textContent = PLOTS.filter((p) => p.status === 'on_hold').length;
+  $('k-sold').textContent = PLOTS.filter((p) => p.status === 'sold').length;
+  const val = av.reduce((s, p) => s + (p.price_cr || 0), 0);
+  $('k-val').textContent = '₹' + val.toFixed(2) + ' Cr';
+  const list = filtered();
+  $('rows').innerHTML = list.map((p) => `<tr class="${p.published ? '' : 'off'}">
+    <td><img class="th-img" src="${esc(thumb(p))}" alt=""></td>
+    <td class="pl"><b>${esc(F.title(p))}${p.featured ? ' ★' : ''}</b><span>${esc(F.place(p))}</span></td>
+    <td>${esc(F.sizeMain(p))}<br><span style="font-size:13px;color:var(--ink-3)">${esc(F.sizeAlt(p))}</span></td>
+    <td><b>${esc(F.price(p))}</b></td>
+    <td>${p.registry ? (p.registry === 'registered' ? 'Registered' : 'Unregistered') : '<span style="color:var(--ink-3)">Not shown</span>'}</td>
+    <td>${statusSel(p)}</td><td>${pubSw(p)}</td><td>${actions(p)}</td></tr>`).join('');
+  $('mrows').innerHTML = list.map((p) => `<div class="mcard"><img class="th-img" src="${esc(thumb(p))}" alt="">
+    <div><div class="pl"><b>${esc(F.title(p))} · ${esc(F.price(p))}</b><span>${esc(F.place(p))} · ${esc(F.sizeMain(p))}</span></div>
+    <div class="row">${statusSel(p)} ${pubSw(p)} <span style="flex:1"></span>${actions(p)}</div></div></div>`).join('');
+  $('none').hidden = list.length > 0;
+}
+['q', 'fp', 'fs'].forEach((id) => $(id).addEventListener('input', render));
+
+document.addEventListener('change', async (e) => {
+  const s = e.target.closest('[data-status]'), pub = e.target.closest('[data-pub]');
+  if (!s && !pub) return;
+  const p = PLOTS.find((x) => x.id === (s ? s.dataset.status : pub.dataset.pub)); if (!p) return;
+  const next = s ? { ...p, status: s.value } : { ...p, published: pub.checked };
+  try { await api.save(next); toast(s ? `${F.title(p)} marked ${s.options[s.selectedIndex].text.toLowerCase()}` : (pub.checked ? 'Shown on website' : 'Hidden from website')); }
+  catch (err) { toast('Could not save: ' + err.message, true); }
+  refresh();
+});
+document.addEventListener('click', async (e) => {
+  const ed = e.target.closest('[data-edit]'), du = e.target.closest('[data-dup]'), de = e.target.closest('[data-del]');
+  if (ed) openDrawer(PLOTS.find((x) => x.id === ed.dataset.edit));
+  if (du) { const p = PLOTS.find((x) => x.id === du.dataset.dup); openDrawer({ ...p, id: '', plot_no: '' }, true); }
+  if (de) {
+    const p = PLOTS.find((x) => x.id === de.dataset.del);
+    if (!confirm(`Delete ${F.title(p)}, ${F.place(p)}? This cannot be undone. To keep it but hide it, mark it Sold instead.`)) return;
+    try { await api.remove(p.id); toast('Plot deleted'); } catch (err) { toast('Could not delete: ' + err.message, true); }
+    refresh();
+  }
+});
+
+/* ---------- drawer form ---------- */
+const dr = $('drawer'), pf = $('pf');
+let editingId = '';
+function openDrawer(p, isCopy) {
+  p = D.norm(p || { status: 'available', published: true, sort: 100 });
+  editingId = p.id || '';
+  $('d-title').textContent = editingId ? 'Edit ' + F.title(p) : (isCopy ? 'Duplicate Plot' : 'Add Plot');
+  pf.reset();
+  pf.project.value = p.project; pf.sector.value = p.sector; pf.location.value = p.location;
+  pf.plot_no.value = p.plot_no; pf.size.value = p.size || ''; pf.size_unit.value = p.size_unit;
+  pf.price_cr.value = p.price_cr ?? ''; pf.on_request.checked = editingId ? p.price_cr === null : false;
+  pf.status.value = p.status; pf.registry.value = p.registry; pf.facing.value = p.facing; pf.road.value = p.road;
+  pf.corner.checked = p.corner; pf.park_facing.checked = p.park_facing;
+  pf.features.value = p.features.join(', '); pf.notes.value = p.notes;
+  pf.photo_url.value = p.photo_url; pf.map_url.value = p.map_url;
+  pf.published.checked = p.published; pf.featured.checked = p.featured; pf.sort.value = p.sort;
+  syncPhoto(); syncPrice();
+  dr.showModal(); pf.plot_no.focus();
+}
+function syncPrice() { pf.price_cr.disabled = pf.on_request.checked; }
+pf.on_request.addEventListener('change', syncPrice);
+function syncPhoto() {
+  const u = safeUrl(pf.photo_url.value);
+  $('ph-prev').src = u || (pf.project.value === 'anandvan' ? 'assets/anandvan/av-homes.jpg' : 'assets/img/yamuna-home-1.jpg');
+  $('ph-label').textContent = u ? 'Photo added. Click to replace' : 'Upload a photo';
+  $('ph-clear').hidden = !u;
+}
+pf.addEventListener('change', (e) => { if (e.target.name === 'project') syncPhoto(); });
+$('ph-clear').addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); pf.photo_url.value = ''; syncPhoto(); });
+async function takeFile(file) {
+  if (!file || !/^image\/(jpeg|png|webp)$/.test(file.type)) { toast('Please choose a JPG, PNG or WebP image', true); return; }
+  $('ph-label').textContent = 'Uploading…';
+  try { pf.photo_url.value = await api.upload(file); syncPhoto(); toast('Photo ready'); }
+  catch (err) { toast('Upload failed: ' + err.message, true); syncPhoto(); }
+}
+$('ph-file').addEventListener('change', (e) => takeFile(e.target.files[0]));
+const drop = $('drop');
+['dragenter', 'dragover'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', (e) => takeFile(e.dataTransfer.files[0]));
+
+const closeDr = () => dr.close();
+$('d-x').addEventListener('click', closeDr); $('d-cancel').addEventListener('click', closeDr);
+pf.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!pf.plot_no.value.trim()) { toast('Plot number is required', true); pf.plot_no.focus(); return; }
+  if (!(+pf.size.value > 0)) { toast('Size is required', true); pf.size.focus(); return; }
+  if (!pf.on_request.checked && pf.price_cr.value && !(+pf.price_cr.value > 0)) { toast('Price must be more than 0', true); return; }
+  if (pf.map_url.value && !/^https:\/\//.test(pf.map_url.value)) { toast('Map link must start with https://', true); return; }
+  const p = {
+    id: editingId, project: pf.project.value, sector: pf.sector.value.trim(), location: pf.location.value.trim(),
+    plot_no: pf.plot_no.value.trim(), size: +pf.size.value, size_unit: pf.size_unit.value,
+    price_cr: pf.on_request.checked || !pf.price_cr.value ? null : +(+pf.price_cr.value).toFixed(2),
+    status: pf.status.value, registry: pf.registry.value, corner: pf.corner.checked, park_facing: pf.park_facing.checked,
+    facing: pf.facing.value, road: pf.road.value.trim(), features: pf.features.value.split(',').map((s) => s.trim()).filter(Boolean).slice(0, 10),
+    photo_url: pf.photo_url.value, map_url: pf.map_url.value.trim(), notes: pf.notes.value.trim(),
+    featured: pf.featured.checked, published: pf.published.checked, sort: parseInt(pf.sort.value, 10) || 100,
+  };
+  const btn = $('d-save'); btn.disabled = true; btn.textContent = 'Saving…';
+  try { await api.save(p); dr.close(); toast(editingId ? 'Plot updated' : 'Plot added'); await refresh(); }
+  catch (err) { toast('Could not save: ' + err.message, true); }
+  finally { btn.disabled = false; btn.textContent = 'Save plot'; }
+});
+$('b-add').addEventListener('click', () => openDrawer());
+
+/* ---------- CSV import / export ---------- */
+const COLS = ['project','sector','location','plot_no','size','size_unit','price_cr','status','registry','corner','park_facing','facing','road','features','map_url','notes','featured','published','sort'];
+function toCsv(rows) {
+  const cell = (v) => { v = Array.isArray(v) ? v.join('; ') : v ?? ''; v = String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  return [COLS.join(','), ...rows.map((r) => COLS.map((c) => cell(r[c])).join(','))].join('\n');
+}
+function parseCsv(text) {
+  const out = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ',') { row.push(cur); cur = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cur); out.push(row); row = []; cur = ''; }
+    else cur += ch;
+  }
+  if (cur || row.length) { row.push(cur); out.push(row); }
+  return out.filter((r) => r.some((c) => c.trim()));
+}
+$('b-export').addEventListener('click', () => {
+  const blob = new Blob(['﻿' + toCsv(filtered())], { type: 'text/csv' });
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `skd-plots-${new Date().toISOString().slice(0, 10)}.csv` });
+  a.click(); URL.revokeObjectURL(a.href);
+});
+$('b-import').addEventListener('click', () => $('csv-file').click());
+$('csv-file').addEventListener('change', async (e) => {
+  const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+  const rows = parseCsv((await file.text()).replace(/^﻿/, ''));
+  if (rows.length < 2) { toast('That file has no plot rows', true); return; }
+  const head = rows[0].map((h) => h.trim().toLowerCase().replace(/\s+/g, '_'));
+  if (!head.includes('plot_no') || !head.includes('size')) { toast('The CSV needs at least plot_no and size columns. Export first to get the template.', true); return; }
+  const yes = (v) => /^(1|true|yes|y)$/i.test(String(v).trim());
+  const plots = rows.slice(1).map((r) => {
+    const o = Object.fromEntries(head.map((h, i) => [h, (r[i] ?? '').trim()]));
+    return {
+      ...o, features: o.features ? o.features.split(/[;|]/).map((s) => s.trim()).filter(Boolean) : [],
+      price_cr: o.price_cr ? +o.price_cr : null, size: +o.size, sort: +o.sort || 100,
+      corner: yes(o.corner), park_facing: yes(o.park_facing), featured: yes(o.featured), published: o.published === '' || o.published === undefined ? true : yes(o.published),
+      status: (o.status || 'available').toLowerCase().replace(/\s+/g, '_'), registry: (o.registry || '').toLowerCase(),
+    };
+  }).filter((p) => p.plot_no && p.size > 0);
+  if (!plots.length) { toast('No valid rows found', true); return; }
+  if (!confirm(`Add ${plots.length} plot${plots.length > 1 ? 's' : ''} from ${file.name}?`)) return;
+  let ok = 0;
+  for (const p of plots) { try { await api.save({ ...p, id: '' }); ok++; } catch (err) { console.warn(err); } }
+  toast(`${ok} of ${plots.length} plots imported`, ok < plots.length); refresh();
+});
+$('b-reset').addEventListener('click', async () => { if (confirm('Reset demo data to the original 16 plots? Your demo changes in this browser will be lost.')) { await api.reset(); refresh(); toast('Demo data reset'); } });
+
+boot().catch((e) => { toast('Could not start: ' + e.message, true); console.error(e); });
+</script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Dholera · SKD Group</title>
+<meta name="description" content="Why Dholera SIR: 920 sq km, the 109 km Ahmedabad–Dholera Expressway, a new international airport and Tata's ₹91,000 Cr chip fab. Plus what to check before you buy land in Dholera.">
+<link rel="icon" href="assets/brand/skd-emblem.png">
+<link rel="stylesheet" href="css/site.css?v=6">
+<style>
+/* page: dholera */
+.dh-hero{height:90vh;min-height:640px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.dh-hero::after{background:linear-gradient(180deg,rgba(10,16,20,.5) 0%,rgba(10,16,20,0) 16%)}
+.story{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.story p.body{font-size:17px;color:var(--ink-2);margin:18px 0 0;line-height:1.7}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pair figure{margin:0;position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5;box-shadow:var(--shadow)}
+.pair figure:last-child{transform:translateY(36px)}
+.pair img{width:100%;height:100%;object-fit:cover}
+.pair figcaption{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(255,255,255,.95);border-radius:14px;padding:10px 14px}
+.pair figcaption b{display:block;font-size:15px}
+.pair figcaption span{font-size:13px;color:var(--ink-3)}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:250px;gap:16px}
+.tile{position:relative;border-radius:24px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;isolation:isolate}
+.tile>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .9s}
+.tile:hover>img{transform:scale(1.05)}
+.tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,12,16,.86) 0%,rgba(8,12,16,.35) 50%,rgba(8,12,16,0) 75%)}
+.tile.big{grid-column:span 2;grid-row:span 2;padding:32px}
+.tile.wide{grid-column:span 2}
+.tile h3{color:#fff;font-size:20px}
+.tile.big h3{font-size:clamp(22px,2vw,28px)}
+.tile p{margin:6px 0 0;font-size:14.5px;color:rgba(255,255,255,.88);max-width:440px}
+.tile .tnum{font-size:13px;font-weight:700;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);padding:5px 11px;border-radius:999px;align-self:flex-start;margin-bottom:10px}
+.tile.solid{background:linear-gradient(150deg,#2F4A37,#4E7458);}
+.tile.solid::before{display:none}
+.tile.solid .big-n{font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.tile .img-note{top:14px;right:14px}
+.scale{margin-top:30px;display:grid;gap:18px}
+.srow{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
+.srow .lbl b{display:block;font-size:17px}
+.srow .lbl span{font-size:14px;color:var(--ink-3)}
+.track{height:18px;border-radius:999px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:var(--w);border-radius:999px;background:#C9D9C2;transform-origin:left;transform:scaleX(0);transition:transform 1.3s cubic-bezier(.2,.7,.2,1) .2s}
+.srow.hl .track i{background:var(--sage-ink)}
+.srow.hl .lbl b{color:var(--sage-ink)}
+.reveal.in .track i{transform:none}
+.map-card{border-radius:28px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.map-card img{width:100%;display:block}
+.igroup+.igroup{margin-top:44px}
+.igroup .ghead{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.igroup .ghead h3{font-size:21px}
+.badge{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px}
+.badge.done{background:var(--sage-ink);color:#fff}
+.badge.next{background:var(--peach);color:var(--saffron-d)}
+.igrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.icard{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid rgba(47,74,55,.12);border-radius:20px;padding:14px 16px;transition:transform .25s,box-shadow .25s}
+.icard:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+.icard img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--line)}
+.icard b{display:block;font-size:15.5px;line-height:1.3}
+.icard span{display:block;font-size:13.5px;color:var(--ink-3);margin-top:3px;line-height:1.4}
+.journey.dj::before{background:var(--sage-mid)}
+.sticky-col{position:sticky;top:120px}
+.checklist{list-style:none;padding:0;margin:0;counter-reset:c}
+.checklist li{position:relative;padding:24px 0 24px 64px;border-top:1px solid var(--line)}
+.checklist li:last-child{border-bottom:1px solid var(--line)}
+.checklist li::before{counter-increment:c;content:counter(c);position:absolute;left:0;top:22px;width:40px;height:40px;border-radius:50%;background:#fff;border:1.5px solid var(--saffron);color:var(--saffron-d);font-weight:800;display:grid;place-items:center}
+.checklist h3{font-size:19px}
+.checklist p{color:var(--ink-2);font-size:15.5px;margin:8px 0 0}
+.bridge{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:stretch}
+.bridge>div:last-child{display:flex;flex-direction:column;justify-content:center}
+.answers{list-style:none;padding:0;margin:24px 0 0;border-top:1px solid rgba(47,74,55,.16)}
+.answers li{display:grid;grid-template-columns:100px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid rgba(47,74,55,.16)}
+.answers b{color:var(--sage-ink)}
+.answers span{color:var(--ink-2);font-size:15.5px}
+.amen{display:grid;grid-template-columns:repeat(8,1fr);gap:16px;margin-top:56px}
+.amen figure{margin:0;text-align:center}
+.amen img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 10px 26px rgba(20,30,36,.1);transition:transform .3s}
+.amen figure:hover img{transform:translateY(-4px)}
+.amen figcaption{font-size:14px;font-weight:600;margin-top:10px}
+.loc{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+.dist{list-style:none;padding:0;margin:22px 0 0}
+.dist li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px;color:var(--ink-2)}
+.dist li b{color:var(--ink);font-size:17px;white-space:nowrap}
+.dist li:first-child{border-top:1px solid var(--line)}
+@media (max-width:1100px){.igrid{grid-template-columns:repeat(2,1fr)}.amen{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:960px){
+  .story,.bridge,.loc{grid-template-columns:1fr}
+  .sticky-col{position:static}
+  .bento{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .dh-hero{height:400px;min-height:0}
+  .dh-hero video{object-position:60% 50%}
+  .dh-hero+.stat-card-wrap{margin-top:20px}
+  .bento{grid-template-columns:1fr;grid-auto-rows:auto}
+  .tile{min-height:240px}
+  .tile.big,.tile.wide{grid-column:auto;grid-row:auto}
+  .tile.big{min-height:340px;padding:24px}
+  .igrid{grid-template-columns:1fr}
+  .srow{grid-template-columns:1fr;gap:8px}
+  .answers li{grid-template-columns:1fr;gap:2px}
+  .checklist li{padding-left:56px}
+  .pair figure:last-child{transform:translateY(24px)}
+  .amen{gap:12px}
+  .amen figcaption{font-size:12.5px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER (copy exactly on every page; inner pages without a dark hero add class "light") ===== -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="index.html" class="brand"><img src="assets/brand/skd-emblem.png" alt=""><span>SKD Group<small>Since 2011</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="yamuna-expressway.html">Yamuna Expressway</a>
+      <a href="dholera.html" data-match="anandvan.html">Dholera</a>
+      <a href="plots.html">Available plots</a>
+      <a href="about.html">About us</a>
+      <a href="contact.html">Contact us</a>
+    </nav>
+    <div class="header-cta">
+      <a class="phone" href="tel:+919091010909">+91 90910 10909</a>
+      <a class="btn btn-primary btn-sm" href="contact.html">Book a site visit</a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile">
+    <a href="yamuna-expressway.html">Yamuna Expressway</a>
+    <a href="dholera.html">Dholera</a>
+    <a href="anandvan.html">SKD Anandvan</a>
+    <a href="plots.html">Available plots</a>
+    <a href="about.html">About us</a>
+    <a href="contact.html">Contact us</a>
+    <a href="contact.html">Book a site visit</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ===== HERO: 3D flythrough ===== -->
+<section class="hero dh-hero">
+  <video data-bg autoplay muted loop playsinline preload="auto" poster="assets/video/dholera-3d-poster.jpg?v=2">
+    <source src="assets/video/dholera-3d.mp4?v=2" type="video/mp4">
+  </video>
+  <h1 class="sr-only">SKD Anandvan, Dholera: Dholera Is Being Built Before the City Arrives</h1>
+  <div class="hero-note">SKD Anandvan, 3D walkthrough</div>
+</section>
+
+<!-- ===== NUMBERS ===== -->
+<div class="wrap stat-card-wrap">
+  <div class="stat-card reveal">
+    <div><b>920 sq km</b><span>India's first greenfield smart city</span></div>
+    <div><b>109 km</b><span>Ahmedabad–Dholera Expressway, now open</span></div>
+    <div><b>₹91,000 Cr</b><span>Tata's semiconductor plant</span></div>
+    <div><b>4,400 MW</b><span>Solar park powering industry</span></div>
+  </div>
+</div>
+
+<!-- ===== STORY ===== -->
+<section class="section">
+  <div class="wrap story">
+    <div class="reveal">
+      <h2>We Have Seen This Before</h2>
+      <p class="body">In 2011 the Yamuna Expressway was farmland with a road through it. Then came the sectors, the power lines and an international airport. Dholera has the same pattern, and this time we are not just advising. We are building.</p>
+      <div class="btn-row"><a class="btn btn-ghost" href="yamuna-expressway.html">Our Yamuna Expressway story</a></div>
+    </div>
+    <div class="pair reveal">
+      <figure><img src="assets/img/noida-skyline.jpg" alt="Towers along the Yamuna Expressway at sunset"><figcaption><b>Yamuna Expressway</b><span>Where we advise, since 2011</span></figcaption></figure>
+      <figure><img src="assets/dholera/dh-expressway.jpg" alt="The Ahmedabad–Dholera Expressway at sunrise"><figcaption><b>Dholera</b><span>Where we build, today</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GROWTH DRIVERS (bento) ===== -->
+<section class="section bg-cream">
+  <div class="wrap">
+    <div class="head reveal"><h2>Six Forces Shaping Dholera</h2></div>
+    <div class="bento">
+      <div class="tile big reveal"><img src="assets/dholera/dh-tata-fab.jpg" alt="Engineers in clean-room suits inspecting a silicon wafer"><span class="img-note">Artist's impression</span><span class="tnum">₹91,000 Cr</span><h3>Tata's Semiconductor Plant</h3><p>India's first commercial chip fab, bringing thousands of skilled jobs to Dholera.</p></div>
+      <div class="tile reveal"><img src="assets/dholera/dh-airport.jpg" alt="A modern airport terminal at dusk"><span class="tnum">1,426 ha</span><h3>International Airport</h3><p>Runway and ATC tower complete.</p></div>
+      <div class="tile reveal"><img src="assets/dholera/dh-expressway.jpg" alt="A wide expressway through green fields"><span class="tnum">109 km</span><h3>New Expressway</h3><p>Ahmedabad in about an hour.</p></div>
+      <div class="tile reveal"><img src="assets/dholera/dh-solar.jpg" alt="A solar plant with solar panels beside it at sunrise"><span class="tnum">4,400 MW</span><h3>Solar Park</h3><p>Steady green power for industry.</p></div>
+      <div class="tile reveal"><img src="assets/dholera/dh-lothal.jpg" alt="An ancient Harappan port with boats and traders"><span class="tnum">4,500 years</span><h3>Lothal Heritage</h3><p>7.9 km from SKD Anandvan.</p></div>
+      <div class="tile wide reveal"><img src="assets/img/dholera-fab-airport.jpg" alt="A planned smart city with factories and an airport"><span class="img-note">Artist's impression</span><h3>A Planned Smart City</h3><p>Roads, underground power, water and fibre laid before the city fills up.</p></div>
+      <div class="tile wide reveal"><img src="assets/dholera/dh-wafer.jpg" alt="A silicon wafer with colourful microchips"><h3>An Electronics Hub</h3><p>Chip making, solar panels and the suppliers that follow them.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SCALE ===== -->
+<section class="section">
+  <div class="wrap split">
+    <div class="reveal">
+      <h2>Bigger Than Singapore</h2>
+      <div class="scale" aria-label="Area comparison in square kilometres">
+        <div class="srow hl"><div class="lbl"><b>Dholera SIR</b><span>920 sq km</span></div><div class="track"><i style="--w:100%"></i></div></div>
+        <div class="srow"><div class="lbl"><b>Singapore</b><span>728 sq km</span></div><div class="track"><i style="--w:79.1%"></i></div></div>
+        <div class="srow"><div class="lbl"><b>Mumbai</b><span>603 sq km</span></div><div class="track"><i style="--w:65.5%"></i></div></div>
+        <div class="srow"><div class="lbl"><b>Ahmedabad</b><span>505 sq km</span></div><div class="track"><i style="--w:54.9%"></i></div></div>
+      </div>
+    </div>
+    <div class="map-card reveal"><img src="assets/dholera/dh-sirmap.jpg" alt="Dholera SIR land-use plan compared with Ahmedabad, Singapore and Mumbai" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- ===== INFRASTRUCTURE ===== -->
+<section class="section bg-sage">
+  <div class="wrap">
+    <div class="head reveal"><h2>Already Built, Not Just Planned</h2></div>
+    <div class="igroup reveal">
+      <div class="ghead"><span class="badge done">Built</span><h3>Drive Past It on Your Visit</h3></div>
+      <div class="igrid"><div class="icard"><img src="assets/dholera/icons/in_expressway.jpg" alt="" loading="lazy"><div><b>Ahmedabad–Dholera Expressway</b><span>109 km, four-lane, access-controlled</span></div></div><div class="icard"><img src="assets/dholera/icons/in_abcd.jpg" alt="" loading="lazy"><div><b>ABCD building</b><span>City administration and operations centre</span></div></div><div class="icard"><img src="assets/dholera/icons/in_roads.jpg" alt="" loading="lazy"><div><b>Internal roads</b><span>70 km built, 18 to 70 m wide</span></div></div><div class="icard"><img src="assets/dholera/icons/in_utility.jpg" alt="" loading="lazy"><div><b>Utility corridor</b><span>Water, power, gas and fibre underground</span></div></div><div class="icard"><img src="assets/dholera/icons/in_power.jpg" alt="" loading="lazy"><div><b>Power substations</b><span>33/66 kV and 220 kV, by Torrent Power</span></div></div><div class="icard"><img src="assets/dholera/icons/in_wtp.jpg" alt="" loading="lazy"><div><b>Water treatment plant</b><span>50 MLD, expandable to 150 MLD</span></div></div><div class="icard"><img src="assets/dholera/icons/in_water.jpg" alt="" loading="lazy"><div><b>Water storage</b><span>2 balancing and 9 service reservoirs</span></div></div><div class="icard"><img src="assets/dholera/icons/in_canal.jpg" alt="" loading="lazy"><div><b>Canal front</b><span>6.5 km storm-water canal</span></div></div></div>
+    </div>
+    <div class="igroup reveal">
+      <div class="ghead"><span class="badge next">Under way</span><h3>Coming Next</h3></div>
+      <div class="igrid"><div class="icard"><img src="assets/dholera/icons/in_airport.jpg" alt="" loading="lazy"><div><b>Dholera International Airport</b><span>Runway and ATC tower complete</span></div></div><div class="icard"><img src="assets/dholera/icons/in_hospital.jpg" alt="" loading="lazy"><div><b>Multi-speciality hospital</b><span>200 beds with ICU and emergency</span></div></div><div class="icard"><img src="assets/dholera/icons/in_school.jpg" alt="" loading="lazy"><div><b>School</b><span>Up to higher secondary</span></div></div><div class="icard"><img src="assets/dholera/icons/in_hotel.jpg" alt="" loading="lazy"><div><b>Corporate hotel</b><span>100+ rooms on an allotted plot</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TIMELINE ===== -->
+<section class="section">
+  <div class="wrap">
+    <div class="head reveal"><h2>Dholera From 2009 to 2026</h2></div>
+    <div class="journey dj reveal">
+      <div class="j sage"><div class="yr">2009</div><h4>Declared a Special Investment Region</h4><p>Gujarat notifies Dholera on the Delhi–Mumbai Industrial Corridor.</p></div>
+      <div class="j sage"><div class="yr">2024</div><h4>Tata lays the foundation stone</h4><p>Work begins on the ₹91,000 Cr semiconductor plant.</p></div>
+      <div class="j sage"><div class="yr">2025</div><h4>Airport runway and ATC tower</h4><p>The airside of Dholera International Airport is complete.</p></div>
+      <div class="j sage"><div class="yr">2026</div><h4>Expressway opens to traffic</h4><p>Ahmedabad to Dholera in about an hour.</p></div>
+      <div class="j sage"><div class="yr">Coming next</div><h4>Terminal and chip plant</h4><p>The airport terminal and the Tata plant begin operations.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHECKLIST ===== -->
+<section class="section bg-cream" id="checklist">
+  <div class="wrap split" style="align-items:start;gap:64px">
+    <div class="reveal sticky-col">
+      <h2>Six Questions Before You Buy</h2>
+      <img class="faq-art" src="assets/illus/property-agreement_olsb.svg" alt="">
+      <div class="btn-row"><a class="btn btn-primary" href="https://wa.me/919091010909?text=Please%20help%20me%20check%20a%20Dholera%20plot%20I%20am%20considering">Ask us to check a plot</a></div>
+    </div>
+    <ol class="checklist reveal">
+      <li><h3>Is It Inside a TP Scheme, and at What Stage?</h3><p>Inside the SIR, a share of each holding goes to roads and amenities, and your final plot can be reshaped or moved. Ask for the TP number and its stage.</p></li>
+      <li><h3>Is the Land NA, and Is the Title Clean?</h3><p>Ask for the NA order, the 7/12 extract and the mutation entries. Agricultural land sold as "plots" without NA is the most common trap.</p></li>
+      <li><h3>What Will Be Registered in Your Name?</h3><p>A registered sale deed with a plot number and dimensions, or only an agreement? Ask for the actual plot area, not just the sale size.</p></li>
+      <li><h3>Are the Distances Honest?</h3><p>Get the survey number, drop a pin and measure by road from the plot, not from the SIR boundary.</p></li>
+      <li><h3>What Has the Developer Delivered?</h3><p>How long have they been in real estate, who signs the sale deed, and can you speak to past buyers?</p></li>
+      <li><h3>Is the Layout Approved?</h3><p>Compare the brochure with the approved layout, and ask who builds and maintains the roads and gardens.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== ANANDVAN ===== -->
+<section class="section bg-sage">
+  <div class="wrap">
+    <div class="bridge">
+      <div class="tall-media reveal">
+        <img src="assets/dholera/dh-township.jpg?v=2" alt="Aerial view of SKD Anandvan: plotted lanes, gardens, clubhouse, temple and the SKD Anandvan entry gate">
+        <span class="img-note">Artist's impression</span>
+        <div class="c-badge float-a" style="left:22px;bottom:22px"><span class="ic sage">21.16</span><div><b>SKD Anandvan</b><small>21.16-acre gated township, Anandpur</small></div></div>
+      </div>
+      <div class="reveal">
+        <h2>Why We Chose This Land</h2>
+        <ul class="answers">
+          <li><b>Zone</b><span>Free zone, outside the SIR TP schemes</span></li>
+          <li><b>Papers</b><span>NA approved, NOC received, clear title</span></li>
+          <li><b>Distance</b><span>0.93 km from the expressway, 9.3 km from the airport</span></li>
+          <li><b>Developer</b><span>SKD Group, 15+ years and 5,000+ clients</span></li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-sage" href="anandvan.html">Explore SKD Anandvan</a>
+          <a class="btn btn-ghost" href="https://wa.me/919091010909?text=Please%20send%20me%20the%20SKD%20Anandvan%20brochure">Get the brochure</a>
+        </div>
+      </div>
+    </div>
+    <div class="amen reveal"><figure><img src="assets/dholera/icons/am_gate.jpg" alt="" loading="lazy"><figcaption>Grand entry gate</figcaption></figure><figure><img src="assets/dholera/icons/am_clubhouse.jpg" alt="" loading="lazy"><figcaption>Clubhouse</figcaption></figure><figure><img src="assets/dholera/icons/am_pool.jpg" alt="" loading="lazy"><figcaption>Swimming pool</figcaption></figure><figure><img src="assets/dholera/icons/am_gym.jpg" alt="" loading="lazy"><figcaption>Gym</figcaption></figure><figure><img src="assets/dholera/icons/am_park.jpg" alt="" loading="lazy"><figcaption>Garden parks</figcaption></figure><figure><img src="assets/dholera/icons/am_play.jpg" alt="" loading="lazy"><figcaption>Kids' play area</figcaption></figure><figure><img src="assets/dholera/icons/am_temple.jpg" alt="" loading="lazy"><figcaption>Temple</figcaption></figure><figure><img src="assets/dholera/icons/am_yoga.jpg" alt="" loading="lazy"><figcaption>Yoga lawn</figcaption></figure></div>
+  </div>
+</section>
+
+<!-- ===== LOCATION ===== -->
+<section class="section">
+  <div class="wrap loc">
+    <div class="map-card reveal"><img src="assets/dholera/dh-locmap.jpg" alt="Location map of SKD Anandvan at Anandpur, near the Ahmedabad–Dholera Expressway, the airport and Lothal" loading="lazy"></div>
+    <div class="reveal">
+      <h2>Close to Everything</h2>
+      <ul class="dist">
+        <li>Ahmedabad–Dholera Expressway<b>0.93 km</b></li>
+        <li>Kamiyala Dham<b>3.5 km</b></li>
+        <li>Dholera SIR boundary<b>About 7 km</b></li>
+        <li>Lothal heritage site<b>7.9 km</b></li>
+        <li>Dholera International Airport<b>9.3 km</b></li>
+      </ul>
+      <p class="small" style="margin-top:14px">Approximate distances from SKD Anandvan.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VIDEOS ===== -->
+<section class="section bg-cream">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <div class="head"><h2>Pawan Sir on Dholera, in Plain Words</h2></div>
+      <a class="btn btn-ghost" href="https://www.youtube.com/@skdpropworld2011" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg>Our YouTube channel</a>
+    </div>
+    <div class="grid g2" style="gap:32px">
+      <a class="reveal" href="https://www.youtube.com/watch?v=4nl9igCNX5k" target="_blank" rel="noopener">
+        <div class="vid"><img src="assets/youtube/t1.jpg" alt="Podcast thumbnail: Dholera SIR me ab invest karein ya thoda aur wait?" loading="lazy"><span class="play"></span></div>
+        <div class="vid-title">Should you invest in Dholera SIR now, or wait?</div>
+      </a>
+      <a class="reveal" href="https://www.youtube.com/watch?v=yNgxwj3mqXQ" target="_blank" rel="noopener">
+        <div class="vid"><img src="assets/youtube/t2.jpg" alt="Video thumbnail: Why Dholera?" loading="lazy"><span class="play"></span></div>
+        <div class="vid-title">Why Dholera? India's next big investment destination</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VISIT ===== -->
+<section class="section bg-peach" id="visit">
+  <div class="wrap visit">
+    <div class="visit-img reveal">
+      <img src="assets/people/stock/family-dholera.jpg" alt="A smiling young family with their baby, outdoors among green trees" style="object-position:center 35%">
+      <div class="c-badge float-a"><span class="ic">☎</span><div><b>+91 90910 10909</b><small>Call or WhatsApp, Mon to Sat</small></div></div>
+    </div>
+    <div class="reveal">
+      <h2 style="margin-bottom:24px">Visit SKD Anandvan</h2>
+      <form class="form" data-whatsapp>
+        <div class="row2">
+          <label class="field"><span>Your name</span><input name="Name" required autocomplete="name"></label>
+          <label class="field"><span>Phone or WhatsApp</span><input name="Phone" required inputmode="tel" autocomplete="tel"></label>
+        </div>
+        <label class="field"><span>I am interested in</span>
+          <select name="Interested in"><option>SKD Anandvan, Dholera</option><option>Plots on the Yamuna Expressway</option><option>Both, please advise me</option></select></label>
+        <label class="field"><span>Anything else (optional)</span><textarea name="Message" placeholder="For example: 200 sq yd plot, visiting from Ahmedabad"></textarea></label>
+        <button class="btn btn-primary" type="submit">Book my free site visit</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER (copy exactly on every page) ===== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a href="index.html" class="brand"><img src="assets/brand/skd-emblem.png" alt=""><span>SKD Group</span></a>
+        <p class="about">Verified plots on the Yamuna Expressway since 2011, and developers of SKD Anandvan in Dholera.</p>
+      </div>
+      <div><h4>Places</h4><ul><li><a href="yamuna-expressway.html">Yamuna Expressway</a></li><li><a href="plots.html">Available plots</a></li><li><a href="dholera.html">Why Dholera</a></li><li><a href="anandvan.html">SKD Anandvan</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="about.html#careers">Careers</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="plots.html">Available plots</a></li><li><a href="anandvan.html">SKD Anandvan</a></li><li><a href="contact.html">Contact us</a></li></ul></div>
+      <div><h4>Talk to us</h4><ul><li><a href="tel:+919091010909">+91 90910 10909</a></li><li><a href="mailto:info@skdpropworld.com">info@skdpropworld.com</a></li><li style="color:var(--ink-2)">Alpha 1 Commercial Belt, Greater Noida</li></ul></div>
+    </div>
+    <div class="legal">
+      <span>© <span data-year>2026</span> SKD Group. SKD PropWorld Pvt. Ltd. and SKD Empire Developers LLP.</span>
+      <span>Prices, sizes and layouts are indicative and subject to final approvals. Videos marked "artist's impression" are illustrative.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="float">
+  <a class="call" href="tel:+919091010909" aria-label="Call us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+  <a class="wa" href="https://wa.me/919091010909" aria-label="WhatsApp us"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+</div>
+
+<script src="js/config.js?v=3"></script>
+<script src="js/site.js?v=5"></script>
+</body>
+</html>

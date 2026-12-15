@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Available Plots · SKD Group</title>
+<meta name="description" content="Verified plots available now: 16 YEIDA plots on the Yamuna Expressway in Sectors 16, 17, 18, 20 and 22D, and 473 plots of 200, 250 and 300+ sq yd in SKD Anandvan, Dholera. Filter, shortlist and book a free site visit.">
+<link rel="icon" href="assets/brand/skd-emblem.png">
+<link rel="stylesheet" href="css/site.css?v=6">
+<style>
+/* page: available plots */
+.pl-hero img{object-position:center 60%}
+.loc-pick{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.lp{position:relative;border-radius:28px;overflow:hidden;min-height:400px;display:flex;align-items:flex-end;padding:30px;isolation:isolate;color:#fff}
+.lp>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1s}
+.lp:hover>img{transform:scale(1.05)}
+.lp::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,12,16,.82) 0%,rgba(8,12,16,.25) 55%,rgba(8,12,16,0) 100%)}
+.lp .in{width:100%}
+.lp h3{font-size:30px;color:#fff;letter-spacing:-.02em}
+.lp .facts3{display:flex;gap:26px;margin:16px 0 20px;flex-wrap:wrap}
+.lp .facts3 b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em}
+.lp .facts3 span{font-size:13.5px;color:rgba(255,255,255,.82)}
+.lp .tag{position:absolute;left:22px;top:22px;background:rgba(255,255,255,.95);color:var(--ink);font-size:13px;font-weight:700;padding:7px 13px;border-radius:999px}
+.lp .note{position:absolute;right:18px;top:24px;font-size:12px;color:rgba(255,255,255,.85)}
+/* filters */
+.fbar{position:sticky;top:84px;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 10px 30px rgba(20,30,36,.07)}
+.seg{display:flex;gap:4px;background:var(--cream);border-radius:16px;padding:4px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;font:inherit;font-size:14.5px;font-weight:700;color:var(--ink-2);padding:10px 16px;border-radius:12px;cursor:pointer;transition:background .2s,color .2s}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--ink);color:#fff}
+.sels{display:flex;gap:10px;margin-left:auto;flex-wrap:wrap}
+.sels select{height:44px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:14.5px;font-weight:600;color:var(--ink);padding:0 36px 0 14px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231F2D35' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;cursor:pointer}
+.sels select:focus{outline:none;border-color:var(--saffron)}
+.rbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 18px;font-size:15px;color:var(--ink-2)}
+.rbar b{color:var(--ink)}
+.linkbtn{border:0;background:none;font:inherit;font-weight:700;color:var(--saffron-d);cursor:pointer;padding:0}
+.pgrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s;animation:pcin .45s ease both}
+@keyframes pcin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.pc:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.pc .pi{position:relative;aspect-ratio:16/10;overflow:hidden}
+.pc .pi img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.pc:hover .pi img{transform:scale(1.06)}
+.pc .pi::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,12,16,.55),rgba(8,12,16,0) 45%)}
+.pc .badges{position:absolute;left:14px;top:14px;display:flex;gap:6px;flex-wrap:wrap;z-index:2;max-width:calc(100% - 70px)}
+.pc .badges span{background:rgba(255,255,255,.95);color:var(--ink);font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px}
+.pc .badges span.reg{background:var(--sage);color:var(--sage-ink)}
+.pc .badges span.hot{background:var(--saffron);color:#fff}
+.pc .heart{position:absolute;right:14px;top:14px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.95);display:grid;place-items:center;cursor:pointer;color:var(--ink-2);transition:transform .2s,color .2s}
+.pc .heart:hover{transform:scale(1.08)}
+.pc .heart svg{width:19px;height:19px}
+.pc .heart.on{color:#E0453A}
+.pc .heart.on svg{fill:currentColor}
+.pc .sz{position:absolute;left:16px;bottom:14px;z-index:2;color:#fff}
+.pc .sz b{font-size:26px;font-weight:800;letter-spacing:-.03em}
+.pc .sz span{font-size:14px;opacity:.9;margin-left:6px}
+.pc .pb{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.pc .meta{font-size:14px;color:var(--ink-3)}
+.pc h3{font-size:21px;margin-top:2px}
+.pc .feats{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pc .feats span{font-size:13px;font-weight:600;padding:6px 11px;border-radius:10px;background:var(--cream);color:var(--ink-2)}
+.pc .pr{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line);margin-top:18px}
+.pc .pr b{font-size:26px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.pc .pr small{display:block;font-size:12.5px;color:var(--ink-3);margin-top:6px}
+.pc .pr .rate{text-align:right;font-size:13px;color:var(--ink-3)}
+.pc .pr .rate em{display:block;font-style:normal;font-size:15px;font-weight:700;color:var(--ink-2)}
+.pc .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.pc .acts .btn{justify-content:center;padding-left:10px;padding-right:10px}
+.empty{text-align:center;background:#fff;border:1px dashed var(--line);border-radius:24px;padding:48px 24px}
+.empty h3{font-size:24px}
+.empty .btn-row{justify-content:center}
+.fine{font-size:13.5px;color:var(--ink-3);margin-top:18px}
+/* shortlist bar */
+.sbar{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);z-index:60;background:var(--ink);color:#fff;border-radius:999px;padding:10px 10px 10px 24px;display:flex;align-items:center;gap:16px;box-shadow:0 20px 50px rgba(10,16,20,.35);transition:transform .4s cubic-bezier(.2,.8,.2,1);max-width:calc(100% - 32px)}
+.sbar.show{transform:translate(-50%,0)}
+.sbar .n{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:50%;background:#E0453A;font-weight:800;font-size:14px;margin-right:8px}
+.sbar .t{font-weight:700;font-size:15px;white-space:nowrap}
+.sbar .clr{border:0;background:none;color:rgba(255,255,255,.7);font:inherit;font-size:14px;cursor:pointer}
+/* anandvan */
+.av-split{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.av-plan{display:block;border-radius:26px;overflow:hidden;background:#FBFAF6;border:1px solid var(--line);box-shadow:var(--shadow);position:relative}
+.av-plan img{width:100%;display:block}
+.av-plan .zoom{position:absolute;right:16px;bottom:16px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:700;padding:9px 15px;border-radius:999px}
+.avs{display:flex;flex-direction:column;gap:14px}
+.avs .row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px;transition:border-color .2s,transform .2s}
+.avs .row:hover{border-color:var(--sage-ink);transform:translateX(4px)}
+.avs .row .big{font-size:32px;font-weight:800;letter-spacing:-.04em;line-height:1;min-width:92px}
+.avs .row .big small{display:block;font-size:13px;font-weight:600;letter-spacing:0;color:var(--ink-3);margin-top:4px}
+.avs .row b{display:block;font-size:16px}
+.avs .row span{font-size:14px;color:var(--ink-2)}
+.avs .row .cnt{font-size:13px;font-weight:700;color:var(--sage-ink);background:var(--sage);padding:6px 11px;border-radius:999px;white-space:nowrap}
+/* checks */
+.checks{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:c}
+.ck{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 22px;position:relative}
+.ck .icon{width:48px;height:48px;border-radius:14px;margin-bottom:18px}
+.ck::after{counter-increment:c;content:"0" counter(c);position:absolute;right:20px;top:22px;font-size:14px;font-weight:800;color:var(--line)}
+.ck b{display:block;font-size:18px}
+.ck span{display:block;font-size:14.5px;color:var(--ink-2);margin-top:6px;line-height:1.55}
+/* tools */
+.tools2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.tool{background:#fff;border:1px solid var(--line);border-radius:26px;padding:34px;display:flex;flex-direction:column}
+.tool .icon{margin-bottom:16px}
+.tool h3{font-size:24px;margin-bottom:24px}
+.range{display:block;margin-bottom:22px}
+.range .lbl{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-size:14.5px;font-weight:600}
+.range .lbl input{width:150px;height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:16px;font-weight:700;color:var(--ink);text-align:right}
+.range .lbl input:focus{outline:none;border-color:var(--saffron)}
+.range input[type=range]{width:100%;accent-color:var(--saffron);margin:0}
+.result{margin-top:auto;background:var(--peach);border-radius:20px;padding:24px 26px}
+.result .big{font-size:clamp(30px,3vw,42px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.result .big small{font-size:16px;font-weight:600;letter-spacing:0;color:var(--ink-2)}
+.result .split2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(168,72,11,.15)}
+.result .split2 span{display:block;font-size:13.5px;color:var(--ink-2)}
+.result .split2 b{font-size:17px}
+.conv .field{margin-bottom:14px}
+.conv .field span{display:flex;justify-content:space-between}
+.conv .field span em{font-style:normal;font-weight:500;color:var(--ink-3)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}
+.quick button{height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--ink-2);cursor:pointer}
+.quick button:hover{border-color:var(--saffron);color:var(--ink)}
+@media (max-width:1100px){.pgrid3{grid-template-columns:1fr 1fr}.checks{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:960px){
+  .loc-pick,.av-split,.tools2{grid-template-columns:1fr}
+  .sels{margin-left:0;width:100%}
+  .sels select{flex:1;min-width:0}
+}
+@media (max-width:640px){
+  .fbar{position:static;padding:10px}
+  .seg{width:100%;display:grid;grid-template-columns:1fr 1fr}
+  .seg button{padding:10px 8px;font-size:14px}
+  .sels{display:grid;grid-template-columns:1fr 1fr}
+  .sels select:last-child{grid-column:span 2}
+  .pgrid3,.checks{grid-template-columns:1fr}
+  .lp{min-height:340px;padding:22px}
+  .lp h3{font-size:25px}
+  .tool{padding:24px}
+  .range .lbl{flex-direction:column;align-items:stretch}
+  .range .lbl input{width:100%;text-align:left}
+  .avs .row{grid-template-columns:auto 1fr;gap:6px 16px}
+  .avs .row .cnt{grid-column:2;justify-self:start}
+  .sbar{left:16px;right:84px;transform:translateY(140%);padding:8px 8px 8px 14px;gap:8px;justify-content:space-between}
+  .sbar .lg{display:none}
+  .sbar.show{transform:none}
+  .sbar .t{font-size:14px}
+  .sbar .clr{display:none}
+  .sbar .btn{flex:none}
+  .sbar .t{overflow:hidden;text-overflow:ellipsis}
+}
+/* inventory v2 */
+.pc{position:relative}
+.pc .heart{z-index:3}
+.upd{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--sage-ink);background:var(--sage);padding:8px 14px;border-radius:999px}
+.upd i{width:8px;height:8px;border-radius:50%;background:#2BAA5E;box-shadow:0 0 0 0 rgba(43,170,94,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(43,170,94,0)}100%{box-shadow:0 0 0 0 rgba(43,170,94,0)}}
+.fbar{display:block}
+.frow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.search{flex:1;min-width:240px;display:flex;align-items:center;gap:10px;height:48px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;background:#fff}
+.search:focus-within{border-color:var(--saffron)}
+.search svg{width:18px;height:18px;color:var(--ink-3);flex:none}
+.search input{border:0;outline:0;font:inherit;font-size:15px;width:100%;background:transparent;color:var(--ink)}
+.fbar .sels{margin:12px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.fbar .sels select{width:100%}
+.pc.sk{min-height:470px;background:linear-gradient(90deg,#f3efe7 0%,#fbf8f2 50%,#f3efe7 100%);background-size:200% 100%;animation:sk 1.2s infinite linear;border:0}
+@keyframes sk{to{background-position:-200% 0}}
+.pc .pi{cursor:zoom-in;display:block;border:0;padding:0;width:100%;background:none}
+.pc .badges span.hold{background:#FFF4D6;color:#8A5A00}
+.pc .badges span.feat{background:var(--ink);color:#fff}
+.pc .acts{grid-template-columns:1fr auto}
+.pc .acts .btn-wa{font-size:14.5px}
+.pc .more{height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}
+.pc .more:hover{border-color:var(--ink)}
+.pc.on-hold .pi img{filter:saturate(.7)}
+.qv{border:0;padding:0;border-radius:28px;max-width:960px;width:calc(100% - 32px);max-height:calc(100vh - 40px);overflow:auto;box-shadow:0 40px 100px rgba(10,16,20,.35);color:var(--ink)}
+.qv::backdrop{background:rgba(14,22,28,.55);backdrop-filter:blur(4px)}
+.qv[open]{animation:qvin .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes qvin{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.qv-x{position:absolute;right:14px;top:14px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.95);font-size:16px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.qv-in{display:grid;grid-template-columns:1.05fr .95fr}
+.qv-img{position:relative;min-height:100%;background:var(--cream)}
+.qv-img img{width:100%;height:100%;object-fit:cover;min-height:420px;display:block}
+.qv-badges{position:absolute;left:16px;top:16px;display:flex;gap:6px;flex-wrap:wrap}
+.qv-badges span{background:rgba(255,255,255,.95);font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px}
+.qv-badges span.reg{background:var(--sage);color:var(--sage-ink)}
+.qv-badges span.hold{background:#FFF4D6;color:#8A5A00}
+.qv-body{padding:32px 32px 28px;display:flex;flex-direction:column}
+.qv-body .meta{font-size:14px;color:var(--ink-3)}
+.qv-body h3{font-size:28px;margin-top:2px}
+.qv-price{display:flex;align-items:baseline;gap:12px;margin-top:14px;flex-wrap:wrap}
+.qv-price b{font-size:34px;font-weight:800;letter-spacing:-.04em}
+.qv-price span{font-size:14px;color:var(--ink-3)}
+.qv-specs{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin:18px 0 0}
+.qv-specs div{padding:11px 0;border-bottom:1px solid var(--line)}
+.qv-specs dt{font-size:12.5px;color:var(--ink-3)}
+.qv-specs dd{margin:2px 0 0;font-size:15px;font-weight:700}
+.qv-notes{font-size:15px;color:var(--ink-2);margin:16px 0 0;line-height:1.6}
+.qv-cta{margin-top:22px;justify-content:center;height:54px;font-size:16.5px}
+.qv-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.qv-row .btn{justify-content:center;padding-left:8px;padding-right:8px;font-size:14px}
+.qv-map{margin-top:14px;font-size:14px;font-weight:700;color:var(--saffron-d)}
+.toast{position:fixed;left:50%;top:24px;transform:translate(-50%,-150%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:14.5px;font-weight:600;z-index:100;transition:transform .35s}
+.toast.show{transform:translate(-50%,0)}
+@media (max-width:1100px){.fbar .sels{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.qv-in{grid-template-columns:1fr}.qv-img img{min-height:0;aspect-ratio:16/10}.qv-body{padding:22px 20px 22px}.qv-body h3{font-size:24px}.qv-price b{font-size:28px}}
+@media (max-width:640px){
+  .fbar .sels{grid-template-columns:1fr 1fr}
+  .fbar .sels select:last-child{grid-column:span 2}
+  .search{min-width:0;width:100%;flex:none}
+  .seg{display:grid;grid-template-columns:1fr 1fr 1fr}
+  .seg button{padding:10px 4px;font-size:13px}
+  .qv{width:100%;max-width:none;max-height:92vh;margin:auto 0 0;border-radius:24px 24px 0 0}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header light">
+  <div class="wrap bar">
+    <a href="index.html" class="brand"><img src="assets/brand/skd-emblem.png" alt=""><span>SKD Group<small>Since 2011</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="yamuna-expressway.html">Yamuna Expressway</a>
+      <a href="dholera.html" data-match="anandvan.html">Dholera</a>
+      <a href="plots.html">Available plots</a>
+      <a href="about.html">About us</a>
+      <a href="contact.html">Contact us</a>
+    </nav>
+    <div class="header-cta">
+      <a class="phone" href="tel:+919091010909">+91 90910 10909</a>
+      <a class="btn btn-primary btn-sm" href="contact.html">Book a site visit</a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile">
+    <a href="yamuna-expressway.html">Yamuna Expressway</a>
+    <a href="dholera.html">Dholera</a>
+    <a href="anandvan.html">SKD Anandvan</a>
+    <a href="plots.html">Available plots</a>
+    <a href="about.html">About us</a>
+    <a href="contact.html">Contact us</a>
+    <a href="contact.html">Book a site visit</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ===== HERO ===== -->
+<section class="page-hero glass pl-hero">
+  <img src="assets/img/golden-hour.jpg" alt="A planned plotted township with tree-lined roads at golden hour">
+  <div class="wrap">
+    <div class="hero-glass">
+      <div class="crumbs-light"><a href="index.html">Home</a> / Available plots</div>
+      <div class="hero-pill"><span class="dot"></span>Updated every week</div>
+      <h1>Available Plots</h1>
+      <p class="hero-sub">Every plot here has been checked by our team before it reaches this page, on the Yamuna Expressway and in SKD Anandvan, Dholera.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#yamuna">Browse plots</a>
+        <a class="btn btn-glass" href="#visit">Book a free site visit</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-note">Artist's impression</div>
+</section>
+
+<div class="wrap stat-card-wrap">
+  <div class="stat-card reveal">
+    <div><b id="st-count">16</b><span>plots available now</span></div>
+    <div><b id="st-min">₹1.15 Cr</b><span>prices from</span></div>
+    <div><b>473</b><span>plots in SKD Anandvan</span></div>
+    <div><b>5,000+</b><span>clients since 2011</span></div>
+  </div>
+</div>
+
+<!-- ===== PICK A LOCATION ===== -->
+<section class="section">
+  <div class="wrap">
+    <div class="head reveal"><h2>Choose Where to Buy</h2></div>
+    <div class="loc-pick">
+      <a class="lp reveal" href="#yamuna">
+        <img src="assets/img/noida-skyline.jpg" alt="Towers along the Yamuna Expressway at sunset">
+        <span class="tag">Yamuna Expressway</span><span class="note">Artist's impression</span>
+        <div class="in">
+          <h3>YEIDA Plots Near Jewar Airport</h3>
+          <div class="facts3"><div><b>16</b><span>plots ready</span></div><div><b>₹1.15 Cr+</b><span>starting price</span></div><div><b>120, 300</b><span>sq m sizes</span></div></div>
+          <span class="btn btn-primary">See Yamuna plots</span>
+        </div>
+      </a>
+      <a class="lp reveal" href="#anandvan">
+        <img src="assets/dholera/dh-township.jpg?v=2" alt="SKD Anandvan township in Dholera, 3D view">
+        <span class="tag">Dholera, Gujarat</span><span class="note">3D walkthrough</span>
+        <div class="in">
+          <h3>SKD Anandvan Township</h3>
+          <div class="facts3"><div><b>473</b><span>plots</span></div><div><b>21.16</b><span>acres, gated</span></div><div><b>200, 250</b><span>sq yd sizes</span></div></div>
+          <span class="btn btn-sage">See SKD Anandvan plots</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INVENTORY ===== -->
+<section class="section bg-cream" id="yamuna">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <div class="head"><h2>Plots Available Now</h2></div>
+      <span class="upd" id="upd"><i></i>Live inventory</span>
+    </div>
+    <div class="fbar" role="search">
+      <div class="frow">
+        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="f-q" placeholder="Search plot number or sector" aria-label="Search plots"></label>
+        <div class="seg" role="group" aria-label="Location" id="f-proj">
+          <button type="button" data-proj="all" class="on" aria-pressed="true">All</button>
+          <button type="button" data-proj="yamuna" aria-pressed="false">Yamuna Expressway</button>
+          <button type="button" data-proj="anandvan" aria-pressed="false">SKD Anandvan</button>
+        </div>
+      </div>
+      <div class="sels">
+        <select id="f-type" aria-label="Plot type"><option value="all">All types</option><option value="registered">Registered</option><option value="unregistered">Unregistered</option><option value="corner">Corner plots</option><option value="park">Park facing</option></select>
+        <select id="f-sector" aria-label="Sector"><option value="all">All sectors</option></select>
+        <select id="f-size" aria-label="Size"><option value="all">All sizes</option></select>
+        <select id="f-budget" aria-label="Budget"><option value="all">Any budget</option><option value="1.5">Up to ₹1.5 Cr</option><option value="2">Up to ₹2 Cr</option><option value="2.5">Up to ₹2.5 Cr</option></select>
+        <select id="f-sort" aria-label="Sort"><option value="default">Recommended</option><option value="asc">Price: low to high</option><option value="desc">Price: high to low</option><option value="size">Size: largest first</option></select>
+      </div>
+    </div>
+    <div class="rbar"><span id="count" aria-live="polite">Loading plots…</span><button type="button" class="linkbtn" id="reset" hidden>Clear filters</button></div>
+    <div class="pgrid3" id="plot-grid">
+      <div class="pc sk"></div><div class="pc sk"></div><div class="pc sk"></div>
+    </div>
+    <div class="empty" id="empty" hidden>
+      <h3>No Plot Matches Those Filters</h3>
+      <div class="btn-row"><button type="button" class="btn btn-ghost" id="reset2">Clear filters</button><a class="btn btn-wa" id="need-wa" href="https://wa.me/919091010909" target="_blank" rel="noopener"><span class="wa-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></span>Tell us what you need</a></div>
+    </div>
+    <p class="fine">Prices are approximate; transfer, stamp duty and registry are extra. A full cost sheet is shared before you commit. Photos without a plot photo show the kind of homes buyers build.</p>
+  </div>
+</section>
+
+<!-- ===== SKD ANANDVAN ===== -->
+<section class="section" id="anandvan">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <div class="head"><h2>SKD Anandvan Plots</h2></div>
+      <a class="btn btn-ghost" href="anandvan.html">Full project details</a>
+    </div>
+    <div class="av-split">
+      <a class="av-plan reveal" href="assets/dholera/anandvan-layout-full.jpg" target="_blank" rel="noopener">
+        <img src="assets/dholera/anandvan-layout.jpg" alt="SKD Anandvan layout with 473 plots, clubhouse, temple and garden squares" loading="lazy">
+        <span class="zoom">Tap to zoom</span>
+      </a>
+      <div class="avs reveal">
+        <a class="row" href="https://wa.me/919091010909?text=Hello%20SKD%20Group%2C%20please%20share%20the%20price%20of%20a%20200%20sq%20yd%20plot%20in%20SKD%20Anandvan."><div class="big">200<small>sq yd</small></div><div><b>120 sq yd actual land</b><span>21.6 × 50 ft</span></div><span class="cnt">321 plots</span></a>
+        <a class="row" href="https://wa.me/919091010909?text=Hello%20SKD%20Group%2C%20please%20share%20the%20price%20of%20a%20250%20sq%20yd%20plot%20in%20SKD%20Anandvan."><div class="big">250<small>sq yd</small></div><div><b>150 sq yd actual land</b><span>27 × 50, 22.5 × 60, 25 × 55 ft</span></div><span class="cnt">134 plots</span></a>
+        <a class="row" href="https://wa.me/919091010909?text=Hello%20SKD%20Group%2C%20please%20share%20the%20price%20of%20a%20300%2B%20sq%20yd%20plot%20in%20SKD%20Anandvan."><div class="big">300+<small>sq yd</small></div><div><b>Premium corner plots</b><span>183 to 283 sq yd actual land</span></div><span class="cnt">18 plots</span></a>
+        <div class="btn-row" style="margin-top:8px">
+          <a class="btn btn-wa" href="https://wa.me/919091010909?text=Hello%20SKD%20Group%2C%20please%20send%20me%20the%20SKD%20Anandvan%20price%20list."><span class="wa-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></span>Get the price list</a>
+          <a class="btn btn-ghost" href="anandvan.html">See the township</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHECKS ===== -->
+<section class="section bg-sage">
+  <div class="wrap">
+    <div class="head reveal"><h2>Five Checks Before We List</h2></div>
+    <div class="checks">
+      <div class="ck reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M8 12l-2 9 6-3 6 3-2-9"/></svg></div><b>Title</b><span>The seller is the rightful owner and the chain of papers is complete.</span></div>
+      <div class="ck reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><b>Allotment</b><span>The allotment letter matches the plot number, sector, size and use.</span></div>
+      <div class="ck reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div><b>Dues</b><span>What is paid and what is owed, so nothing lands on you later.</span></div>
+      <div class="ck reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21 8 3M20 21 16 3M12 5v2M12 11v2M12 17v2"/></svg></div><b>Road Width</b><span>The road in front, checked against the sector layout.</span></div>
+      <div class="ck reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><b>On-Site Visit</b><span>We stand on the plot: facing, corners, parks and access.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TOOLS ===== -->
+<section class="section" id="tools">
+  <div class="wrap">
+    <div class="head reveal"><h2>Plan the Numbers</h2></div>
+    <div class="tools2">
+      <div class="tool reveal" id="emi">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h.01M16 18h.01"/></svg></div>
+        <h3>EMI Calculator</h3>
+        <label class="range"><span class="lbl">Loan amount (₹)<input type="text" inputmode="numeric" id="emi-p-n" aria-label="Loan amount in rupees"></span><input type="range" id="emi-p" min="500000" max="30000000" step="100000" value="10000000" aria-label="Loan amount"></label>
+        <label class="range"><span class="lbl">Interest rate (% a year)<input type="number" id="emi-r-n" min="5" max="16" step="0.05" aria-label="Interest rate"></span><input type="range" id="emi-r" min="5" max="16" step="0.05" value="9" aria-label="Interest rate slider"></label>
+        <label class="range"><span class="lbl">Loan term (years)<input type="number" id="emi-y-n" min="1" max="30" step="1" aria-label="Loan term in years"></span><input type="range" id="emi-y" min="1" max="30" step="1" value="15" aria-label="Loan term slider"></label>
+        <div class="result" aria-live="polite">
+          <div class="small" style="color:var(--ink-2);margin:0 0 6px">Your monthly EMI, an estimate</div>
+          <div class="big" id="emi-out">₹0 <small>a month</small></div>
+          <div class="split2"><div><span>Total interest</span><b id="emi-int">₹0</b></div><div><span>Total you repay</span><b id="emi-tot">₹0</b></div></div>
+        </div>
+      </div>
+      <div class="tool conv reveal" id="area">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></div>
+        <h3>Area Converter</h3>
+        <label class="field"><span>Square metres <em>sq m</em></span><input type="number" min="0" step="any" id="a-m" data-unit="m" value="300"></label>
+        <label class="field"><span>Square yards <em>sq yd, or gaj</em></span><input type="number" min="0" step="any" id="a-yd" data-unit="yd"></label>
+        <label class="field"><span>Square feet <em>sq ft</em></span><input type="number" min="0" step="any" id="a-ft" data-unit="ft"></label>
+        <div class="quick"><button type="button" data-m="120">120 sq m</button><button type="button" data-m="162">162 sq m</button><button type="button" data-m="300">300 sq m</button><button type="button" data-m="500">500 sq m</button><button type="button" data-m="1000">1,000 sq m</button></div>
+        <div class="result" style="padding:18px 22px"><p style="margin:0;font-size:15px;color:var(--ink-2)"><b style="color:var(--ink)">1 sq m</b> = 1.196 sq yd = 10.764 sq ft</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VISIT ===== -->
+<section class="section bg-peach" id="visit">
+  <div class="wrap visit">
+    <div class="visit-img reveal">
+      <img src="assets/people/stock/family-plot.jpg" alt="A family standing on a wide new road beside their plot at sunset" style="object-position:center 40%">
+      <span class="img-note">Artist's impression</span>
+      <div class="c-badge float-a"><span class="ic">☎</span><div><b>+91 90910 10909</b><small>Call or WhatsApp, Mon to Sat</small></div></div>
+    </div>
+    <div class="reveal">
+      <h2 style="margin-bottom:24px">Visit Your Shortlist</h2>
+      <form class="form" data-whatsapp>
+        <div class="row2">
+          <label class="field"><span>Your name</span><input name="Name" required autocomplete="name"></label>
+          <label class="field"><span>Phone or WhatsApp</span><input name="Phone" required inputmode="tel" autocomplete="tel"></label>
+        </div>
+        <label class="field"><span>I am interested in</span>
+          <select name="Interested in"><option>Plots on the Yamuna Expressway</option><option>SKD Anandvan, Dholera</option><option>Both, please advise me</option></select></label>
+        <label class="field"><span>Plots you liked (optional)</span><textarea name="Message" id="visit-msg" placeholder="For example: Plot 7C/263 and 6D/233 in Sector 18"></textarea></label>
+        <button class="btn btn-primary" type="submit">Book my free site visit</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- quick view -->
+<dialog class="qv" id="qv" aria-labelledby="qv-title">
+  <button type="button" class="qv-x" id="qv-x" aria-label="Close">✕</button>
+  <div class="qv-in">
+    <div class="qv-img"><img id="qv-img" src="" alt=""><div class="qv-badges" id="qv-badges"></div></div>
+    <div class="qv-body">
+      <span class="meta" id="qv-place"></span>
+      <h3 id="qv-title"></h3>
+      <div class="qv-price"><b id="qv-price"></b><span id="qv-rate"></span></div>
+      <dl class="qv-specs" id="qv-specs"></dl>
+      <p class="qv-notes" id="qv-notes" hidden></p>
+      <a class="btn btn-wa qv-cta" id="qv-wa" href="#" target="_blank" rel="noopener"><span class="wa-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></span>Enquire on WhatsApp</a>
+      <div class="qv-row">
+        <a class="btn btn-ghost" href="tel:+919091010909">Call us</a>
+        <a class="btn btn-ghost" id="qv-visit" href="#visit">Book a visit</a>
+        <button type="button" class="btn btn-ghost" id="qv-share">Share</button>
+      </div>
+      <a class="qv-map" id="qv-map" href="#" target="_blank" rel="noopener" hidden>Open location in Google Maps →</a>
+    </div>
+  </div>
+</dialog>
+
+<!-- shortlist bar -->
+<div class="sbar" id="sbar" aria-live="polite">
+  <span class="t"><span class="n" id="sbar-n">0</span><span id="sbar-t">plots shortlisted</span></span>
+  <button type="button" class="clr" id="sbar-clr">Clear</button>
+  <a class="btn btn-sm btn-wa" id="sbar-go" href="#" target="_blank" rel="noopener"><span class="wa-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></span>Send<span class="lg">&nbsp;on WhatsApp</span></a>
+</div>
+
+</main>
+
+<!-- ===== FOOTER (copy exactly on every page) ===== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a href="index.html" class="brand"><img src="assets/brand/skd-emblem.png" alt=""><span>SKD Group</span></a>
+        <p class="about">Verified plots on the Yamuna Expressway since 2011, and developers of SKD Anandvan in Dholera.</p>
+      </div>
+      <div><h4>Places</h4><ul><li><a href="yamuna-expressway.html">Yamuna Expressway</a></li><li><a href="plots.html">Available plots</a></li><li><a href="dholera.html">Why Dholera</a></li><li><a href="anandvan.html">SKD Anandvan</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="about.html#careers">Careers</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="plots.html">Available plots</a></li><li><a href="anandvan.html">SKD Anandvan</a></li><li><a href="contact.html">Contact us</a></li></ul></div>
+      <div><h4>Talk to us</h4><ul><li><a href="tel:+919091010909">+91 90910 10909</a></li><li><a href="mailto:info@skdpropworld.com">info@skdpropworld.com</a></li><li style="color:var(--ink-2)">Alpha 1 Commercial Belt, Greater Noida</li></ul></div>
+    </div>
+    <div class="legal">
+      <span>© <span data-year>2026</span> SKD Group. SKD PropWorld Pvt. Ltd. and SKD Empire Developers LLP.</span>
+      <span>Prices, sizes and layouts are indicative and subject to final approvals. Videos marked "artist's impression" are illustrative.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="float">
+  <a class="call" href="tel:+919091010909" aria-label="Call us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+  <a class="wa" href="https://wa.me/919091010909" aria-label="WhatsApp us"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+</div>
+
+<script src="js/config.js?v=3"></script>
+<script src="js/site.js?v=5"></script>
+<script src="js/plots-data.js?v=1"></script>
+<script>
+/* Plot inventory: rendered from SKDPlots (Supabase when live, this browser in demo mode). */
+(function () {
+  var D = window.SKDPlots, F = D.fmt;
+  var IMGS = ['yamuna-home-1', 'plot-home-2', 'yamuna-home-3', 'plot-home-1', 'yamuna-home-2', 'plot-home-3'];
+  var AV_IMGS = ['assets/anandvan/av-homes.jpg', 'assets/anandvan/av-avenue.jpg', 'assets/anandvan/av-gardens.jpg'];
+  var waIcon = document.querySelector('#sbar-go .wa-ic').outerHTML;
+  var heartSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
+  var $ = function (id) { return document.getElementById(id); };
+  var grid = $('plot-grid'), countEl = $('count'), empty = $('empty'), resetBtn = $('reset');
+  var fQ = $('f-q'), fType = $('f-type'), fSector = $('f-sector'), fSize = $('f-size'), fBudget = $('f-budget'), fSort = $('f-sort');
+  var projBtns = document.querySelectorAll('[data-proj]');
+  var state = { proj: 'all' };
+  var PLOTS = [], byId = {}, best = {};
+  var KEY = 'skd-shortlist', shortlist = [];
+  try { shortlist = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function safeUrl(u) { return /^(https:\/\/|assets\/|data:image\/)/.test(u || '') ? u : ''; }
+  function img(p) {
+    var u = safeUrl(p.photo_url); if (u) return u;
+    var i = PLOTS.indexOf(p);
+    return p.project === 'anandvan' ? AV_IMGS[i % AV_IMGS.length] : 'assets/img/' + IMGS[i % IMGS.length] + '.jpg';
+  }
+  function badges(p) {
+    var b = '';
+    if (p.status === 'on_hold') b += '<span class="hold">On hold</span>';
+    if (p.featured) b += '<span class="feat">Featured</span>';
+    if (best[p.id]) b += '<span class="hot">Best value</span>';
+    if (p.registry === 'registered') b += '<span class="reg">Registered</span>';
+    else if (p.registry === 'unregistered') b += '<span>Unregistered</span>';
+    if (p.corner) b += '<span>' + (p.park_facing ? 'Corner, park facing' : 'Corner') + '</span>';
+    else if (p.park_facing) b += '<span>Park facing</span>';
+    return b;
+  }
+
+  function card(p, i) {
+    var on = shortlist.indexOf(p.id) > -1;
+    var feats = F.tags(p).filter(function (f) { return f !== 'Corner' && f !== 'Park facing'; }).slice(0, 3);
+    feats.unshift('Clear title checked');
+    return '<article class="pc' + (p.status === 'on_hold' ? ' on-hold' : '') + '" style="animation-delay:' + Math.min(i, 9) * 40 + 'ms">' +
+      '<div class="pi" role="button" tabindex="0" data-open="' + esc(p.id) + '" aria-label="View details of ' + esc(F.title(p)) + '"><img src="' + esc(img(p)) + '" alt="" loading="lazy">' +
+        '<div class="badges">' + badges(p) + '</div>' +
+        '<div class="sz"><b>' + esc(F.sizeMain(p)) + '</b><span>' + esc(F.sizeAlt(p)) + '</span></div></div>' +
+      '<button type="button" class="heart' + (on ? ' on' : '') + '" data-heart="' + esc(p.id) + '" aria-pressed="' + on + '" aria-label="Shortlist ' + esc(F.title(p)) + '">' + heartSvg + '</button>' +
+      '<div class="pb"><span class="meta">' + esc(F.place(p)) + '</span><h3>' + esc(F.title(p)) + '</h3>' +
+        '<div class="feats">' + feats.map(function (f) { return '<span>' + esc(f) + '</span>'; }).join('') + '</div>' +
+        '<div class="pr"><div><b>' + esc(F.price(p)) + '</b><small>' + (p.price_cr === null ? 'Ask for the latest price' : 'Approximate') + '</small></div>' +
+          (F.rate(p) ? '<div class="rate"><em>' + F.rate(p) + '</em>per sq yd</div>' : '') + '</div>' +
+        '<div class="acts"><a class="btn btn-sm btn-wa" data-wa="' + esc(p.id) + '" href="' + esc(F.waUrl(F.waText(p))) + '" target="_blank" rel="noopener">' + waIcon + 'Enquire on WhatsApp</a>' +
+        '<button type="button" class="more" data-open="' + esc(p.id) + '">Details</button></div>' +
+      '</div></article>';
+  }
+
+  function fillSelect(sel, values, label) {
+    var cur = sel.value;
+    sel.innerHTML = '<option value="all">' + label + '</option>' + values.map(function (v) { return '<option value="' + esc(v[0]) + '">' + esc(v[1]) + '</option>'; }).join('');
+    sel.value = values.some(function (v) { return v[0] === cur; }) ? cur : 'all';
+  }
+  function buildOptions() {
+    var pool = PLOTS.filter(function (p) { return state.proj === 'all' || p.project === state.proj; });
+    var secs = {}, sizes = {};
+    pool.forEach(function (p) {
+      var k = p.project === 'anandvan' ? 'av:' + (p.sector || 'SKD Anandvan') : p.sector;
+      if (k) secs[k] = p.project === 'anandvan' ? (p.sector ? 'Anandvan ' + p.sector : 'SKD Anandvan') : 'Sector ' + p.sector;
+      sizes[F.sizeMain(p)] = F.sizeMain(p);
+    });
+    fillSelect(fSector, Object.keys(secs).sort(function (a, b) { return a.localeCompare(b, 'en', { numeric: true }); }).map(function (k) { return [k, secs[k]]; }), 'All sectors');
+    fillSelect(fSize, Object.keys(sizes).sort(function (a, b) { return parseFloat(a) - parseFloat(b); }).map(function (k) { return [k, k]; }), 'All sizes');
+  }
+  function secKey(p) { return p.project === 'anandvan' ? 'av:' + (p.sector || 'SKD Anandvan') : p.sector; }
+
+  function filtered() {
+    var q = fQ.value.trim().toLowerCase();
+    var list = PLOTS.filter(function (p) {
+      if (state.proj !== 'all' && p.project !== state.proj) return false;
+      var t = fType.value;
+      if (t === 'registered' && p.registry !== 'registered') return false;
+      if (t === 'unregistered' && p.registry !== 'unregistered') return false;
+      if (t === 'corner' && !p.corner) return false;
+      if (t === 'park' && !p.park_facing) return false;
+      if (fSector.value !== 'all' && secKey(p) !== fSector.value) return false;
+      if (fSize.value !== 'all' && F.sizeMain(p) !== fSize.value) return false;
+      if (fBudget.value !== 'all' && (p.price_cr === null || p.price_cr > +fBudget.value)) return false;
+      if (q && (F.title(p) + ' ' + F.place(p) + ' ' + F.tags(p).join(' ')).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    var pr = function (p) { return p.price_cr === null ? Infinity : p.price_cr; };
+    if (fSort.value === 'asc') list.sort(function (a, b) { return pr(a) - pr(b); });
+    if (fSort.value === 'desc') list.sort(function (a, b) { return (b.price_cr || 0) - (a.price_cr || 0); });
+    if (fSort.value === 'size') list.sort(function (a, b) { return F.sqm(b) - F.sqm(a); });
+    return list;
+  }
+
+  function render() {
+    var list = filtered();
+    grid.innerHTML = list.map(card).join('');
+    grid.hidden = !list.length; empty.hidden = !!list.length;
+    countEl.innerHTML = 'Showing <b>' + list.length + '</b> ' + (list.length === 1 ? 'plot' : 'plots') + (list.length !== PLOTS.length ? ' of ' + PLOTS.length : '');
+    resetBtn.hidden = state.proj === 'all' && !fQ.value && [fType, fSector, fSize, fBudget].every(function (s) { return s.value === 'all'; }) && fSort.value === 'default';
+    $('need-wa').href = F.waUrl('Hello SKD Group, I am looking for a plot. My needs: ');
+  }
+  function setProj(v) {
+    state.proj = v;
+    projBtns.forEach(function (b) { var on = b.dataset.proj === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    buildOptions(); render();
+  }
+  function reset() { fQ.value = ''; [fType, fSector, fSize, fBudget].forEach(function (s) { s.value = 'all'; }); fSort.value = 'default'; setProj('all'); }
+
+  projBtns.forEach(function (b) { b.addEventListener('click', function () { setProj(b.dataset.proj); }); });
+  [fType, fSector, fSize, fBudget, fSort].forEach(function (s) { s.addEventListener('change', render); });
+  fQ.addEventListener('input', render);
+  resetBtn.addEventListener('click', reset); $('reset2').addEventListener('click', reset);
+
+  /* ---------- quick view ---------- */
+  var qv = $('qv'), current = null;
+  function spec(k, v) { return v ? '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>' : ''; }
+  function openPlot(id, push) {
+    var p = byId[id]; if (!p) return;
+    current = p;
+    $('qv-img').src = img(p); $('qv-img').alt = F.title(p) + ', ' + F.place(p);
+    $('qv-badges').innerHTML = badges(p);
+    $('qv-place').textContent = F.place(p);
+    $('qv-title').textContent = F.title(p);
+    $('qv-price').textContent = F.price(p);
+    $('qv-rate').textContent = F.rate(p) ? F.rate(p) + ' per sq yd, approximate' : '';
+    $('qv-specs').innerHTML = spec('Size', F.sizeMain(p) + ' (' + F.sizeAlt(p) + ')') +
+      spec('Location', F.place(p)) +
+      spec('Registry', p.registry === 'registered' ? 'Registered' : p.registry === 'unregistered' ? 'Unregistered' : 'Shared on request') +
+      spec('Availability', p.status === 'on_hold' ? 'On hold, ask us' : 'Available') +
+      spec('Facing', p.facing) + spec('Road', p.road) +
+      spec('Position', [p.corner ? 'Corner' : '', p.park_facing ? 'Park facing' : ''].filter(Boolean).join(', ')) +
+      spec('Features', p.features.join(', '));
+    $('qv-notes').hidden = !p.notes; $('qv-notes').textContent = p.notes;
+    $('qv-wa').href = F.waUrl(F.waText(p));
+    var m = safeUrl(p.map_url); $('qv-map').hidden = !m; if (m) $('qv-map').href = m;
+    if (typeof qv.showModal === 'function') { if (!qv.open) qv.showModal(); } else qv.setAttribute('open', '');
+    if (push !== false) try { history.replaceState(null, '', '?plot=' + encodeURIComponent(p.id) + '#yamuna'); } catch (e) {}
+  }
+  function closeQv() { if (qv.open) qv.close(); try { history.replaceState(null, '', location.pathname + '#yamuna'); } catch (e) {} }
+  $('qv-x').addEventListener('click', closeQv);
+  qv.addEventListener('click', function (e) { if (e.target === qv) closeQv(); });
+  qv.addEventListener('cancel', function () { try { history.replaceState(null, '', location.pathname + '#yamuna'); } catch (e) {} });
+  $('qv-visit').addEventListener('click', function () { addVisit(current); closeQv(); });
+  $('qv-share').addEventListener('click', function () {
+    var url = F.link(current) || location.href, text = F.title(current) + ', ' + F.place(current) + ', ' + F.price(current);
+    if (navigator.share) navigator.share({ title: text, text: text, url: url }).catch(function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast('Link copied'); });
+  });
+  function toast(msg) {
+    var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t);
+    requestAnimationFrame(function () { t.classList.add('show'); });
+    setTimeout(function () { t.classList.remove('show'); setTimeout(function () { t.remove(); }, 400); }, 1800);
+  }
+
+  /* ---------- shortlist ---------- */
+  var sbar = $('sbar');
+  function syncBar() {
+    try { localStorage.setItem(KEY, JSON.stringify(shortlist)); } catch (e) {}
+    var items = shortlist.map(function (id) { return byId[id]; }).filter(Boolean), n = items.length;
+    $('sbar-n').textContent = n;
+    $('sbar-t').textContent = n === 1 ? 'plot shortlisted' : 'plots shortlisted';
+    var lines = ['Hello SKD Group, I have shortlisted these plots:', ''];
+    items.forEach(function (p, i) { lines.push((i + 1) + '. ' + F.title(p) + ', ' + F.place(p) + ', ' + F.sizeMain(p) + ', ' + F.price(p)); });
+    lines.push('', 'Please share the details and a time to visit them.');
+    $('sbar-go').href = F.waUrl(lines.join('\n'));
+    sbar.classList.toggle('show', n > 0);
+    var msgBox = $('visit-msg');
+    if (msgBox && n && !msgBox.dataset.touched) msgBox.value = 'I would like to visit ' + items.map(function (p) { return F.title(p) + ', ' + F.place(p); }).join('; ');
+  }
+  function addVisit(p) {
+    var msgBox = $('visit-msg'); if (!p || !msgBox) return;
+    var line = F.title(p) + ', ' + F.place(p), cur = msgBox.value.trim();
+    if (cur.indexOf(line) === -1) msgBox.value = cur ? cur + '; ' + line : 'I would like to visit ' + line;
+    msgBox.dataset.touched = '1';
+  }
+  $('sbar-clr').addEventListener('click', function () { shortlist = []; syncBar(); render(); });
+  grid.addEventListener('click', function (e) {
+    var h = e.target.closest('[data-heart]');
+    if (h) {
+      var id = h.getAttribute('data-heart'), i = shortlist.indexOf(id);
+      if (i > -1) shortlist.splice(i, 1); else shortlist.push(id);
+      h.classList.toggle('on', i === -1); h.setAttribute('aria-pressed', i === -1);
+      syncBar(); return;
+    }
+    var o = e.target.closest('[data-open]');
+    if (o) openPlot(o.getAttribute('data-open'));
+  });
+  grid.addEventListener('keydown', function (e) {
+    var o = e.target.closest('.pi[data-open]');
+    if (o && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openPlot(o.getAttribute('data-open')); }
+  });
+  $('visit-msg').addEventListener('input', function () { this.dataset.touched = '1'; });
+
+  /* ---------- load ---------- */
+  function load() {
+    return D.listPublic().then(function (rows) {
+      PLOTS = rows.filter(function (p) { return p.status !== 'sold'; });
+      byId = {}; PLOTS.forEach(function (p) { byId[p.id] = p; });
+      var bestBy = {};
+      PLOTS.forEach(function (p) { if (p.price_cr !== null && p.status === 'available') { var r = p.price_cr / F.sqm(p), k = p.project; if (!bestBy[k] || r < bestBy[k].r) bestBy[k] = { r: r, id: p.id }; } });
+      best = {}; Object.keys(bestBy).forEach(function (k) { best[bestBy[k].id] = 1; });
+      shortlist = shortlist.filter(function (id) { return byId[id]; });
+      var priced = PLOTS.filter(function (p) { return p.price_cr !== null; }).map(function (p) { return p.price_cr; });
+      $('st-count').textContent = PLOTS.length;
+      if (priced.length) $('st-min').textContent = F.price({ price_cr: Math.min.apply(null, priced) });
+      var last = PLOTS.map(function (p) { return p.updated_at; }).filter(Boolean).sort().pop();
+      if (last) { var d = new Date(last); if (!isNaN(d)) $('upd').innerHTML = '<i></i>Updated ' + d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); }
+      buildOptions(); render(); syncBar();
+    });
+  }
+  var q = new URLSearchParams(location.search);
+  load().then(function () {
+    if (q.get('sector')) { var k = q.get('sector'); if (fSector.querySelector('option[value="' + k.replace(/"/g, '') + '"]')) { fSector.value = k; render(); } }
+    if (q.get('plot') && byId[q.get('plot')]) openPlot(q.get('plot'), false);
+  });
+  // refresh when the visitor comes back to the tab, or when the admin panel changes plots in this browser
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
+  window.addEventListener('storage', function (e) { if (e.key === D.KEY) load(); });
+
+  /* ---------- EMI calculator ---------- */
+  var inr = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
+  function money(n) { return '₹' + inr.format(Math.round(n)); }
+  var P = document.getElementById('emi-p'), Pn = document.getElementById('emi-p-n');
+  var R = document.getElementById('emi-r'), Rn = document.getElementById('emi-r-n');
+  var Y = document.getElementById('emi-y'), Yn = document.getElementById('emi-y-n');
+  function calc() {
+    var p = +Pn.value.replace(/[^\d]/g, ''), r = +Rn.value / 1200, n = Math.round(+Yn.value) * 12;
+    if (!(p > 0) || !(n > 0) || r < 0) return;
+    var m = r ? p * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : p / n;
+    document.getElementById('emi-out').innerHTML = money(m) + ' <small>a month</small>';
+    document.getElementById('emi-int').textContent = money(m * n - p);
+    document.getElementById('emi-tot').textContent = money(m * n);
+  }
+  P.addEventListener('input', function () { Pn.value = inr.format(+P.value); calc(); });
+  R.addEventListener('input', function () { Rn.value = R.value; calc(); });
+  Y.addEventListener('input', function () { Yn.value = Y.value; calc(); });
+  Pn.addEventListener('input', function () { var v = +Pn.value.replace(/[^\d]/g, ''); if (v > 0) P.value = v; calc(); });
+  Pn.addEventListener('blur', function () { var v = +Pn.value.replace(/[^\d]/g, ''); Pn.value = inr.format(v > 0 ? v : +P.value); calc(); });
+  Rn.addEventListener('input', function () { if (+Rn.value > 0) R.value = Rn.value; calc(); });
+  Yn.addEventListener('input', function () { if (+Yn.value > 0) Y.value = Yn.value; calc(); });
+  Pn.value = inr.format(+P.value); Rn.value = R.value; Yn.value = Y.value;
+  calc();
+
+  /* ---------- Area converter ---------- */
+  var UF = { m: 1, yd: 1.19599, ft: 10.7639 };
+  var boxes = document.querySelectorAll('#area input[data-unit]');
+  function round(n) { return Math.round(n * 100) / 100; }
+  function convert(from) {
+    var v = parseFloat(from.value);
+    var m = isNaN(v) ? NaN : v / UF[from.dataset.unit];
+    boxes.forEach(function (b) { if (b !== from) b.value = isNaN(m) ? '' : round(m * UF[b.dataset.unit]); });
+  }
+  boxes.forEach(function (b) { b.addEventListener('input', function () { convert(b); }); });
+  document.querySelectorAll('.quick [data-m]').forEach(function (btn) {
+    btn.addEventListener('click', function () { var m = document.getElementById('a-m'); m.value = btn.dataset.m; convert(m); });
+  });
+  convert(document.getElementById('a-m'));
+})();
+</script>
+</body>
+</html>

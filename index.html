@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKD Group · Verified plots on the Yamuna Expressway and in Dholera</title>
+<meta name="claude:search" content="A multi-page real estate website for a land advisory and development company: video hero, plots on an expressway corridor near a new airport, a gated plotted township, videos, reviews, FAQ and a site-visit form. Light, warm design with saffron accents, like a premium property developer site.">
+<meta name="description" content="Since 2011 SKD Group has helped buyers own verified plots on the Yamuna Expressway near Jewar Airport. Now we are building SKD Anandvan, our own township in Dholera.">
+<link rel="icon" href="assets/brand/skd-emblem.png">
+<link rel="stylesheet" href="css/site.css?v=6">
+<style>
+/* ---------- homepage only ---------- */
+.home-hero .hero-content{padding-bottom:130px}
+.hero-glass{max-width:640px;padding:34px 38px 36px;border-radius:28px;background:linear-gradient(135deg,rgba(14,22,28,.55),rgba(14,22,28,.32));backdrop-filter:blur(14px) saturate(125%);-webkit-backdrop-filter:blur(14px) saturate(125%);border:1px solid rgba(255,255,255,.22);box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.hero-glass h1{font-size:clamp(34px,4vw,52px);text-shadow:none}
+.hero-glass .hero-sub{font-size:17px;margin-top:16px;text-shadow:none;color:rgba(255,255,255,.94)}
+.hero-glass .btn-row{margin-top:24px}
+.hero-glass .hero-pill{margin-bottom:18px;background:rgba(255,255,255,.16)}
+.home-hero h1{max-width:820px}
+
+/* plot finder card overlapping the hero */
+.finder-wrap{position:relative;z-index:6;margin-top:-80px}
+.finder{background:#fff;border-radius:24px;box-shadow:0 24px 60px rgba(20,30,36,.16);padding:10px 10px 18px}
+.finder-tabs{display:flex;gap:6px;padding:6px;border-bottom:1px solid var(--line);margin:0 8px}
+.finder-tabs button{height:44px;padding:0 18px;border:0;border-radius:12px;background:transparent;font:inherit;font-weight:700;font-size:15px;color:var(--ink-2);cursor:pointer}
+.finder-tabs button.on{background:var(--peach);color:var(--saffron-d)}
+.finder-tabs button[data-c=dholera].on{background:var(--sage);color:var(--sage-ink)}
+.finder-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:0;align-items:end;padding:14px 16px 0}
+.ff{display:block;padding:0 22px 0 0;margin-right:22px;border-right:1px solid var(--line)}
+.ff:nth-of-type(3),.ff:nth-of-type(6){border-right:0}
+.ff span{display:block;font-size:13px;font-weight:600;color:var(--ink-3);margin-bottom:4px}
+.ff select{width:100%;height:36px;border:0;background:transparent;font:inherit;font-size:15.5px;font-weight:700;color:var(--ink);cursor:pointer;padding:0;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231F2D35' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right center}
+.ff[hidden]{display:none}
+.ff select:focus{outline:none}
+.ff select:disabled{opacity:1;cursor:default;background-image:none}
+.finder .btn{height:50px;padding:0 28px}
+
+/* trust band */
+.trust{padding:44px 0 0}
+.trust-grid{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+.trust-rating{display:flex;align-items:center;gap:18px;padding-right:56px;border-right:1px solid var(--line)}
+.trust-rating b{display:block;font-size:16px}
+.faces{display:flex}
+.faces span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;border:3px solid #fff;margin-left:-12px;font-size:15px}
+.faces span:first-child{margin-left:0;background:#EE8A2E}.faces span:nth-child(2){background:#7FB08E}.faces span:nth-child(3){background:#C8963E}.faces span:nth-child(4){background:#5B8FB0}
+.faces .more{background:var(--ink)!important;font-size:12px;width:52px;border-radius:26px}
+.trust-nums{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust-nums div{padding:0 24px;border-left:1px solid var(--line)}
+.trust-nums div:first-child{border-left:0;padding-left:0}
+.trust-nums b{display:block;font-size:32px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.trust-nums span{display:block;margin-top:8px;font-size:14.5px;color:var(--ink-2)}
+
+/* two corridor cards */
+.corridors{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.cor{position:relative;display:block;height:500px;border-radius:32px;overflow:hidden;color:#fff;isolation:isolate}
+.cor img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1);z-index:-2}
+.cor::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(10,15,19,.78) 0%,rgba(10,15,19,.35) 28%,rgba(10,15,19,0) 50%)}
+.cor:hover img{transform:scale(1.06)}
+.cor-body{position:absolute;left:0;right:0;bottom:0;padding:32px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.cor-tag{display:inline-block;padding:6px 13px;border-radius:999px;background:var(--saffron);color:#1B1206;font-size:13px;font-weight:700;margin-bottom:12px}
+.cor.sage .cor-tag{background:#BFE0C8;color:var(--sage-ink)}
+.cor-note{position:absolute;top:18px;right:18px;z-index:2;padding:5px 11px;border-radius:999px;background:rgba(0,0,0,.35);color:rgba(255,255,255,.9);font-size:12px;backdrop-filter:blur(6px)}
+.cor h3{color:#fff;font-size:30px;letter-spacing:-.03em}
+.cor-line{display:block;margin-top:6px;font-size:15.5px;font-weight:500;color:rgba(255,255,255,.88)}
+.cor-go{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--ink);font-size:20px;font-weight:700;transition:transform .3s,background .3s}
+.cor:hover .cor-go{transform:translateX(4px);background:var(--saffron);color:#1B1206}
+
+/* ticker */
+.ticker{overflow:hidden;background:var(--saffron);color:#1B1206;padding:18px 0;white-space:nowrap}
+.ticker-track{display:inline-flex;animation:tick 48s linear infinite}
+.ticker span{font-size:17px;font-weight:600;padding:0 28px;display:inline-flex;align-items:center;gap:28px}
+.ticker span::after{content:"✦";color:#fff;font-size:14px;margin-left:28px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* how it works, illustrated */
+.howto{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.how{background:#fff;border-radius:24px;padding:28px 28px 32px;transition:transform .3s,box-shadow .3s}
+.how:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.how-art{height:140px;border-radius:18px;background:var(--cream);display:grid;place-items:center;padding:20px;margin-bottom:24px}
+.how-art img{max-height:104px;width:auto}
+.how-n{display:inline-block;font-size:13px;font-weight:700;color:var(--saffron-d);background:var(--peach);padding:5px 12px;border-radius:999px}
+.how h3{margin-top:12px;font-size:18px}
+.how p{color:var(--ink-2);font-size:15.5px;margin:10px 0 0}
+
+/* featured plot cards with photos */
+.pcard{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.pcard:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.pimg{position:relative;aspect-ratio:16/10;overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.pcard:hover .pimg img{transform:scale(1.06)}
+.pchip{position:absolute;left:16px;top:16px;background:rgba(255,255,255,.95);color:var(--ink);font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px}
+.pbody{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+.pbody .meta{font-size:14px;color:var(--ink-3)}
+.pbody h3{font-size:20px;margin-top:4px}
+.pspecs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pspecs span{font-size:13.5px;font-weight:600;padding:6px 12px;border-radius:10px;background:var(--cream);color:var(--ink-2)}
+.pfoot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:22px}
+.pfoot small{display:block;font-size:13px;color:var(--ink-3)}
+.pfoot b{font-size:23px;font-weight:800;letter-spacing:-.03em}
+
+/* collage */
+.trust-split{align-items:stretch}
+.collage{position:relative;min-height:580px;height:100%;border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}
+.collage .c-main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.collage::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(0deg,rgba(15,22,27,.45),rgba(15,22,27,0));pointer-events:none}
+.collage .c-small{position:absolute;right:22px;bottom:22px;z-index:2;width:40%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;border:5px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.collage .c-badge{left:22px;top:22px}
+.collage .c-badge-2{top:auto;bottom:22px}
+.trust-copy{display:flex;flex-direction:column;justify-content:center}
+.benefits>div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.benefits b{margin-top:12px}
+.c-badge b{display:block;font-size:15.5px}
+.c-badge small{display:block;font-size:13px;color:var(--ink-3)}
+.c-badge .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--peach);color:var(--saffron-d);font-weight:800}
+.c-badge .ic.sage{background:var(--sage);color:var(--sage-ink)}
+.float-a{animation:bob 5s ease-in-out infinite}
+.float-b{animation:bob 6s ease-in-out infinite reverse}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.benefits{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.benefits b{display:block;font-size:17px;margin-top:12px}
+.benefits p{font-size:15px;color:var(--ink-2);margin:6px 0 0}
+.bi{width:42px;height:42px;border-radius:12px;background:var(--peach);color:var(--saffron-d);display:grid;place-items:center}
+.bi svg{width:22px;height:22px}
+
+/* videos */
+.vids{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:28px;align-items:start}
+.play.sm{transform:scale(.72)}
+
+/* reviews */
+.reviews-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;align-items:stretch}
+.rate-card{position:relative;border-radius:28px;overflow:hidden;min-height:460px;color:#fff;isolation:isolate}
+.rate-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;z-index:-2}
+.rate-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(12,18,22,.85) 0%,rgba(12,18,22,.1) 60%)}
+.rate-body{position:absolute;left:0;right:0;bottom:0;padding:36px}
+.rate-card h3{color:#fff;font-size:24px;margin-top:10px}
+.rate-card p{color:rgba(255,255,255,.85);margin:10px 0 22px}
+.stars.big{font-size:26px;letter-spacing:4px}
+.rev-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rev-grid .review{padding:28px}
+.rev-grid .review blockquote{font-size:16px;margin:14px 0 20px}
+
+/* faq + founder + visit */
+.faq-side{position:sticky;top:120px}
+.faq-art{width:200px;margin-top:28px}
+.cofounder{display:flex;align-items:center;gap:16px;margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.cofounder img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+.cofounder .link{margin-left:auto}
+.visit .form{box-shadow:var(--shadow)}
+
+@media (prefers-reduced-motion:reduce){.ticker-track,.float-a,.float-b{animation:none}}
+@media (max-width:1100px){
+  .howto{grid-template-columns:1fr 1fr}
+  .trust-grid{grid-template-columns:1fr;gap:32px}
+  .trust-rating{border-right:0;padding-right:0}
+}
+@media (max-width:960px){
+  .finder-row{grid-template-columns:1fr 1fr;gap:14px}
+  .ff{border-right:0;margin:0;padding:0;border-bottom:1px solid var(--line);padding-bottom:8px}
+  .finder .btn{grid-column:1/-1;width:100%}
+  .corridors,.reviews-wrap,.visit{grid-template-columns:1fr}
+  .cor{height:560px}
+  .vids{grid-template-columns:1fr 1fr}
+  .vids>a:first-child{grid-column:1/-1}
+  .faq-side{position:static}
+  .collage{min-height:420px}
+  .collage .c-small{width:44%;right:14px;bottom:14px}
+  .collage .c-badge{left:14px;top:14px}
+}
+@media (max-width:640px){
+  .home-hero .hero-content{padding-bottom:110px}
+  .hero-glass{padding:24px 22px;border-radius:22px}
+  .finder-wrap{margin-top:-72px}
+  .finder-tabs button{flex:1;padding:0 8px;font-size:14px}
+  .finder-row{grid-template-columns:1fr}
+  .trust-nums{grid-template-columns:1fr 1fr;gap:22px 0}
+  .trust-nums div:nth-child(3){border-left:0;padding-left:0}
+  .trust-nums b{font-size:32px}
+  .trust-rating{flex-direction:column;align-items:flex-start;gap:12px}
+  .finder-tabs button{line-height:1.2}
+  .cor{height:540px;border-radius:24px}
+  .cor-body{padding:26px}
+  .cor h3{font-size:26px}
+  .cor-go{width:46px;height:46px}
+  .howto,.rev-grid,.benefits,.vids{grid-template-columns:1fr}
+  .collage .c-badge{left:14px;top:14px;padding:10px 14px}
+  .collage .c-badge-2{display:none}
+  .c-badge-2{display:none}
+  .rate-card{min-height:440px}
+  .cofounder{flex-wrap:wrap}
+  .cofounder .link{margin-left:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER (copy exactly on every page; inner pages without a dark hero add class "light") ===== -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="index.html" class="brand"><img src="assets/brand/skd-emblem.png" alt=""><span>SKD Group<small>Since 2011</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="yamuna-expressway.html">Yamuna Expressway</a>
+      <a href="dholera.html" data-match="anandvan.html">Dholera</a>
+      <a href="plots.html">Available plots</a>
+      <a href="about.html">About us</a>
+      <a href="contact.html">Contact us</a>
+    </nav>
+    <div class="header-cta">
+      <a class="phone" href="tel:+919091010909">+91 90910 10909</a>
+      <a class="btn btn-primary btn-sm" href="contact.html">Book a site visit</a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile">
+    <a href="yamuna-expressway.html">Yamuna Expressway</a>
+    <a href="dholera.html">Dholera</a>
+    <a href="anandvan.html">SKD Anandvan</a>
+    <a href="plots.html">Available plots</a>
+    <a href="about.html">About us</a>
+    <a href="contact.html">Contact us</a>
+    <a href="contact.html">Book a site visit</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ===== HERO ===== -->
+<section class="hero home-hero">
+  <video data-bg autoplay muted loop playsinline preload="auto" poster="assets/video/hero-poster.jpg">
+    <source src="assets/video/hero-film.mp4" type="video/mp4">
+  </video>
+  <div class="hero-content">
+    <div class="wrap"><div class="hero-glass">
+      <div class="hero-pill"><span class="dot"></span>Now booking: SKD Anandvan</div>
+      <h1>Land Today.<br>A City Tomorrow.</h1>
+      <p class="hero-sub">Verified plots on the Yamuna Expressway since 2011, and now our own township in Dholera.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="contact.html">Book a free site visit</a>
+        <a class="btn btn-glass" href="#corridors">Explore both places</a>
+      </div>
+    </div></div>
+  </div>
+  <div class="hero-note">Artist's impression</div>
+</section>
+
+<!-- ===== PLOT FINDER (overlaps the hero) ===== -->
+<div class="wrap finder-wrap">
+  <form class="finder" id="finder">
+    <div class="finder-tabs" role="tablist">
+      <button type="button" class="on" data-c="yamuna">Yamuna Expressway</button>
+      <button type="button" data-c="dholera">Dholera</button>
+    </div>
+    <div class="finder-row">
+      <label class="ff" data-for="yamuna"><span>Sector</span>
+        <select name="sector"><option value="all">Any sector</option><option value="16">Sector 16</option><option value="17">Sector 17</option><option value="18">Sector 18</option><option value="20">Sector 20</option><option value="22D">Sector 22D</option></select></label>
+      <label class="ff" data-for="yamuna"><span>Plot size</span>
+        <select name="size"><option value="all">Any size</option><option value="120">120 sq m</option><option value="300">300 sq m</option></select></label>
+      <label class="ff" data-for="yamuna"><span>Plot type</span>
+        <select name="type"><option value="all">Any type</option><option value="registered">Registered</option><option value="unregistered">Unregistered</option><option value="corner">Corner or park-facing</option></select></label>
+      <label class="ff" data-for="dholera" hidden><span>Project</span>
+        <select disabled><option>SKD Anandvan, Anandpur</option></select></label>
+      <label class="ff" data-for="dholera" hidden><span>Plot size</span>
+        <select name="dsize"><option>200 sq yd</option><option>250 sq yd</option><option>300+ sq yd</option></select></label>
+      <label class="ff" data-for="dholera" hidden><span>Status</span>
+        <select disabled><option>NA approved, clear title</option></select></label>
+      <button class="btn btn-primary" type="submit">Find my plot</button>
+    </div>
+  </form>
+</div>
+
+<!-- ===== TRUST BAND ===== -->
+<section class="trust">
+  <div class="wrap trust-grid">
+    <div class="trust-rating reveal">
+      <div class="faces"><span>S</span><span>A</span><span>A</span><span>A</span><span class="more">5K+</span></div>
+      <div><div class="stars">★★★★★</div><b>Verified Google reviews</b><span class="small">from buyers on the Yamuna Expressway</span></div>
+    </div>
+    <div class="trust-nums reveal">
+      <div><b>15+</b><span>years on the expressway</span></div>
+      <div><b>5,000+</b><span>clients helped</span></div>
+      <div><b>100+</b><span>YEIDA plot deals</span></div>
+      <div><b>21.16</b><span>acres in Dholera</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TWO CORRIDORS ===== -->
+<section class="section" id="corridors" style="padding-top:72px">
+  <div class="wrap">
+    <div class="head center reveal">
+      <h2>Where India Is Growing Next</h2>
+
+    </div>
+    <div class="corridors">
+      <a class="cor reveal" href="yamuna-expressway.html" aria-label="Explore the Yamuna Expressway">
+        <img src="assets/img/noida-skyline.jpg" alt="Glass towers and homes along a wide expressway at sunset">
+        <span class="cor-note">Artist's impression</span>
+        <div class="cor-body">
+          <div class="cor-txt">
+            <span class="cor-tag">Where we advise</span>
+            <h3>Yamuna Expressway</h3>
+            <span class="cor-line">16 plots open · from ₹1.15 Cr</span>
+          </div>
+          <span class="cor-go" aria-hidden="true">→</span>
+        </div>
+      </a>
+      <a class="cor sage reveal" href="anandvan.html" aria-label="Explore SKD Anandvan, Dholera">
+        <img src="assets/img/dholera-fab-airport.jpg" alt="A semiconductor plant and new airport in Dholera at sunrise">
+        <span class="cor-note">Artist's impression</span>
+        <div class="cor-body">
+          <div class="cor-txt">
+            <span class="cor-tag">Where we build</span>
+            <h3>SKD Anandvan, Dholera</h3>
+            <span class="cor-line">200, 250 and 300+ sq yd plots</span>
+          </div>
+          <span class="cor-go" aria-hidden="true">→</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MOVING TICKER ===== -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Noida International Airport, Jewar</span><span>International Film City</span><span>Yamuna Expressway</span><span>Ahmedabad–Dholera Expressway</span><span>Tata semiconductor plant, Dholera</span><span>920 sq km smart city</span><span>4,400 MW solar park</span><span>YEIDA authority plots</span>
+    <span>Noida International Airport, Jewar</span><span>International Film City</span><span>Yamuna Expressway</span><span>Ahmedabad–Dholera Expressway</span><span>Tata semiconductor plant, Dholera</span><span>920 sq km smart city</span><span>4,400 MW solar park</span><span>YEIDA authority plots</span>
+  </div>
+</div>
+
+<!-- ===== LAND BUYING, SIMPLIFIED ===== -->
+<section class="section bg-peach">
+  <div class="wrap">
+    <div class="head center reveal">
+      <h2>Buying Land, Made Simple and Safe</h2>
+
+    </div>
+    <div class="howto">
+      <div class="how reveal"><div class="how-art"><img src="assets/illus/location-review_nzql.svg" alt=""></div><span class="how-n">Step 1</span><h3>Walk the Land</h3><p>A free site visit, so you see the plot, the roads and the neighbourhood for yourself.</p></div>
+      <div class="how reveal"><div class="how-art"><img src="assets/illus/property-agreement_olsb.svg" alt=""></div><span class="how-n">Step 2</span><h3>We Check Every Paper</h3><p>Title, allotment and dues are verified before you pay anything. You keep copies of all of it.</p></div>
+      <div class="how reveal"><div class="how-art"><img src="assets/illus/house-searching_g2b8.svg" alt=""></div><span class="how-n">Step 3</span><h3>Agree a Fair Price</h3><p>We show you recent deals in the same sector and negotiate on your behalf.</p></div>
+      <div class="how reveal"><div class="how-art"><img src="assets/illus/buy-house_an72.svg" alt=""></div><span class="how-n">Step 4</span><h3>Registry and Keys</h3><p>We handle the documents and the registry, and we are still here long after the sale.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURED PLOTS ===== -->
+<section class="section">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <div class="head">
+        <h2>Plots You Can Visit This Week</h2>
+
+      </div>
+      <a class="btn btn-ghost" href="plots.html">See all 16 plots</a>
+    </div>
+    <div class="grid g3">
+      <article class="pcard reveal">
+        <div class="pimg"><img src="assets/img/plot-home-1.jpg" alt="A modern home lit up at dusk, the kind of home buyers build on these plots"><span class="pchip">Registered</span></div>
+        <div class="pbody"><div class="meta">Sector 18, YEIDA</div><h3>Plot 7D/604</h3><div class="pspecs"><span>120 sq m</span><span>Clear title</span><span>Ready to build</span></div>
+          <div class="pfoot"><div><small>Price</small><b>₹1.26 Cr</b></div><a class="btn btn-sm btn-primary" href="https://wa.me/919091010909?text=I%20am%20interested%20in%20Plot%207D%2F604%2C%20Sector%2018">Ask on WhatsApp</a></div></div>
+      </article>
+      <article class="pcard reveal">
+        <div class="pimg"><img src="assets/img/plot-home-2.jpg" alt="A modern white villa with a landscaped garden"><span class="pchip">Registered</span></div>
+        <div class="pbody"><div class="meta">Sector 20, YEIDA</div><h3>Plot N/501</h3><div class="pspecs"><span>300 sq m</span><span>Clear title</span><span>Ready to build</span></div>
+          <div class="pfoot"><div><small>Price</small><b>₹1.88 Cr</b></div><a class="btn btn-sm btn-primary" href="https://wa.me/919091010909?text=I%20am%20interested%20in%20Plot%20N%2F501%2C%20Sector%2020">Ask on WhatsApp</a></div></div>
+      </article>
+      <article class="pcard reveal">
+        <div class="pimg"><img src="assets/img/plot-home-3.jpg" alt="A three-storey modern home with balconies and a roof terrace"><span class="pchip">Corner, park facing</span></div>
+        <div class="pbody"><div class="meta">Sector 18, YEIDA</div><h3>Plot 6D/233</h3><div class="pspecs"><span>300 sq m</span><span>Corner</span><span>Park in front</span></div>
+          <div class="pfoot"><div><small>Price</small><b>₹2.40 Cr</b></div><a class="btn btn-sm btn-primary" href="https://wa.me/919091010909?text=I%20am%20interested%20in%20Plot%206D%2F233%2C%20Sector%2018">Ask on WhatsApp</a></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY FAMILIES TRUST US ===== -->
+<section class="section bg-cream">
+  <div class="wrap split trust-split">
+    <div class="collage reveal">
+      <img class="c-main" src="assets/people/stock/family-plot.jpg" alt="Three generations of a family standing on their plot at sunrise">
+      <img class="c-small" src="assets/gallery/gallery-01.jpg" alt="The SKD team at our Greater Noida office">
+      <div class="c-badge float-a"><span class="ic">✓</span><div><b>Every title checked</b><small>before we show you a plot</small></div></div>
+      <div class="c-badge c-badge-2 float-b"><span class="ic sage">★</span><div><b>5,000+ clients</b><small>since 2011</small></div></div>
+    </div>
+    <div class="reveal trust-copy">
+      <h2>Land Your Family Will Love</h2>
+
+      <div class="benefits">
+        <div><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><b>Verified plots only</b><p>Authority-approved, with title and dues checked.</p></div>
+        <div><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>No hidden charges</b><p>Every cost is written down before you commit.</p></div>
+        <div><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M9 21v-6h6v6"/></svg></span><b>Local, on the ground</b><p>We know the sectors road by road, not from a brochure.</p></div>
+        <div><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><b>With you after the sale</b><p>Registry, handover, resale: one team throughout.</p></div>
+      </div>
+      <div class="btn-row"><a class="btn btn-primary" href="about.html">Our story</a><a class="btn btn-ghost" href="contact.html">Contact us</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== JOURNEY ===== -->
+<section class="section">
+  <div class="wrap">
+    <div class="head center reveal">
+      <h2>Now Building the Next Airport City</h2>
+    </div>
+    <div class="journey reveal">
+      <div class="j"><div class="yr">2011</div><h4>We open in Greater Noida</h4><p>Advising buyers on authority plots along the Yamuna Expressway.</p></div>
+      <div class="j"><div class="yr">Sector by sector</div><h4>100+ YEIDA deals</h4><p>Plots in Sectors 16, 17, 18, 20, 22D and 25, each title checked first.</p></div>
+      <div class="j"><div class="yr">Jewar Airport</div><h4>The corridor takes off</h4><p>Our buyers were early to the land around Noida International Airport.</p></div>
+      <div class="j"><div class="yr">On camera</div><h4>Unlocking Real Estate</h4><p>Pawan Sir explains the market in plain words to 3,000+ subscribers.</p></div>
+      <div class="j sage"><div class="yr">Now</div><h4>SKD Anandvan, Dholera</h4><p>Our own gated township in India's first greenfield smart city.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VIDEOS ===== -->
+<section class="section bg-peach">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <div class="head">
+        <h2>Watch Before You Invest</h2>
+
+      </div>
+      <a class="btn btn-primary" href="https://www.youtube.com/@skdpropworld2011" target="_blank" rel="noopener">Visit our YouTube channel</a>
+    </div>
+    <div class="vids">
+      <a class="reveal" href="https://www.youtube.com/watch?v=4nl9igCNX5k" target="_blank" rel="noopener">
+        <div class="vid"><img src="assets/youtube/t1.jpg" alt=""><span class="play"></span></div>
+        <div class="vid-title" style="font-size:19px">Should you invest in Dholera SIR now, or wait?</div>
+      </a>
+      <a class="reveal" href="https://www.youtube.com/watch?v=yNgxwj3mqXQ" target="_blank" rel="noopener"><div class="vid"><img src="assets/youtube/t2.jpg" alt=""><span class="play sm"></span></div><div class="vid-title">Why Dholera? India's next big investment destination</div></a>
+      <a class="reveal" href="https://www.youtube.com/watch?v=PJNoWoDOLzI" target="_blank" rel="noopener"><div class="vid"><img src="assets/youtube/t3.jpg" alt=""><span class="play sm"></span></div><div class="vid-title">Everything about YEIDA: real questions, real answers</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section class="section">
+  <div class="wrap reviews-wrap">
+    <div class="rate-card reveal">
+      <img src="assets/people/stock/family-home.jpg" alt="A family hugging outside their new home">
+      <div class="rate-body">
+        <div class="stars big">★★★★★</div>
+        <h3>Five-Star Reviews from the Buyers We Have Helped</h3>
+        <p>Read what they say on Google, in their own words.</p>
+      </div>
+    </div>
+    <div class="rev-grid">
+      <div class="review reveal"><div class="stars">★★★★★</div><blockquote>"The team is highly professional, knowledgeable and committed. They helped me find the perfect property that met all my requirements."</blockquote><div class="who"><span class="avatar">S</span><div><b>Shailendra Kumar</b><span>Google review</span></div></div></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><blockquote>"YEIDA sector me ek residential plot ke liye consult kiya tha. Team ne har step clearly samjhaya. Thanks to Pawan Sir."</blockquote><div class="who"><span class="avatar">A</span><div><b>Anchal Rai</b><span>Google review</span></div></div></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><blockquote>"Experience bahut hi smooth aur genuine tha. Guidance clear thi, aur sab kuch transparent tha. Highly recommended!"</blockquote><div class="who"><span class="avatar">A</span><div><b>Akanksha</b><span>Google review</span></div></div></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><blockquote>"Experts in Yamuna Expressway Authority plots. Efficient support and great deals."</blockquote><div class="who"><span class="avatar">A</span><div><b>Aman Yadav</b><span>Google review</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section bg-cream">
+  <div class="wrap split" style="align-items:start">
+    <div class="reveal faq-side">
+      <h2>Questions Buyers Ask Us First</h2>
+
+      <img class="faq-art" src="assets/illus/select-house_l2l0.svg" alt="">
+      <div class="btn-row"><a class="btn btn-primary" href="https://wa.me/919091010909">Ask on WhatsApp</a></div>
+    </div>
+    <div class="faq reveal">
+      <details open><summary>Where do you have plots?</summary><p>In two places. On the Yamuna Expressway we deal in YEIDA Sectors 16, 17, 18, 20, 22D and 25, close to Jewar Airport. In Dholera, Gujarat, we are building our own township, SKD Anandvan, at Anandpur.</p></details>
+      <details><summary>Are the plots legally approved?</summary><p>Yes. YEIDA plots are allotted by the Yamuna Expressway Industrial Development Authority, and we check the title, allotment and dues before we show you a plot. SKD Anandvan has NA approval, an NOC and a clear title.</p></details>
+      <details><summary>What is the difference between registered and unregistered YEIDA plots?</summary><p>A registered plot has its lease deed registered in the owner's name, so the transfer is simpler. An unregistered plot is allotted but not yet registered; it usually costs less, and we explain the extra steps before you decide.</p></details>
+      <details><summary>Can I see the plot before I decide?</summary><p>Always. Site visits are free on the Yamuna Expressway and in Dholera, and we will show you the roads and the surroundings, not only the plot.</p></details>
+      <details><summary>Do you help with paperwork and the registry?</summary><p>Yes. We handle the documents, the legal checks, the registry and the handover, and we stay in touch after the sale.</p></details>
+      <details><summary>I live outside Delhi NCR or abroad. Can I still buy?</summary><p>Yes. We share video walkthroughs and documents online, and you need to travel only for the registry.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOUNDER (near the end) ===== -->
+<section class="section">
+  <div class="wrap founder">
+    <div class="portrait reveal">
+      <img src="assets/people/pawan-mishra.jpg" alt="Er. Pawan Mishra, founder and managing director of SKD Group">
+      <div class="tag"><b>Er. Pawan Mishra</b><span>Founder and managing director</span></div>
+    </div>
+    <div class="reveal">
+      <h2>Fifteen Years of Land, and of Trust</h2>
+      <p class="letter">"Real estate is not just about transactions. It is about building long-term relationships and adding real value to your investment."</p>
+      <p class="lead">Er. Pawan Mishra has advised buyers on the Yamuna Expressway since 2011, long before the airport made headlines. He knows the YEIDA sectors road by road, and today he brings that experience to Dholera as a developer. Clients simply call him Pawan Sir.</p>
+      <div class="btn-row founder-btns">
+        <a class="btn btn-primary" href="about.html#leadership"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>Read Pawan's story</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/erpawankumarmishra" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="#0A66C2"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>Connect on LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="section bg-peach" id="visit">
+  <div class="wrap visit">
+    <div class="visit-img reveal">
+      <img src="assets/people/stock/site-visit.jpg" alt="A couple and an SKD adviser reading a site plan on the plot">
+      <div class="c-badge float-a"><span class="ic">☎</span><div><b>+91 90910 10909</b><small>Call or WhatsApp, Mon to Sat</small></div></div>
+    </div>
+    <div class="reveal">
+      <h2 style="margin-bottom:24px">See It for Yourself, Then Decide.</h2>
+
+      <form class="form" data-whatsapp>
+        <div class="row2">
+          <label class="field"><span>Your name</span><input name="Name" required autocomplete="name"></label>
+          <label class="field"><span>Phone or WhatsApp</span><input name="Phone" required inputmode="tel" autocomplete="tel"></label>
+        </div>
+        <label class="field"><span>I am interested in</span>
+          <select name="Interested in"><option>Plots on the Yamuna Expressway</option><option>SKD Anandvan, Dholera</option><option>Both, please advise me</option><option>Selling my property</option></select></label>
+        <button class="btn btn-primary" type="submit">Book my free site visit</button>
+        <p class="small">Office: 7th and 8th Floor, Kaisons, Alpha Square, Alpha 1 Commercial Belt, Greater Noida 201308</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER (copy exactly on every page) ===== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a href="index.html" class="brand"><img src="assets/brand/skd-emblem.png" alt=""><span>SKD Group</span></a>
+        <p class="about">Verified plots on the Yamuna Expressway since 2011, and developers of SKD Anandvan in Dholera.</p>
+      </div>
+      <div><h4>Places</h4><ul><li><a href="yamuna-expressway.html">Yamuna Expressway</a></li><li><a href="plots.html">Available plots</a></li><li><a href="dholera.html">Why Dholera</a></li><li><a href="anandvan.html">SKD Anandvan</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="about.html#careers">Careers</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="plots.html">Available plots</a></li><li><a href="anandvan.html">SKD Anandvan</a></li><li><a href="contact.html">Contact us</a></li></ul></div>
+      <div><h4>Talk to us</h4><ul><li><a href="tel:+919091010909">+91 90910 10909</a></li><li><a href="mailto:info@skdpropworld.com">info@skdpropworld.com</a></li><li style="color:var(--ink-2)">Alpha 1 Commercial Belt, Greater Noida</li></ul></div>
+    </div>
+    <div class="legal">
+      <span>© <span data-year>2026</span> SKD Group. SKD PropWorld Pvt. Ltd. and SKD Empire Developers LLP.</span>
+      <span>Prices, sizes and layouts are indicative and subject to final approvals. Videos marked "artist's impression" are illustrative.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="float">
+  <a class="call" href="tel:+919091010909" aria-label="Call us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+  <a class="wa" href="https://wa.me/919091010909" aria-label="WhatsApp us"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+</div>
+
+<script src="js/config.js?v=3"></script>
+<script src="js/site.js?v=5"></script>
+<script>
+{
+  const f=document.getElementById('finder');
+  let c='yamuna';
+  f.querySelectorAll('.finder-tabs button').forEach(b=>b.addEventListener('click',()=>{
+    c=b.dataset.c;
+    f.querySelectorAll('.finder-tabs button').forEach(x=>x.classList.toggle('on',x===b));
+    f.querySelectorAll('.ff').forEach(l=>l.hidden=l.dataset.for!==c);
+  }));
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(c==='dholera'){location.href='anandvan.html#plots';return}
+    const p=new URLSearchParams();
+    ['sector','size','type'].forEach(k=>{const v=f.elements[k].value;if(v!=='all')p.set(k,v)});
+    location.href='plots.html'+(p.toString()?'?'+p:'')+'#plots';
+  });
+}
+</script>
+
+</body>
+</html>
