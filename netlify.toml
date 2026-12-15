@@ -1,7 +1,7 @@
-# Netlify settings for the SKD Group website (plain static site, no build step)
+# Netlify settings for the SKD Group website (static site; the build step only writes js/config.js)
 [build]
   publish = "."
-  command = ""
+  command = "sh netlify-build.sh"
 
 [[headers]]
   for = "/*"
@@ -29,6 +29,16 @@
   for = "/js/*"
   [headers.values]
     Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/js/config.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/netlify-build.sh"
+  [headers.values]
+    X-Robots-Tag = "noindex"
 
 [[headers]]
   for = "/admin.html"
