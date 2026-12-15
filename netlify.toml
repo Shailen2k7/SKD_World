@@ -3,6 +3,13 @@
   publish = "."
   command = "sh netlify-build.sh"
 
+# The Supabase URL and anon key are public by design (they run in the visitor's browser,
+# protected by the database rules in schema.sql). The build writes them into js/config.js
+# on purpose, so Netlify's secret scanner should not treat them as leaked secrets.
+# Never put the service_role key or the database password in Netlify or in these files.
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_ANON_KEY,SUPABASE_URL"
+
 [[headers]]
   for = "/*"
   [headers.values]
