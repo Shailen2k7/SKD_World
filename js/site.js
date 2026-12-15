@@ -38,9 +38,24 @@
   } else { els.forEach(function (el) { el.classList.add('in'); }); }
 
   // make sure background videos play (muted autoplay)
+  // Phones get the lighter file (<source media>); browsers that ignore `media` on <source> get it via JS.
+  // Videos pause when off screen (smoother scrolling, less battery) and stay as a still poster in data-saver mode.
+  var saveData = navigator.connection && navigator.connection.saveData;
   document.querySelectorAll('video[data-bg]').forEach(function (v) {
     v.muted = true; v.playsInline = true;
-    var p = v.play(); if (p && p.catch) p.catch(function () {});
+    if (saveData) { v.removeAttribute('autoplay'); v.preload = 'none'; return; }
+    var small = window.matchMedia('(max-width: 760px)').matches;
+    var srcs = v.querySelectorAll('source[media]');
+    if (srcs.length && !small && v.currentSrc && v.currentSrc.indexOf('-m.mp4') > -1) {
+      srcs.forEach(function (s) { s.remove(); }); v.load();
+    }
+    var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) play(); else v.pause(); });
+      }, { threshold: 0.05 }).observe(v);
+    } else play();
+    document.addEventListener('visibilitychange', function () { if (document.hidden) v.pause(); else if (v.getBoundingClientRect().bottom > 0) play(); });
   });
 
   // simple tabs: <div data-tabs> <div class="tabs"><button data-tab="a">..</button></div> <div data-panel="a">..</div>
