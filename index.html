@@ -36,19 +36,9 @@
 .finder .btn{height:50px;padding:0 28px}
 
 /* trust band */
-.trust{padding:44px 0 0}
-.trust-grid{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
-.trust-rating{display:flex;align-items:center;gap:18px;padding-right:56px;border-right:1px solid var(--line)}
-.trust-rating b{display:block;font-size:16px}
-.faces{display:flex}
-.faces span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;border:3px solid #fff;margin-left:-12px;font-size:15px}
-.faces span:first-child{margin-left:0;background:#EE8A2E}.faces span:nth-child(2){background:#7FB08E}.faces span:nth-child(3){background:#C8963E}.faces span:nth-child(4){background:#5B8FB0}
-.faces .more{background:var(--ink)!important;font-size:12px;width:52px;border-radius:26px}
-.trust-nums{display:grid;grid-template-columns:repeat(3,1fr)}
-.trust-nums div{padding:0 24px;border-left:1px solid var(--line)}
-.trust-nums div:first-child{border-left:0;padding-left:0}
-.trust-nums b{display:block;font-size:32px;font-weight:800;letter-spacing:-.04em;line-height:1}
-.trust-nums span{display:block;margin-top:8px;font-size:14.5px;color:var(--ink-2)}
+.trust-split{align-items:stretch}
+.trust-copy{display:flex;flex-direction:column;justify-content:center}
+.stars.big{font-size:26px;letter-spacing:4px}
 
 /* two corridor cards */
 .corridors{display:grid;grid-template-columns:1fr 1fr;gap:28px}
@@ -99,14 +89,12 @@
 .pfoot b{font-size:23px;font-weight:800;letter-spacing:-.03em}
 
 /* collage */
-.trust-split{align-items:stretch}
 .collage{position:relative;min-height:580px;height:100%;border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}
 .collage .c-main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
 .collage::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(0deg,rgba(15,22,27,.45),rgba(15,22,27,0));pointer-events:none}
 .collage .c-small{position:absolute;right:22px;bottom:22px;z-index:2;width:40%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;border:5px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.25)}
 .collage .c-badge{left:22px;top:22px}
 .collage .c-badge-2{top:auto;bottom:22px}
-.trust-copy{display:flex;flex-direction:column;justify-content:center}
 .benefits>div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
 .benefits b{margin-top:12px}
 .c-badge b{display:block;font-size:15.5px}
@@ -134,7 +122,6 @@
 .rate-body{position:absolute;left:0;right:0;bottom:0;padding:36px}
 .rate-card h3{color:#fff;font-size:24px;margin-top:10px}
 .rate-card p{color:rgba(255,255,255,.85);margin:10px 0 22px}
-.stars.big{font-size:26px;letter-spacing:4px}
 .rev-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .rev-grid .review{padding:28px}
 .rev-grid .review blockquote{font-size:16px;margin:14px 0 20px}
@@ -150,8 +137,6 @@
 @media (prefers-reduced-motion:reduce){.ticker-track,.float-a,.float-b{animation:none}}
 @media (max-width:1100px){
   .howto{grid-template-columns:1fr 1fr}
-  .trust-grid{grid-template-columns:1fr;gap:32px}
-  .trust-rating{border-right:0;padding-right:0}
 }
 @media (max-width:960px){
   .finder-row{grid-template-columns:1fr 1fr;gap:14px}
@@ -172,11 +157,6 @@
   .finder-wrap{margin-top:-72px}
   .finder-tabs button{flex:1;padding:0 8px;font-size:14px}
   .finder-row{grid-template-columns:1fr}
-  .trust-nums{grid-template-columns:repeat(3,1fr);gap:0}
-  .trust-nums div{padding:0 12px}
-  .trust-nums b{font-size:26px}
-  .trust-nums span{font-size:13.5px}
-  .trust-rating{flex-direction:column;align-items:flex-start;gap:12px}
   .finder-tabs button{line-height:1.2}
   .cor{height:540px;border-radius:24px}
   .cor-body{padding:26px}
@@ -267,21 +247,6 @@
     </div>
   </form>
 </div>
-
-<!-- ===== TRUST BAND ===== -->
-<section class="trust">
-  <div class="wrap trust-grid">
-    <div class="trust-rating reveal">
-      <div class="faces"><span>S</span><span>A</span><span>A</span><span>A</span><span class="more">5K+</span></div>
-      <div><div class="stars">★★★★★</div><b>Verified Google reviews</b><span class="small">from buyers on the Yamuna Expressway</span></div>
-    </div>
-    <div class="trust-nums reveal">
-      <div><b>15+</b><span>years on the expressway</span></div>
-      <div><b>5,000+</b><span>clients helped</span></div>
-      <div><b>21.16</b><span>acres in Dholera</span></div>
-    </div>
-  </div>
-</section>
 
 <!-- ===== TWO CORRIDORS ===== -->
 <section class="section" id="corridors" style="padding-top:72px">
