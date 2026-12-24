@@ -51,6 +51,12 @@ button{font-family:inherit}
 .inv td{text-align:right;padding:9px 0;border-bottom:1px solid var(--line)}
 .inv th:first-child,.inv td:first-child{text-align:left}
 .inv tr:last-child td{border-bottom:0}
+/* team */
+.t-form .field{margin-bottom:12px}.t-form h2{margin-bottom:14px}
+.ask{border:0;border-radius:18px;padding:24px;width:min(400px,calc(100vw - 32px));margin:auto;color:var(--ink)}
+.ask::backdrop{background:rgba(14,22,28,.45)}
+.ask h2{font-size:18px;margin-bottom:14px;overflow-wrap:anywhere}
+.ask-b{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
 /* tools */
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .search{flex:1;min-width:210px;display:flex;align-items:center;gap:10px;height:42px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:#fff}
@@ -175,3 +181,4 @@ select.st.visit_booked,select.st.visited{background-color:#DDEAF6;color:#1D4A73}
   .dh,.db,.df{padding-left:16px;padding-right:16px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#t-list .t span{white-space:normal;overflow-wrap:anywhere}

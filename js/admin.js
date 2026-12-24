@@ -31,7 +31,7 @@ function toast(msg, bad) {
   requestAnimationFrame(() => t.classList.add('show'));
   setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, bad ? 5000 : 2400);
 }
-const fail = (what) => (e) => { console.error(e); toast(what + ' ' + (e.message || ''), true); };
+const fail = (what) => (e) => { console.error(e); toast((what + ' ' + (e.message || '')).trim(), true); };
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const inDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
 const today = () => inDays(0);
@@ -89,6 +89,9 @@ function demoApi() {
     async delLead(id) { db.leads = db.leads.filter((l) => l.id !== id); db.notes = db.notes.filter((n) => n.lead_id !== id); save(); },
     async notes(id) { return db.notes.filter((n) => n.lead_id === id).sort((a, b) => b.id - a.id); },
     async addNote(lead_id, kind, body) { db.notes.push({ id: ++db.seq, lead_id, kind, body, author: 'demo', created_at: new Date().toISOString() }); save(); },
+    team: { list: async () => db.team || (db.team = [{ email: 'main.admin@example.com', name: 'Main admin', role: 'owner' }]),
+      add: async (x) => { if (db.team.some((m) => m.email === x.email)) throw new Error('This person is already on the team.'); db.team.push({ email: x.email, name: x.name, role: 'member' }); save(); },
+      remove: async (x) => { db.team = db.team.filter((m) => m.email !== x.email); save(); }, password: async () => {}, own: async () => {} },
     reset() { localStorage.removeItem(KEY); localStorage.removeItem(D.KEY); },
   };
 }
@@ -124,6 +127,14 @@ function liveApi(sb) {
     async patchLead(id, x) { one(ok(await sb.from('leads').update(x).eq('id', id).select('id'))); },
     async delLead(id) { one(ok(await sb.from('leads').delete().eq('id', id).select('id'))); },
     async notes(id) { return ok(await sb.from('lead_notes').select('*').eq('lead_id', id).order('id', { ascending: false }).limit(200)); },
+    team: Object.fromEntries(['list', 'add', 'remove', 'password'].map((action) => [action, async (x) => {
+      const { data, error } = await sb.functions.invoke('team', { body: { action, ...x } });
+      if (error) {
+        const res = error.context, body = res && res.json ? await res.json().catch(() => null) : null;
+        const e = new Error((body && body.error) || 'The team function did not answer.'); e.setup = !(body && body.error); throw e;
+      }
+      return data.team;
+    }]).concat([['own', async (password) => ok(await sb.auth.updateUser({ password }))]])),
     async addNote(lead_id, kind, body) { ok(await sb.from('lead_notes').insert({ lead_id, kind, body })); },
   };
 }
@@ -152,9 +163,10 @@ async function refresh(quiet) {
 function render() { fillFilters(); renderDash(); renderPlots(); renderLeads(); }
 
 function go(v) {
-  if (!['dashboard', 'plots', 'enquiries'].includes(v)) v = 'dashboard';
+  if (!['dashboard', 'plots', 'enquiries', 'team'].includes(v)) v = 'dashboard';
   $$('[data-view]').forEach((s) => { s.hidden = s.dataset.view !== v; });
   $$('[data-go]').forEach((b) => (b.dataset.go === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
+  if (v === 'team') loadTeam();
   if (location.hash.slice(1) !== v) history.replaceState(null, '', '#' + v);
   window.scrollTo(0, 0);
 }
@@ -453,6 +465,42 @@ bd.addEventListener('dragover', (e) => { const c = e.target.closest('[data-col]'
 bd.addEventListener('dragend', () => { dragId = null; $$('.col.over').forEach((x) => x.classList.remove('over')); });
 bd.addEventListener('drop', (e) => { const c = e.target.closest('[data-col]'); if (c && dragId) { e.preventDefault(); setStage(leadById(dragId), c.dataset.col); } });
 
+/* ---------- team ---------- */
+let ROLE = 'member', ME = '';
+async function loadTeam() {
+  const own = ROLE === 'owner';
+  $('t-list-card').hidden = $('t-add').hidden = !own; $('t-setup').hidden = true;
+  if (!own) return;
+  try {
+    const team = await api.team.list();
+    $('t-list').innerHTML = team.map((m) => `<div class="item"><div class="t" style="cursor:default"><b>${esc(m.name || m.email)}</b><span>${esc(m.email)} · ${m.role === 'owner' ? 'Main admin' : 'Team member'}</span></div>${m.email === ME ? '' : `<button class="btn btn-s btn-line" data-tpass="${esc(m.email)}">Set password</button><button class="ib del" data-tdel="${esc(m.email)}" aria-label="Remove ${esc(m.name || m.email)}">${IC.del}</button>`}</div>`).join('');
+  } catch (e) {
+    $('t-list-card').hidden = $('t-add').hidden = true; $('t-setup').hidden = false;
+    $('t-setup').innerHTML = e.setup ? '<b>One setup step is left.</b> In Supabase, open Edge Functions and deploy the function named <b>team</b>. Then reload this page.' : esc(e.message);
+  }
+}
+async function teamDo(btn, fn, done) { btn.disabled = true; try { await fn(); toast(done); return true; } catch (e) { fail('')(e); return false; } finally { btn.disabled = false; } }
+$('t-add').addEventListener('submit', async (e) => {
+  e.preventDefault(); const f = e.target.elements;
+  if (await teamDo(e.submitter || e.target.querySelector('button'), () => api.team.add({ name: f.name.value.trim(), email: f.email.value.trim().toLowerCase(), password: f.password.value }), 'Person added. They can sign in now.')) { e.target.reset(); loadTeam(); }
+});
+$('t-pass').addEventListener('submit', async (e) => {
+  e.preventDefault(); const f = e.target.elements;
+  if (f.password.value !== f.again.value) return toast('The two passwords are not the same.', true);
+  if (await teamDo(e.target.querySelector('button'), () => api.team.own(f.password.value), 'Password changed')) e.target.reset();
+});
+$('t-list').addEventListener('click', async (e) => {
+  const d = e.target.closest('[data-tdel]'), p = e.target.closest('[data-tpass]');
+  if (d && confirm(`Remove ${d.dataset.tdel}? They will not be able to sign in or see anything. The plots, enquiries and notes they added stay.`)) { await teamDo(d, () => api.team.remove({ email: d.dataset.tdel }), 'Person removed'); loadTeam(); }
+  if (p) { $('tp').dataset.email = p.dataset.tpass; $('tp-t').textContent = 'Set Password for ' + p.dataset.tpass; $('tp').querySelector('form').reset(); $('tp').showModal(); }
+});
+$('tp-x').addEventListener('click', () => $('tp').close());
+$('tp').querySelector('form').addEventListener('submit', async (e) => {
+  e.preventDefault(); const v = e.target.elements.password.value;
+  if (v.length < 8) return toast('The password needs at least 8 characters.', true);
+  if (await teamDo(e.target.querySelector('[type=submit]'), () => api.team.password({ email: $('tp').dataset.email, password: v }), 'Password saved')) $('tp').close();
+});
+
 /* ---------- CSV ---------- */
 const CSV_COLS = PLOT_COLS.filter((c) => c !== 'photo_url');
 function csv(cols, rows) {
@@ -511,7 +559,7 @@ async function enterApp() {
 }
 async function boot() {
   if (!D.LIVE) {
-    api = demoApi(); $('b-demo').hidden = false;
+    api = demoApi(); ROLE = 'owner'; ME = 'main.admin@example.com'; $('b-demo').hidden = false;
     $('b-reset').addEventListener('click', () => { if (confirm('Reset the demo? Your demo changes in this browser will be lost.')) { api.reset(); location.reload(); } });
     return enterApp();
   }
@@ -523,6 +571,7 @@ async function boot() {
     const { data: ok, error } = await sb.rpc('is_admin');
     if (error) return login('Could not reach the database. Please try again.');
     if (!ok) { await sb.auth.signOut(); return login('This account is not on the admin list.'); }
+    ME = session.user.email.toLowerCase(); ROLE = (await sb.rpc('my_role')).data || 'member'; // before team.sql is run, everyone is a member
     $('who').textContent = session.user.email; $$('[data-signout]').forEach((b) => { b.hidden = false; });
     await enterApp();
     sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_OUT') { dirty = false; location.reload(); } });

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&amp;display=swap">
 <link rel="stylesheet" href="css/site.css?v=14">
-<link rel="stylesheet" href="css/admin.css?v=1">
+<link rel="stylesheet" href="css/admin.css?v=2">
 </head>
 <body>
 
@@ -32,6 +32,7 @@
     <button class="nav-b" data-go="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
     <button class="nav-b" data-go="plots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>Plots</button>
     <button class="nav-b" data-go="enquiries"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4.5a4 4 0 0 1 0 7M18 15.5c2.5.8 4 2.7 4 5.5"/></svg>Enquiries<span class="n" id="n-new" hidden></span></button>
+    <button class="nav-b" data-go="team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Team</button>
     <div class="foot">
       <span class="mode" id="mode">Demo mode</span>
       <div class="who" id="who"></div>
@@ -92,8 +93,33 @@
       </div>
       <div class="board" id="l-board" hidden></div>
     </section>
+
+    <!-- team -->
+    <section data-view="team" hidden>
+      <div class="head-r"><h1>Team</h1></div>
+      <div class="banner" id="t-setup" hidden></div>
+      <div class="dash">
+        <div class="card panel" id="t-list-card" hidden><h2>People Who Can Sign In</h2><div id="t-list"></div></div>
+        <form class="card panel t-form" id="t-add" hidden><h2>Add a Person</h2>
+          <label class="field"><span>Name</span><input name="name" maxlength="80" autocomplete="off"></label>
+          <label class="field"><span>Email</span><input name="email" type="email" required autocomplete="off"></label>
+          <label class="field"><span>Password (at least 8 characters)</span><input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+          <button class="btn btn-s btn-primary" type="submit">Add person</button>
+        </form>
+        <form class="card panel t-form" id="t-pass"><h2>Change Your Password</h2>
+          <label class="field"><span>New password (at least 8 characters)</span><input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+          <label class="field"><span>New password again</span><input name="again" type="password" required minlength="8" autocomplete="new-password"></label>
+          <button class="btn btn-s btn-line" type="submit">Change password</button>
+        </form>
+      </div>
+    </section>
   </main>
 </div>
+
+<!-- set a team member's password -->
+<dialog class="ask" id="tp"><form method="dialog"><h2 id="tp-t"></h2>
+  <label class="field"><span>New password (at least 8 characters)</span><input name="password" type="password" minlength="8" autocomplete="new-password"></label>
+  <div class="ask-b"><button type="button" class="btn btn-s btn-line" id="tp-x">Cancel</button><button type="submit" class="btn btn-s btn-primary">Save password</button></div></form></dialog>
 
 <!-- plot drawer -->
 <dialog class="drawer" id="pd" aria-labelledby="pd-t">
@@ -195,6 +221,6 @@
 
 <script src="js/config.js?v=3"></script>
 <script src="js/plots-data.js?v=1"></script>
-<script type="module" src="js/admin.js?v=1"></script>
+<script type="module" src="js/admin.js?v=2"></script>
 </body>
 </html>
