@@ -116,7 +116,7 @@
       if (btn) { btn.disabled = true; btn.dataset.label = btn.dataset.label || btn.textContent; btn.textContent = 'Sending…'; }
       var lines = [];
       new FormData(form).forEach(function (v, k) { if (v && k !== 'company') lines.push(k + ': ' + v); });
-      var url = 'https://wa.me/919091010909?text=' + encodeURIComponent(intro + '\n' + lines.join('\n'));
+      var url = 'https://wa.me/' + (window.SKD_CMS ? window.SKD_CMS.wa() : '919091010909') + '?text=' + encodeURIComponent(intro + '\n' + lines.join('\n'));
       saveLead(form, kind).then(function (state) {
         if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label; }
         var done = form.querySelector('.sent');

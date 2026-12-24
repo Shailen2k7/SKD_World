@@ -23,6 +23,7 @@ const PATHS = {
   cal: '<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 2.5V7M16 2.5V7M9 15.5l2 2 4-4"/>',
   users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.5a6.5 6.5 0 0 1 3 5.5"/>',
   updown: '<path d="m8 9 4-4 4 4M8 15l4 4 4-4"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>', plus: '<path d="M12 5v14M5 12h14"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/>', desk: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/>', phone: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>', img: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4 18 5.5-5 3.5 3 3-2.5 4.5 4"/>', back: '<path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.1"/>', file: '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h6"/>',
   list: '<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.1M3.5 12h.1M3.5 18h.1"/>', grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
   board: '<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="11" rx="1.5"/><rect x="16" y="4" width="5" height="7" rx="1.5"/>',
@@ -109,6 +110,13 @@ function demoApi() {
     team: { list: async () => db.team || (db.team = [{ email: 'main.admin@example.com', name: 'Main admin', role: 'owner' }]),
       add: async (x) => { if (db.team.some((m) => m.email === x.email)) throw new Error('This person is already on the team.'); db.team.push({ email: x.email, name: x.name, role: 'member', created_at: new Date().toISOString() }); save(); },
       remove: async (x) => { db.team = db.team.filter((m) => m.email !== x.email); save(); }, password: async () => {}, own: async () => {} },
+    cms: {
+      async load() { let r = []; try { r = JSON.parse(localStorage.getItem('skd-cms-demo')) || []; } catch (e) { /* empty */ } return { rows: r, hist: db.web || [] }; },
+      async save(ups, dels) { let r = (await this.load()).rows; db.web = db.web || [];
+        [...ups, ...dels.map((d) => ({ ...d, value: null }))].forEach((u) => { const o = r.find((x) => x.page === u.page && x.key === u.key); db.web.unshift({ id: ++db.seq, page: u.page, key: u.key, original: u.original, old_value: o ? o.value : null, new_value: u.value, author: 'demo', created_at: new Date().toISOString() }); r = r.filter((x) => x !== o); if (u.value !== null) r.push(u); });
+        db.web = db.web.slice(0, 40); localStorage.setItem('skd-cms-demo', JSON.stringify(r)); save(); },
+      async upload(file) { const b = await compress(file, 1000, 'image/jpeg', 0.75); return new Promise((ok) => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(b); }); },
+    },
     reset() { localStorage.removeItem(KEY); localStorage.removeItem(D.KEY); },
   };
 }
@@ -153,6 +161,22 @@ function liveApi(sb) {
       }
       return data.team || true;
     }]).concat([['own', async (password) => ok(await sb.auth.updateUser({ password }))]])),
+    cms: {
+      async load() {
+        const [rows, hist] = await Promise.all([sb.from('site_content').select('*').order('page', { ascending: true }).limit(1000), sb.from('site_history').select('*').order('id', { ascending: false }).limit(30)]);
+        if (rows.error && /PGRST205|42P01/.test(rows.error.code)) return null; // cms.sql has not been run yet
+        return { rows: ok(rows), hist: ok(hist) };
+      },
+      async save(ups, dels) {
+        if (ups.length) { const r = ok(await sb.from('site_content').upsert(ups, { onConflict: 'page,key' }).select('key')); if (r.length !== ups.length) throw new Error('Please sign in again.'); }
+        for (const d of dels) ok(await sb.from('site_content').delete().eq('page', d.page).eq('key', d.key));
+      },
+      async upload(file) {
+        const blob = await compress(file, 2000), ext = blob.type === 'image/webp' ? 'webp' : blob.type === 'image/png' ? 'png' : 'jpg', path = `${today()}/${crypto.randomUUID()}.${ext}`;
+        ok(await sb.storage.from('site-photos').upload(path, blob, { contentType: blob.type, cacheControl: '31536000' }));
+        return sb.storage.from('site-photos').getPublicUrl(path).data.publicUrl;
+      },
+    },
     async addNote(lead_id, kind, body) { ok(await sb.from('lead_notes').insert({ lead_id, kind, body })); },
   };
 }
@@ -188,11 +212,12 @@ async function refresh(quiet) {
 function render() { if (!LOADED) return; fillFilters(); renderDash(); renderPlots(); renderLeads(); renderFollow(); }
 
 function go(v) {
-  if (!['dashboard', 'plots', 'enquiries', 'followups', 'team'].includes(v) || (v === 'team' && ROLE !== 'owner')) v = 'dashboard';
+  if (!['dashboard', 'plots', 'enquiries', 'followups', 'website', 'team'].includes(v) || ((v === 'team' || v === 'website') && ROLE !== 'owner')) v = 'dashboard';
   view = v;
   $$('[data-view]').forEach((s) => { s.hidden = s.dataset.view !== v; });
   $$('.nav [data-go]').forEach((b) => (b.dataset.go === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
   if (v === 'team') loadTeam();
+  if (v === 'website') openWeb();
   if (location.hash.slice(1) !== v) history.pushState(null, '', '#' + v);
   $('bulk').hidden = v !== 'plots' || !sel.size;
   window.scrollTo(0, 0);
@@ -662,7 +687,7 @@ bd.addEventListener('dragend', () => { dragId = null; $$('.col.over').forEach((x
 bd.addEventListener('drop', (e) => { const c = e.target.closest('[data-col]'); if (c && dragId) { e.preventDefault(); setStage(leadById(dragId), c.dataset.col); } });
 
 /* ---------- team ---------- */
-$('t-roles').innerHTML = [['Add, edit and sell plots', 1], ['Work on enquiries, notes and follow-ups', 1], ['See owner names, phones and prices', 1], ['Import and export lists', 1], ['Add and remove people', 0], ['Set a new password for someone', 0]].map(([n, m]) => `<tr><td>${n}</td><td>${ic('check')}<span style="position:absolute;opacity:0">Yes</span></td><td>${m ? ic('check') + '<span style="position:absolute;opacity:0">Yes</span>' : '<span class="sub">No</span>'}</td></tr>`).join('');
+$('t-roles').innerHTML = [['Add, edit and sell plots', 1], ['Work on enquiries, notes and follow-ups', 1], ['See owner names, phones and prices', 1], ['Import and export lists', 1], ['Change website text and photos', 0], ['Add and remove people', 0], ['Set a new password for someone', 0]].map(([n, m]) => `<tr><td>${n}</td><td>${ic('check')}<span style="position:absolute;opacity:0">Yes</span></td><td>${m ? ic('check') + '<span style="position:absolute;opacity:0">Yes</span>' : '<span class="sub">No</span>'}</td></tr>`).join('');
 async function loadTeam() {
   $('t-setup').hidden = true;
   try {
@@ -689,6 +714,156 @@ function personMenu(email, btn) {
   menu(btn, [['key', 'Set new password', () => form({ title: `Set Password for ${n}`, text: 'Tell them the new password yourself. No email is sent.', yes: 'Save password', fields: [['password', 'New password, at least 8 characters', 'password', PW]], run: async (v) => { strong(v.password); await api.team.password({ email, password: v.password }); return 'Password saved'; } })], null,
     ['del', 'Remove from team', async () => { if (!await ask(`Remove ${n}?`, 'They can no longer sign in or see anything. The plots, enquiries and notes they added stay.', 'Remove', true)) return; try { await api.team.remove({ email }); toast(`${n} removed`); } catch (e) { fail('')(e); } loadTeam(); }, 'red']]);
 }
+
+/* ---------- website editor ---------- */
+const WPAGES = [['index.html', 'Home'], ['yamuna-expressway.html', 'Yamuna Expressway'], ['dholera.html', 'Dholera'], ['anandvan.html', 'SKD Anandvan'], ['plots.html', 'Available plots'], ['about.html', 'About us'], ['contact.html', 'Contact us'], ['privacy.html', 'Privacy Policy'], ['terms-of-use.html', 'Terms of Use'], ['terms.html', 'Terms and Conditions'], ['cookies.html', 'Cookie Policy'], ['disclaimer.html', 'Disclaimer']];
+const pageName = (p) => (p === '*' ? 'All pages' : (WPAGES.find((x) => x[0] === p) || [0, p])[1]);
+const W = { page: 'index.html', size: 'desk', saved: {}, draft: {}, files: {}, hist: [], ok: false, started: false, cms: null, pick: null };
+const wf = $('w-frame'), wp = $('w-panel');
+const wval = (id) => (id in W.draft ? (W.draft[id].value === null ? undefined : W.draft[id].value) : W.saved[id]);
+const wmap = () => { const m = { ...W.saved }; Object.entries(W.draft).forEach(([id, d]) => { if (d.value === null) delete m[id]; else m[id] = d.value; }); return m; };
+$('w-page').innerHTML = WPAGES.map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
+
+async function loadWeb() {
+  try { const r = await api.cms.load(); W.ok = !!r; $('w-setup').hidden = W.ok; if (r) { W.saved = Object.fromEntries(r.rows.map((x) => [x.page + '|' + x.key, x.value])); W.hist = r.hist; } } catch (e) { fail('Could not load the website changes.')(e); }
+}
+async function openWeb() {
+  fitWeb(); if (W.started) return; W.started = true;
+  wp.innerHTML = '<div class="sk" style="height:180px;margin:18px"></div>'; await loadWeb(); showPage(W.page);
+}
+function showPage(p, then) {
+  W.page = p; W.cms = W.pick = null; W.then = then; $('w-page').value = p; $('w-open').href = p; homePanel();
+  wf.src = p + '?cms=1';
+}
+wf.addEventListener('load', () => {
+  let c; try { c = wf.contentWindow.SKD_CMS; } catch (e) { /* left the site */ }
+  if (!c || !c.ready) { if (wf.getAttribute('src')) toast('This page could not be opened for changes. Reload and try again.', true); return; }
+  W.cms = c; c.onPick(picked); c.set(wmap()); if (W.then) { const id = W.then; W.then = null; picked(c.show(id)); }
+});
+function fitWeb() {
+  const b = $('w-box'), w = W.size === 'phone' || phone.matches ? 390 : 1280, s = Math.min(1, b.clientWidth / w);
+  if (!b.clientWidth) return;
+  wf.style.width = w + 'px'; wf.style.height = b.clientHeight / s + 'px'; wf.style.transform = `scale(${s})`; wf.style.left = Math.max(0, (b.clientWidth - w * s) / 2) + 'px';
+}
+addEventListener('resize', fitWeb);
+$('w-page').addEventListener('change', (e) => showPage(e.target.value));
+$$('[data-wsize]').forEach((b) => b.addEventListener('click', () => { W.size = b.dataset.wsize; $$('[data-wsize]').forEach((x) => x.setAttribute('aria-pressed', x === b)); fitWeb(); }));
+
+/* remember a change; null = back to the original */
+function setDraft(id, orig, value, kind) {
+  if (value !== null && value === orig) value = null;
+  const was = id in W.saved ? W.saved[id] : null;
+  if (value === was) delete W.draft[id]; else W.draft[id] = { value, orig, kind };
+  if (W.cms) W.cms.set(wmap()); pubBtn();
+}
+function pubBtn() { const n = Object.keys(W.draft).length, b = $('w-pub'); b.disabled = !n || !W.ok; b.textContent = n ? `Publish ${n} change${n > 1 ? 's' : ''}` : 'Publish'; }
+
+const cut = (s, n = 60) => { s = String(s ?? ''); return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s; };
+const DET = { phone: 'Phone number', whatsapp: 'WhatsApp number', email: 'Email' };
+const kindOf = (key) => ({ i: 'Photo', a: 'Photo description', l: 'Link', m: key === 'm:title' ? 'Google title' : 'Google description', d: DET[key.slice(2)] }[key[0]] || 'Text');
+const wImg = (u) => (/^(https:\/\/|assets\/|data:image\/|blob:)/.test(u || '') ? `<img class="ph" src="${esc(u)}" alt="">` : '');
+const showPh = (p) => (/^91\d{10}$/.test(p) ? `+91 ${p.slice(2, 7)} ${p.slice(7)}` : '+' + p);
+const nice = (key, v) => (key[0] === 'l' ? 'Opens ' + (WPAGES.some(([p]) => p === v) ? pageName(v) : v) : /^d:(phone|whatsapp)$/.test(key) ? showPh(v) : v);
+function changeRow(page, key, orig, value, sub, btn) {
+  const what = key[0] === 'i' ? (value === null ? 'Original photo' : 'New photo') : value === null ? cut(nice(key, orig)) || 'Original' : value === '' ? 'Removed: ' + cut(orig, 44) : cut(nice(key, value));
+  return `<div class="row">${key[0] === 'i' ? wImg(value === null ? orig : value) : ''}<button type="button" class="t" data-wgo="${esc(page + '|' + key)}"><b>${esc(what)}</b><span class="sub">${esc(sub)}</span></button>${btn}</div>`;
+}
+function homePanel() {
+  W.pick = null; if (W.cms) W.cms.clear(); wp.classList.remove('on');
+  const dr = Object.entries(W.draft), split = (id) => [id.slice(0, id.indexOf('|')), id.slice(id.indexOf('|') + 1)];
+  wp.innerHTML = `<div class="wb"><div class="whint">${ic('edit')}<div><b>Click any text or photo to change it</b><span class="sub">Nothing goes live until you press Publish.</span></div></div>
+    <div class="wq"><button type="button" class="b sec" data-wdo="contact">${ic('call')}Contact details</button><button type="button" class="b sec" data-wdo="google">${ic('search')}Google title and description</button></div></div>
+    ${dr.length ? `<div class="wb"><div class="ch"><h2>Not Published Yet</h2><button type="button" class="lnk" style="margin-left:auto" data-wdo="discard">Discard all</button></div><div class="rows">${dr.map(([id, d]) => { const [p, k] = split(id); return changeRow(p, k, d.orig, d.value, `${kindOf(k)} · ${pageName(p)}`, `<button type="button" class="ib" data-wundo="${esc(id)}" aria-label="Discard this change">${ic('x')}</button>`); }).join('')}</div></div>` : ''}
+    ${W.hist.length ? `<div class="wb"><div class="ch"><h2>Recent Changes</h2></div><div class="rows">${W.hist.slice(0, 12).map((h, i) => changeRow(h.page, h.key, h.original, h.new_value, [pageName(h.page), when(h.created_at), who(h.author)].filter(Boolean).join(' · '), `<button type="button" class="ib" data-wback="${i}" aria-label="Bring back what was there before" title="Bring back what was there before">${ic('back')}</button>`)).join('')}</div></div>` : ''}`;
+}
+const NONE = { video: ['This is a video', 'Videos are too large to change here. Click the text on top of it to change the words.'], auto: ['This part fills itself in', 'Plot cards and numbers come from Plots. Change them there.'], empty: ['Nothing to change here', 'Click directly on a text or a photo.'] };
+function picked(f) {
+  if (!f) return homePanel();
+  W.pick = f; wp.classList.add('on'); wp.scrollTop = 0;
+  const head = (t, s = '') => `<div class="ch"><h2>${esc(t)}</h2><button type="button" class="ib" style="margin:-6px -6px -6px auto" data-wdo="home" aria-label="Close">${ic('x')}</button></div>${s ? `<p class="sub" style="margin:-6px 0 14px">${esc(s)}</p>` : ''}`;
+  if (f.none) { wp.innerHTML = `<div class="wb">${head(...NONE[f.none])}${f.none === 'auto' && W.page === 'plots.html' ? '<button type="button" class="b sec" data-go="plots">Open Plots</button>' : ''}</div>`; return; }
+  const first = f.texts[0] || f.photo || f.link, uses = first ? W.cms.count(first.id) : 1;
+  const note = first && first.page === '*' ? 'This is at the top or bottom of every page, so it changes on all of them.' : uses > 1 && !(f.texts.length > 1) ? `This is used ${uses} times on this page. All of them change.` : '';
+  const seenT = new Set(), T = f.texts.filter((t) => !seenT.has(t.id) && seenT.add(t.id));
+  const L = f.link && !/^(tel:|mailto:|https:\/\/wa\.me)/.test(f.link.orig) ? f.link : null, contact = f.link && !L || T.some((t) => t.orig.includes(W.cms.email) || /90910 ?10909/.test(t.orig));
+  let h = `<div class="wb">${head(f.photo ? 'Change Photo' : 'Change Text', note)}`;
+  if (f.photo) {
+    const r = f.photo.el.getBoundingClientRect(), big = (n) => Math.ceil(n * 2 / 100) * 100;
+    h += `<label class="drop wd" id="w-drop"><span id="w-prev">${wImg(wval(f.photo.id) || f.photo.orig)}</span><b>Choose a new photo</b><span class="sub">JPG, PNG or WebP, ${r.width > r.height * 1.15 ? 'wide' : r.height > r.width * 1.15 ? 'tall' : 'square'} shape, about ${big(r.width)} × ${big(r.height)} or larger</span><input type="file" id="w-file" accept="image/jpeg,image/png,image/webp" hidden></label>
+      <label class="f" style="margin-top:14px"><span>What the photo shows <em>(for Google and blind visitors)</em></span><input data-wt="${esc(f.alt.id)}" maxlength="250" value="${esc(wval(f.alt.id) ?? f.alt.orig)}"></label>`;
+  }
+  h += T.map((t, i) => { const v = W.cms.fix(wval(t.id) ?? t.orig); return `<label class="f wt"><span>${T.length > 1 ? 'Part ' + (i + 1) : 'Text'}</span><textarea data-wt="${esc(t.id)}" maxlength="5000" rows="${Math.min(9, Math.ceil(Math.max(v.length, 1) / 34))}">${esc(v)}</textarea></label>`; }).join('');
+  if (T.length) h += '<p class="sub">Leave it empty to remove it from the page.</p>';
+  if (contact) h += `<button type="button" class="b sec" style="margin-top:12px" data-wdo="contact">${ic('call')}Change contact details everywhere</button>`;
+  if (L) { const v = wval(L.id) ?? L.orig, pg = WPAGES.some(([p]) => p === v); h += `<div class="f" style="margin-top:16px"><span>When clicked, open</span><select id="w-lp" aria-label="Page to open">${WPAGES.map(([p, n]) => `<option value="${p}"${p === v ? ' selected' : ''}>${n}</option>`).join('')}<option value="+"${pg ? '' : ' selected'}>Another link</option></select><input id="w-lu" aria-label="Link" value="${pg ? '' : esc(v)}" placeholder="https://" style="margin-top:8px"${pg ? ' hidden' : ''}></div><p class="err" id="w-le" role="alert"></p>`; }
+  h += `<div class="wft"><button type="button" class="b sec" id="w-reset" data-wdo="reset">${ic('back')}Put back original</button><button type="button" class="b pri" data-wdo="home">Done</button></div></div>`;
+  wp.innerHTML = h; resetBtn();
+}
+const pickItems = () => { const f = W.pick; return f && !f.none ? [...f.texts, f.photo, f.alt, f.link].filter(Boolean) : []; };
+function resetBtn() { const b = $('w-reset'); if (b) b.hidden = !pickItems().some((i) => wval(i.id) !== undefined); }
+wp.addEventListener('input', (e) => {
+  const el = e.target, id = el.dataset.wt;
+  if (id) { const it = W.cms.items.find((i) => i.id === id), v = el.value.replace(/\s+/g, ' ').trim(); setDraft(id, it.orig, v === W.cms.fix(it.orig) ? null : v, it.kind); }
+  if (el.id === 'w-lp') { $('w-lu').hidden = el.value !== '+'; $('w-le').textContent = ''; if (el.value !== '+') setDraft(W.pick.link.id, W.pick.link.orig, el.value, 'link'); else $('w-lu').focus(); }
+  if (el.id === 'w-lu') {
+    let v = el.value.trim(); if (/^(www\.|[a-z0-9-]+\.(com|in|org|net|gov)\b)/i.test(v)) v = 'https://' + v; v = v.replace(/^http:/i, 'https:');
+    const good = /^(https:\/\/[^\s]+\.[^\s]+|#[\w-]+|[a-z0-9-]+\.html([#?][^\s]*)?)$/.test(v); $('w-le').textContent = good ? '' : 'Paste a full link that starts with https://';
+    setDraft(W.pick.link.id, W.pick.link.orig, good ? v : (W.saved[W.pick.link.id] ?? null), 'link');
+  }
+  resetBtn();
+});
+async function newPhoto(file) {
+  const p = W.pick && W.pick.photo; if (!file || !p) return;
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return toast('Please choose a JPG, PNG or WebP photo.', true);
+  if (file.size > 30e6) return toast('This photo is over 30 MB. Please choose a smaller one.', true);
+  try { (await createImageBitmap(file)).close(); } catch (e) { return toast('This photo could not be read.', true); }
+  const u = URL.createObjectURL(file); W.files[u] = file; setDraft(p.id, p.orig, u, 'photo'); if (W.pick && W.pick.photo === p) { $('w-prev').innerHTML = wImg(u); resetBtn(); }
+}
+wp.addEventListener('change', (e) => { if (e.target.id === 'w-file') newPhoto(e.target.files[0]); });
+wp.addEventListener('dragover', (e) => { const d = e.target.closest('#w-drop'); if (d) { e.preventDefault(); d.classList.add('over'); } });
+wp.addEventListener('dragleave', (e) => { const d = e.target.closest('#w-drop'); if (d && !d.contains(e.relatedTarget)) d.classList.remove('over'); });
+wp.addEventListener('drop', (e) => { const d = e.target.closest('#w-drop'); if (d) { e.preventDefault(); d.classList.remove('over'); newPhoto(e.dataTransfer.files[0]); } });
+function goItem(id) { const p = id.slice(0, id.indexOf('|')), k = id.slice(id.indexOf('|') + 1); if (k[0] === 'd') return contactForm(); if (k[0] === 'm') return p === W.page ? googleForm() : showPage(p); if (p !== '*' && p !== W.page) showPage(p, id); else if (W.cms) { const f = W.cms.show(id); if (f) picked(f); else toast('This is no longer on the page.'); } }
+function contactForm() {
+  const C = W.cms; if (!C) return; const cur = (k, d) => wval('*|d:' + k) || d;
+  form({ title: 'Contact Details', text: 'Changes every page, button and link that uses them.', yes: 'Use these', fields: [['phone', DET.phone, 'tel', `required value="${esc(showPh(cur('phone', C.phone)))}"`], ['whatsapp', DET.whatsapp, 'tel', `required value="${esc(showPh(cur('whatsapp', C.phone)))}"`], ['email', DET.email, 'email', `required value="${esc(cur('email', C.email))}"`]],
+    run: async (v) => {
+      const ph = intl(v.phone), wa = intl(v.whatsapp), em = v.email.trim().toLowerCase();
+      if (ph.length < 11 || ph.length > 15) throw new Error('Enter the full phone number.'); if (wa.length < 11 || wa.length > 15) throw new Error('Enter the full WhatsApp number.'); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) throw new Error('Enter a full email address.');
+      setDraft('*|d:phone', C.phone, ph); setDraft('*|d:whatsapp', C.phone, wa); setDraft('*|d:email', C.email, em); homePanel(); return 'Ready. Press Publish to make it live';
+    } });
+}
+function googleForm() {
+  const C = W.cms; if (!C) return; const t = C.items.find((i) => i.kind === 'title'), d = C.items.find((i) => i.kind === 'desc'), v = (i) => esc(wval(i.id) || i.orig);
+  form({ title: 'How This Page Looks on Google', text: `For the page: ${pageName(W.page)}. Google can take a few days to show a change.`, yes: 'Use these', fields: [['t', 'Title, up to 60 letters', 'text', `required maxlength="110" value="${v(t)}"`], ['d', 'Description, up to 160 letters', 'text', `required maxlength="300" value="${v(d)}"`]],
+    run: async (x) => { if (!x.t.trim() || !x.d.trim()) throw new Error('Fill in both.'); setDraft(t.id, t.orig, x.t.trim()); setDraft(d.id, d.orig, x.d.trim()); homePanel(); return 'Ready. Press Publish to make it live'; } });
+}
+wp.addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.wdo === 'home') homePanel();
+  else if (d.wdo === 'contact') contactForm();
+  else if (d.wdo === 'google') googleForm();
+  else if (d.wdo === 'reset') { pickItems().forEach((i) => setDraft(i.id, i.orig, null, i.kind)); picked(W.pick); }
+  else if (d.wdo === 'discard') { if (await ask('Discard all changes?', 'Changes you have not published will be lost.', 'Discard', true)) { W.draft = {}; W.cms && W.cms.set(wmap()); pubBtn(); homePanel(); } }
+  else if (d.wundo) { delete W.draft[d.wundo]; W.cms && W.cms.set(wmap()); pubBtn(); homePanel(); }
+  else if (d.wback) { const h = W.hist[d.wback]; setDraft(h.page + '|' + h.key, h.original, h.old_value); homePanel(); toast(W.draft[h.page + '|' + h.key] ? 'Ready. Press Publish to bring it back' : 'This is already how it is'); }
+  else if (d.wgo) goItem(d.wgo);
+});
+$('w-pub').addEventListener('click', async () => {
+  const b = $('w-pub'), todo = Object.entries(W.draft); if (!todo.length) return; b.disabled = true; b.textContent = 'Publishing…';
+  try {
+    const ups = [], dels = [];
+    for (const [id, d] of todo) {
+      const page = id.slice(0, id.indexOf('|')), key = id.slice(id.indexOf('|') + 1); let value = d.value;
+      if (value && W.files[value]) { const u = value; value = await api.cms.upload(W.files[u]); if (W.draft[id] === d) d.value = value; } // uploaded once, even if publishing has to be tried again
+      if (value === null) dels.push({ page, key, original: d.orig }); else ups.push({ page, key, original: d.orig, value });
+    }
+    await api.cms.save(ups, dels); todo.forEach(([id, d]) => { if (W.draft[id] === d) delete W.draft[id]; });
+    await loadWeb(); if (W.cms) W.cms.set(wmap()); homePanel(); toast('Published. It is live on the website');
+  } catch (e) { fail('Could not publish.')(e); }
+  pubBtn();
+});
+addEventListener('beforeunload', (e) => { if (Object.keys(W.draft).length) e.preventDefault(); });
 
 /* ---------- CSV ---------- */
 const CSV_COLS = PLOT_COLS.filter((c) => c !== 'photo_url');
@@ -741,7 +916,7 @@ $('csv-file').addEventListener('change', async (e) => {
 
 /* ---------- start ---------- */
 async function enterApp() {
-  $('nav-team').hidden = ROLE !== 'owner'; $('my-role').textContent = ROLE === 'owner' ? 'Main admin' : 'Team member'; $('who').textContent = ME;
+  $('nav-team').hidden = $('nav-web').hidden = ROLE !== 'owner'; $('my-role').textContent = ROLE === 'owner' ? 'Main admin' : 'Team member'; $('who').textContent = ME;
   $$('[data-my-ava]').forEach((a) => { a.textContent = initials(ME.split('@')[0]); });
   $('kpis').innerHTML = '<div class="sk" style="height:118px"></div>'.repeat(4); $('p-body').innerHTML = $('l-body').innerHTML = $('f-body').innerHTML = '<div class="sk" style="height:320px"></div>';
   $('v-login').hidden = true; $('v-app').hidden = false; go(location.hash.slice(1));

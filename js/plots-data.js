@@ -123,7 +123,7 @@
     lines.push('', 'Please share the details and a time for a site visit.');
     return lines.join('\n');
   }
-  function waUrl(text) { return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text); }
+  function waUrl(text) { return 'https://wa.me/' + (window.SKD_CMS ? window.SKD_CMS.wa() : WA_NUMBER) + '?text=' + encodeURIComponent(text); }
 
   window.SKDPlots = {
     LIVE: LIVE, KEY: KEY, SEED: SEED, WA_NUMBER: WA_NUMBER,

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="css/admin.css?v=3">
+<link rel="stylesheet" href="css/admin.css?v=4">
 </head>
 <body>
 
@@ -37,6 +37,7 @@
       <button data-go="plots"><i data-i="map"></i>Plots</button>
       <button data-go="enquiries"><i data-i="chat"></i>Enquiries<span class="n hot" id="n-new" hidden></span></button>
       <button data-go="followups"><i data-i="cal"></i>Follow-ups<span class="n" id="n-due" hidden></span></button>
+      <button data-go="website" id="nav-web" hidden><i data-i="globe"></i>Website</button>
       <button data-go="team" id="nav-team" hidden><i data-i="users"></i>Team</button>
     </nav>
     <button class="me" data-me><span class="ava" data-my-ava></span><span class="t"><b id="my-role"></b><span class="x" id="who"></span></span><i data-i="updown"></i></button>
@@ -103,6 +104,14 @@
       <section data-view="followups" hidden>
         <div class="hd"><h1>Follow-Ups</h1></div>
         <div id="f-body"></div>
+      </section>
+
+      <section data-view="website" hidden>
+        <div class="hd"><h1>Website</h1><select id="w-page" class="wsel" aria-label="Page"></select>
+          <div class="seg dk" role="group" aria-label="Screen size"><button data-wsize="desk" aria-label="Computer view" aria-pressed="true"><i data-i="desk"></i></button><button data-wsize="phone" aria-label="Phone view" aria-pressed="false"><i data-i="phone"></i></button></div>
+          <span class="sp"></span><a class="b sec" id="w-open" target="_blank" rel="noopener"><i data-i="ext"></i>Live page</a><button class="b pri" id="w-pub" disabled>Publish</button></div>
+        <div class="note" id="w-setup" hidden><i data-i="info"></i><div><b>One setup step is left.</b> Run <b>cms.sql</b> once in the Supabase SQL Editor, then reload this page. Until then you can look around, but changes cannot be published.</div></div>
+        <div class="web"><div class="card wfr" id="w-box"><iframe id="w-frame" title="Website page"></iframe></div><aside class="card wpn" id="w-panel" aria-live="polite"></aside></div>
       </section>
 
       <section data-view="team" hidden>
@@ -217,7 +226,7 @@
 <div id="tip" hidden></div>
 
 <script src="js/config.js?v=3"></script>
-<script src="js/plots-data.js?v=1"></script>
-<script type="module" src="js/admin.js?v=4"></script>
+<script src="js/plots-data.js?v=2"></script>
+<script type="module" src="js/admin.js?v=5"></script>
 </body>
 </html>
