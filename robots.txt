@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://skdindia.com/sitemap.xml
+Sitemap: https://www.skdindia.com/sitemap.xml
