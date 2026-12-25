@@ -36,8 +36,8 @@
       byNode.set(el, [add({ kind: 'photo', key: 'i:' + h, el: el, orig: src, last: src }), add({ kind: 'alt', key: 'a:' + h, el: el, orig: alt, last: alt })]);
     });
     document.querySelectorAll('a[href]').forEach(function (el) {
-      var raw = el.getAttribute('href'), href = raw.replace(/^\/(?=[a-z])/, '');
-      byNode.set(el, add({ kind: 'link', key: 'l:' + hash(href + '|' + clean(el.textContent)), el: el, orig: href, slash: raw !== href ? '/' : '', last: raw }));
+      var raw = el.getAttribute('href'), href = raw.replace(/^\/(?=[?#]|$)/, 'index.html').replace(/^\/([a-z0-9-]+)(?=[?#]|$)/, '$1.html').replace(/^\/(?=[a-z])/, ''); // Netlify shortens about.html to /about
+      byNode.set(el, add({ kind: 'link', key: 'l:' + hash(href + '|' + clean(el.textContent)), el: el, orig: href, slash: raw.charAt(0) === '/' ? '/' : '', raw: raw, last: raw }));
     });
     var d = document.querySelector('meta[name=description]');
     items.push({ kind: 'title', key: 'm:title', page: page, id: page + '|m:title', orig: document.title });
@@ -77,7 +77,7 @@
         it.el.onerror = out === it.orig ? null : function () { it.el.onerror = null; it.el.src = it.last = it.orig; };
         it.el.src = it.last = out;
       } else if (it.kind === 'alt') { out = has ? v : it.orig; if (it.last !== out) it.el.alt = it.last = out;
-      } else if (it.kind === 'link') { out = has && okLink(v) ? v : it.orig; out = fix(out); if (/^[a-z0-9-]+\.html/.test(out)) out = it.slash + out; if (it.last === out || it.el.getAttribute('href') !== it.last) return; it.el.setAttribute('href', it.last = out);
+      } else if (it.kind === 'link') { out = has && okLink(v) ? v : it.orig; out = out === it.orig ? fix(it.raw) : fix(out); if (out !== it.raw && /^[a-z0-9-]+\.html/.test(out)) out = it.slash + out; if (it.last === out || it.el.getAttribute('href') !== it.last) return; it.el.setAttribute('href', it.last = out);
       } else if (it.kind === 'title') { document.title = has && v ? v : it.orig;
       } else if (it.kind === 'desc') it.el.content = has && v ? v : it.orig;
     });

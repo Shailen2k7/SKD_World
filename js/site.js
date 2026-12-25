@@ -22,10 +22,11 @@
   }
 
   // mark current page in nav
-  var here = location.pathname.split('/').pop() || 'index.html';
+  // (Netlify shortens about.html to /about, so compare the names without .html)
+  var name = function (u) { return (u || '').split(/[?#]/)[0].split('/').pop().replace(/\.html$/, '') || 'index'; };
+  var here = name(location.pathname);
   document.querySelectorAll('.nav a, .mobile-nav a').forEach(function (a) {
-    var target = a.getAttribute('href');
-    if (target === here || (a.dataset.match || '').split(' ').indexOf(here) > -1) a.classList.add('active');
+    if (name(a.getAttribute('href')) === here || (a.dataset.match || '').split(' ').map(name).indexOf(here) > -1 && a.dataset.match) a.classList.add('active');
   });
 
   // reveal on scroll
@@ -152,6 +153,13 @@
   window.SKD_waButtons = function (root) { (root || document).querySelectorAll('a.btn[href*="wa.me"]').forEach(waButton); };
   window.SKD_waButtons();
   new MutationObserver(function (m) { m.forEach(function (r) { r.addedNodes.forEach(function (n) { if (n.nodeType === 1) { if (n.matches && n.matches('a.btn[href*="wa.me"]')) waButton(n); else if (n.querySelectorAll) window.SKD_waButtons(n); } }); }); }).observe(document.body, { childList: true, subtree: true });
+
+  // Christmas touches (js/festive.js): on until the end of 1 January 2027, India time, then off by itself.
+  // Add ?festive=1 to a page address to see them at any time.
+  if ((Date.now() < Date.parse('2027-01-02T00:00:00+05:30') || /[?&]festive=1\b/.test(location.search)) && !/[?&]cms=1\b/.test(location.search)) {
+    var me = document.querySelector('script[src*="js/site.js"]'), fx = document.createElement('script');
+    fx.src = me.getAttribute('src').split('js/site.js')[0] + 'js/festive.js?v=1'; document.body.appendChild(fx);
+  }
 
   var y = document.querySelector('[data-year]'); if (y) y.textContent = new Date().getFullYear();
 })();
