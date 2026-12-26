@@ -1,4 +1,26 @@
 // SKD Group — shared behaviour (header, mobile menu, reveal, hero video)
+
+// Google Tag Manager (visit measurement). Runs only on the real website: not in the CRM, the website
+// editor (?cms=1) or on a test copy. Add ?gtm=1 to a page address to test it elsewhere.
+// Advertising use is off; visitors in Europe and the UK are measured without cookies.
+(function (w, d, id) {
+  if (/[?&]cms=1\b/.test(location.search)) return;
+  if (!/(^|\.)skdindia\.com$/.test(location.hostname) && !/[?&]gtm=1\b/.test(location.search)) return;
+  w.dataLayer = w.dataLayer || [];
+  function gtag() { w.dataLayer.push(arguments); }
+  w.gtag = w.gtag || gtag;
+  gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  gtag('consent', 'default', {
+    analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH']
+  });
+  gtag('js', new Date());
+  w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+  var s = d.createElement('script'); s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtm.js?id=' + id;
+  d.head.appendChild(s);
+})(window, document, 'GTM-KGWZGB9D');
+
 (function () {
   var header = document.querySelector('.site-header');
   var startsLight = header && header.classList.contains('light');
