@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="css/admin.css?v=4">
+<link rel="stylesheet" href="css/admin.css?v=5">
 </head>
 <body>
 
@@ -37,6 +37,7 @@
       <button data-go="plots"><i data-i="map"></i>Plots</button>
       <button data-go="enquiries"><i data-i="chat"></i>Enquiries<span class="n hot" id="n-new" hidden></span></button>
       <button data-go="followups"><i data-i="cal"></i>Follow-ups<span class="n" id="n-due" hidden></span></button>
+      <button data-go="blog"><i data-i="pen"></i>Blog</button>
       <button data-go="website" id="nav-web" hidden><i data-i="globe"></i>Website</button>
       <button data-go="team" id="nav-team" hidden><i data-i="users"></i>Team</button>
     </nav>
@@ -104,6 +105,52 @@
       <section data-view="followups" hidden>
         <div class="hd"><h1>Follow-Ups</h1></div>
         <div id="f-body"></div>
+      </section>
+
+      <section data-view="blog" hidden>
+        <div id="bg-list">
+          <div class="hd"><h1>Blog</h1><span class="sp"></span><a class="b sec" href="blog.html" target="_blank" rel="noopener"><i data-i="ext"></i>View blog</a><button class="b pri" data-bnew><i data-i="plus"></i>New post</button></div>
+          <div class="note" id="bg-setup" hidden><i data-i="info"></i><div><b>One setup step is left.</b> Run <b>blog.sql</b> once in the Supabase SQL Editor, then reload this page.</div></div>
+          <div class="note" id="bg-old" hidden><i data-i="info"></i><div style="flex:1" id="bg-old-t"></div><button type="button" class="lnk" id="bg-old-y">Bring it back</button><button type="button" class="lnk" id="bg-old-n">Discard</button></div>
+          <div class="tabs" role="tablist" id="bg-tabs"></div>
+          <div class="tools"><label class="q"><i data-i="search"></i><input type="search" id="bg-q" placeholder="Search posts" aria-label="Search posts"></label><select id="bg-cat" aria-label="Topic"></select></div>
+          <div id="bg-rows"></div>
+        </div>
+        <div id="bg-ed" hidden>
+          <div class="hd bg-hd"><button type="button" class="ib" id="bg-back" aria-label="Back to all posts"><i data-i="left"></i></button><span id="bg-state"></span><span class="sp"></span><button type="button" class="b sec" id="bg-view"><i data-i="eye"></i>Preview</button><button type="button" class="b sec" id="bg-save">Save draft</button><button type="button" class="b pri" id="bg-pub">Publish</button><button type="button" class="ib" id="bg-more" aria-label="More actions"><i data-i="dots"></i></button></div>
+          <form class="bg-g" id="bg-form" novalidate autocomplete="off">
+            <div class="card bg-w">
+              <div class="bg-tools" id="bg-tools" role="toolbar" aria-label="Formatting"><button type="button" data-tool="h2" aria-label="Heading" title="Heading">Heading</button><button type="button" data-tool="h3" aria-label="Small heading" title="Small heading">Small heading</button><hr><button type="button" data-tool="b" aria-label="Bold" title="Bold"><b>B</b></button><button type="button" data-tool="i" aria-label="Italic" title="Italic"><em>I</em></button><button type="button" data-tool="link" aria-label="Link" title="Link"><i data-i="copy"></i></button><hr><button type="button" data-tool="ul" aria-label="List" title="List"><i data-i="ul"></i></button><button type="button" data-tool="ol" aria-label="Numbered list" title="Numbered list"><i data-i="ol"></i></button><button type="button" data-tool="quote" aria-label="Quote" title="Quote"><i data-i="quote"></i></button><button type="button" data-tool="note" aria-label="Tip box" title="Tip box"><i data-i="bulb"></i></button><hr><button type="button" data-tool="img" aria-label="Add photo" title="Add photo"><i data-i="photo"></i></button><button type="button" data-tool="video" aria-label="Add YouTube video" title="Add YouTube video"><i data-i="play"></i></button><button type="button" data-tool="hr" aria-label="Dividing line" title="Dividing line"><i data-i="line"></i></button><hr><button type="button" data-tool="undo" aria-label="Undo" title="Undo"><i data-i="back"></i></button><button type="button" data-tool="redo" aria-label="Redo" title="Redo"><i data-i="fwd"></i></button></div><input type="file" id="bg-img" accept="image/jpeg,image/png,image/webp" multiple hidden>
+              <div class="bg-in">
+                <textarea name="title" rows="1" maxlength="160" placeholder="Title of your post" aria-label="Title"></textarea>
+                <div id="bg-body" class="bg-b" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Text of the post" data-ph="Write here, or paste from Word or Google Docs" spellcheck="true"></div>
+              </div>
+              <div class="bg-n sub" id="bg-count"></div>
+            </div>
+            <aside class="bg-s" id="bg-side">
+              <div class="card pad">
+                <h2>Cover Photo</h2>
+                <label class="bg-c" id="bg-cover"><span id="bg-cover-p"></span><span class="t"><b id="bg-cover-t"></b><span class="sub" id="bg-cover-s">Wide shape, about 1600 × 800</span></span><input type="file" id="bg-cover-f" accept="image/jpeg,image/png,image/webp" hidden></label><input type="hidden" name="cover_url">
+                <label class="f" id="bg-alt-w"><span>What the photo shows</span><input name="cover_alt" maxlength="250"></label><label class="tick" id="bg-art-w"><input class="ck" type="checkbox" name="cover_art"> Computer-made picture <span class="sub">(marked "Artist's impression")</span></label><button type="button" class="lnk" id="bg-cover-x">Remove photo</button>
+              </div>
+              <div class="card pad">
+                <h2>Details</h2>
+                <label class="f"><span>Summary <em id="bg-ex-n"></em></span><textarea name="excerpt" maxlength="400" rows="3" placeholder="One or two lines shown on the blog page and in Google"></textarea></label>
+                <label class="f"><span>Topic</span><input name="category" maxlength="40" list="bg-cats" placeholder="Choose one or type a new one"></label><datalist id="bg-cats"></datalist>
+                <label class="f"><span>Written by</span><input name="author" maxlength="80" list="bg-authors"></label><datalist id="bg-authors"></datalist>
+                <label class="f" id="bg-when"><span id="bg-when-t"></span><input name="published_at" type="datetime-local"><span class="sub" id="bg-when-h">Empty means straight away. A later time publishes it by itself.</span></label>
+                <label class="tick" id="bg-top-w"><input class="ck" type="checkbox" name="featured"> Show as the main story</label>
+              </div>
+              <div class="card pad">
+                <h2>On Google</h2>
+                <div class="bg-gp" id="bg-g" aria-hidden="true"></div>
+                <label class="f"><span>Web address</span><input name="slug" maxlength="90" spellcheck="false"><span class="sub" id="bg-slug-h"></span></label>
+                <label class="f"><span>Google title <em>(optional)</em></span><input name="seo_title" maxlength="160" placeholder="Same as the title"></label>
+                <label class="f"><span>Google description <em>(optional)</em></span><textarea name="seo_desc" maxlength="400" rows="2" placeholder="Same as the summary"></textarea></label>
+              </div>
+            </aside>
+          </form>
+        </div>
       </section>
 
       <section data-view="website" hidden>
@@ -227,6 +274,7 @@
 
 <script src="js/config.js?v=3"></script>
 <script src="js/plots-data.js?v=2"></script>
-<script type="module" src="js/admin.js?v=5"></script>
+<script src="js/blog-core.js?v=1"></script>
+<script type="module" src="js/admin.js?v=6"></script>
 </body>
 </html>

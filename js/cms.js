@@ -40,7 +40,7 @@
       byNode.set(el, add({ kind: 'link', key: 'l:' + hash(href + '|' + clean(el.textContent)), el: el, orig: href, slash: raw.charAt(0) === '/' ? '/' : '', raw: raw, last: raw }));
     });
     var d = document.querySelector('meta[name=description]');
-    items.push({ kind: 'title', key: 'm:title', page: page, id: page + '|m:title', orig: document.title });
+    items.push({ kind: 'title', key: 'm:title', page: page, id: page + '|m:title', orig: document.title, last: document.title });
     if (d) items.push({ kind: 'desc', key: 'm:desc', page: page, id: page + '|m:desc', el: d, orig: d.content });
   }
 
@@ -78,7 +78,7 @@
         it.el.src = it.last = out;
       } else if (it.kind === 'alt') { out = has ? v : it.orig; if (it.last !== out) it.el.alt = it.last = out;
       } else if (it.kind === 'link') { out = has && okLink(v) ? v : it.orig; out = out === it.orig ? fix(it.raw) : fix(out); if (out !== it.raw && /^[a-z0-9-]+\.html/.test(out)) out = it.slash + out; if (it.last === out || it.el.getAttribute('href') !== it.last) return; it.el.setAttribute('href', it.last = out);
-      } else if (it.kind === 'title') { document.title = has && v ? v : it.orig;
+      } else if (it.kind === 'title') { out = has && v ? v : it.orig; if (it.last !== out) document.title = it.last = out; // a blog article sets its own title
       } else if (it.kind === 'desc') it.el.content = has && v ? v : it.orig;
     });
     if (detail('whatsapp', PHONE) !== PHONE) document.querySelectorAll('a[href*="wa.me/' + PHONE + '"]').forEach(function (a) { a.href = fix(a.getAttribute('href')); }); // links added by the page itself

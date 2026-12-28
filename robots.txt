@@ -3,3 +3,4 @@ Allow: /
 Disallow: /admin.html
 
 Sitemap: https://www.skdindia.com/sitemap.xml
+Sitemap: https://www.skdindia.com/blog-sitemap.xml

@@ -1,5 +1,6 @@
 /* SKD Group CRM: dashboard, plots, enquiries, follow-ups, team. Used only by admin.html.
    Live mode uses Supabase (schema.sql + crm.sql + team.sql). Demo mode keeps everything in this browser. */
+import { initBlog, liveBlog, demoBlog } from './admin-blog.js?v=1';
 const D = window.SKDPlots, F = D.fmt, cfg = window.SKD_CONFIG || {};
 const $ = (id) => document.getElementById(id);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -21,6 +22,8 @@ const PATHS = {
   map: '<path d="m9 4-6 2.5v14L9 18l6 2.5 6-2.5V4l-6 2.5zM9 4v14M15 6.5v14"/>',
   chat: '<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5z"/>',
   cal: '<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 2.5V7M16 2.5V7M9 15.5l2 2 4-4"/>',
+  pen: '<path d="M4 5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM8 8.5h8M8 12h8M8 15.5h4"/>', left: '<path d="M15 5l-7 7 7 7"/>', ul: '<path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.1M4 12h.1M4 18h.1" stroke-width="3"/>', ol: '<path d="M10 6h11M10 12h11M10 18h11M3.5 4.5 5 4v4.5M3.5 15.5c2-1.3 3 .4 1.8 1.6L3.5 19H6"/>',
+  quote: '<path d="M10 7H5v6h5zM10 13c0 2-1.5 4-4 4.5M20 7h-5v6h5zM20 13c0 2-1.5 4-4 4.5"/>', bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.7c.8.7 1.3 1.4 1.3 2.3h5c0-.9.5-1.6 1.3-2.3A6 6 0 0 0 12 3z"/>', photo: '<rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="8.5" cy="10" r="1.7"/><path d="m4 18 5.5-5 4 3.5 3-2.5 4.5 4"/>', play: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9v6l5-3z"/>', line: '<path d="M4 12h16M7 6h10M7 18h10" /> ', fwd: '<path d="m15 5 5 5-5 5M20 10H9a5 5 0 0 0 0 10h3"/>',
   users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.5a6.5 6.5 0 0 1 3 5.5"/>',
   updown: '<path d="m8 9 4-4 4 4M8 15l4 4 4-4"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>', plus: '<path d="M12 5v14M5 12h14"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/>', desk: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/>', phone: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>', img: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4 18 5.5-5 3.5 3 3-2.5 4.5 4"/>', back: '<path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>',
@@ -117,7 +120,8 @@ function demoApi() {
         db.web = db.web.slice(0, 40); localStorage.setItem('skd-cms-demo', JSON.stringify(r)); save(); },
       async upload(file) { const b = await compress(file, 1000, 'image/jpeg', 0.75); return new Promise((ok) => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(b); }); },
     },
-    reset() { localStorage.removeItem(KEY); localStorage.removeItem(D.KEY); },
+    blog: demoBlog(),
+    reset() { localStorage.removeItem('skd-blog-demo'); localStorage.removeItem(KEY); localStorage.removeItem(D.KEY); },
   };
 }
 
@@ -177,6 +181,7 @@ function liveApi(sb) {
         return sb.storage.from('site-photos').getPublicUrl(path).data.publicUrl;
       },
     },
+    blog: liveBlog(sb),
     async addNote(lead_id, kind, body) { ok(await sb.from('lead_notes').insert({ lead_id, kind, body })); },
   };
 }
@@ -212,12 +217,13 @@ async function refresh(quiet) {
 function render() { if (!LOADED) return; fillFilters(); renderDash(); renderPlots(); renderLeads(); renderFollow(); }
 
 function go(v) {
-  if (!['dashboard', 'plots', 'enquiries', 'followups', 'website', 'team'].includes(v) || ((v === 'team' || v === 'website') && ROLE !== 'owner')) v = 'dashboard';
+  if (!['dashboard', 'plots', 'enquiries', 'followups', 'blog', 'website', 'team'].includes(v) || ((v === 'team' || v === 'website') && ROLE !== 'owner')) v = 'dashboard';
   view = v;
   $$('[data-view]').forEach((s) => { s.hidden = s.dataset.view !== v; });
   $$('.nav [data-go]').forEach((b) => (b.dataset.go === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
   if (v === 'team') loadTeam();
   if (v === 'website') openWeb();
+  if (v === 'blog') BLOG.open();
   if (location.hash.slice(1) !== v) history.pushState(null, '', '#' + v);
   $('bulk').hidden = v !== 'plots' || !sel.size;
   window.scrollTo(0, 0);
@@ -641,8 +647,8 @@ document.addEventListener('click', async (e) => {
   else if ((b = t('[data-kpi]'))) { const [v, tab] = b.dataset.kpi.split(':'); if (v === 'plots') { resetFilters('p'); pTab = tab; } if (v === 'enquiries') { resetFilters('l'); lTab = tab; lLay = 'list'; } render(); go(v); }
   else if ((b = t('[data-clear]'))) { resetFilters(b.dataset.clear); render(); }
   else if (t('[data-cmd]')) openCmd();
-  else if ((b = t('[data-me]'))) menu(b, [['key', 'Change password', ownPassword], ['ext', 'View website', '/'], null, D.LIVE ? ['out', 'Sign out', () => api.signOut()] : ['del', 'Reset demo', async () => { if (await ask('Reset the demo?', 'Your demo changes in this browser will be lost.', 'Reset', true)) { api.reset(); location.reload(); } }, 'red']]);
-  else if ((b = t('#b-new'))) menu(b, [['map', 'Add plot', () => openPlot()], ['chat', 'Add enquiry', () => { if (!needSetup()) openLead(); }], ROLE === 'owner' && ['users', 'Add team member', addPerson]]);
+  else if ((b = t('[data-me]'))) menu(b, [phone.matches && ROLE === 'owner' && ['users', 'Team', () => go('team')], ['key', 'Change password', ownPassword], ['ext', 'View website', '/'], null, D.LIVE ? ['out', 'Sign out', () => api.signOut()] : ['del', 'Reset demo', async () => { if (await ask('Reset the demo?', 'Your demo changes in this browser will be lost.', 'Reset', true)) { api.reset(); location.reload(); } }, 'red']]);
+  else if ((b = t('#b-new'))) menu(b, [['map', 'Add plot', () => openPlot()], ['chat', 'Add enquiry', () => { if (!needSetup()) openLead(); }], ['pen', 'Write blog post', () => BLOG.create()], ROLE === 'owner' && ['users', 'Add team member', addPerson]]);
   else if (t('[data-add-plot]')) openPlot();
   else if (t('[data-add-lead]')) { if (!needSetup()) openLead(); }
   else if ((b = t('[data-pmenu]'))) plotMenu(plotById(b.dataset.pmenu), b);
@@ -687,7 +693,7 @@ bd.addEventListener('dragend', () => { dragId = null; $$('.col.over').forEach((x
 bd.addEventListener('drop', (e) => { const c = e.target.closest('[data-col]'); if (c && dragId) { e.preventDefault(); setStage(leadById(dragId), c.dataset.col); } });
 
 /* ---------- team ---------- */
-$('t-roles').innerHTML = [['Add, edit and sell plots', 1], ['Work on enquiries, notes and follow-ups', 1], ['See owner names, phones and prices', 1], ['Import and export lists', 1], ['Change website text and photos', 0], ['Add and remove people', 0], ['Set a new password for someone', 0]].map(([n, m]) => `<tr><td>${n}</td><td>${ic('check')}<span style="position:absolute;opacity:0">Yes</span></td><td>${m ? ic('check') + '<span style="position:absolute;opacity:0">Yes</span>' : '<span class="sub">No</span>'}</td></tr>`).join('');
+$('t-roles').innerHTML = [['Add, edit and sell plots', 1], ['Work on enquiries, notes and follow-ups', 1], ['See owner names, phones and prices', 1], ['Import and export lists', 1], ['Write blog drafts', 1], ['Publish and delete blog posts', 0], ['Change website text and photos', 0], ['Add and remove people', 0], ['Set a new password for someone', 0]].map(([n, m]) => `<tr><td>${n}</td><td>${ic('check')}<span style="position:absolute;opacity:0">Yes</span></td><td>${m ? ic('check') + '<span style="position:absolute;opacity:0">Yes</span>' : '<span class="sub">No</span>'}</td></tr>`).join('');
 async function loadTeam() {
   $('t-setup').hidden = true;
   try {
@@ -716,7 +722,7 @@ function personMenu(email, btn) {
 }
 
 /* ---------- website editor ---------- */
-const WPAGES = [['index.html', 'Home'], ['yamuna-expressway.html', 'Yamuna Expressway'], ['dholera.html', 'Dholera'], ['anandvan.html', 'SKD Anandvan'], ['plots.html', 'Available plots'], ['about.html', 'About us'], ['contact.html', 'Contact us'], ['privacy.html', 'Privacy Policy'], ['terms-of-use.html', 'Terms of Use'], ['terms.html', 'Terms and Conditions'], ['cookies.html', 'Cookie Policy'], ['disclaimer.html', 'Disclaimer']];
+const WPAGES = [['index.html', 'Home'], ['yamuna-expressway.html', 'Yamuna Expressway'], ['dholera.html', 'Dholera'], ['anandvan.html', 'SKD Anandvan'], ['plots.html', 'Available plots'], ['blog.html', 'Blog'], ['about.html', 'About us'], ['contact.html', 'Contact us'], ['privacy.html', 'Privacy Policy'], ['terms-of-use.html', 'Terms of Use'], ['terms.html', 'Terms and Conditions'], ['cookies.html', 'Cookie Policy'], ['disclaimer.html', 'Disclaimer']];
 const pageName = (p) => (p === '*' ? 'All pages' : (WPAGES.find((x) => x[0] === p) || [0, p])[1]);
 const W = { page: 'index.html', size: 'desk', saved: {}, draft: {}, files: {}, hist: [], ok: false, started: false, cms: null, pick: null };
 const wf = $('w-frame'), wp = $('w-panel');
@@ -781,7 +787,7 @@ function picked(f) {
   if (!f) return homePanel();
   W.pick = f; wp.classList.add('on'); wp.scrollTop = 0;
   const head = (t, s = '') => `<div class="ch"><h2>${esc(t)}</h2><button type="button" class="ib" style="margin:-6px -6px -6px auto" data-wdo="home" aria-label="Close">${ic('x')}</button></div>${s ? `<p class="sub" style="margin:-6px 0 14px">${esc(s)}</p>` : ''}`;
-  if (f.none) { wp.innerHTML = `<div class="wb">${head(...NONE[f.none])}${f.none === 'auto' && W.page === 'plots.html' ? '<button type="button" class="b sec" data-go="plots">Open Plots</button>' : ''}</div>`; return; }
+  if (f.none) { wp.innerHTML = `<div class="wb">${head(...(f.none === 'auto' && W.page === 'blog.html' ? ['This part fills itself in', 'Articles come from Blog. Write and change them there.'] : NONE[f.none]))}${f.none === 'auto' && W.page === 'blog.html' ? '<button type="button" class="b sec" data-go="blog">Open Blog</button>' : ''}${f.none === 'auto' && W.page === 'plots.html' ? '<button type="button" class="b sec" data-go="plots">Open Plots</button>' : ''}</div>`; return; }
   const first = f.texts[0] || f.photo || f.link, uses = first ? W.cms.count(first.id) : 1;
   const note = first && first.page === '*' ? 'This is at the top or bottom of every page, so it changes on all of them.' : uses > 1 && !(f.texts.length > 1) ? `This is used ${uses} times on this page. All of them change.` : '';
   const seenT = new Set(), T = f.texts.filter((t) => !seenT.has(t.id) && seenT.add(t.id));
@@ -913,6 +919,9 @@ $('csv-file').addEventListener('change', async (e) => {
   for (const [id, o] of upd) try { await api.patchPlot(id, o); n++; } catch (err) { console.error(o.plot_no, err); }
   toast(`${n} of ${adds.length + upd.length} plots imported`, n < adds.length + upd.length); refresh();
 });
+
+/* ---------- blog ---------- */
+const BLOG = initBlog({ $, $$, ic, toast, fail, ask, menu, form, tabs, empty, when, day, iso, go, phone, cut, copy: copyText, api: () => api.blog, role: () => ROLE, view: () => view });
 
 /* ---------- start ---------- */
 async function enterApp() {

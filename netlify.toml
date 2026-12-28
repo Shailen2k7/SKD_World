@@ -76,6 +76,18 @@
   status = 404
   force = true
 
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# Blog: every article is shown by article.html at /blog/name-of-the-article
+[[redirects]]
+  from = "/blog/*"
+  to = "/article.html"
+  status = 200
+
 # Old site paths → new pages
 [[redirects]]
   from = "/home"
