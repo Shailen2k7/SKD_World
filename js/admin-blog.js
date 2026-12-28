@@ -183,14 +183,14 @@ export function initBlog(H) {
     $('bg-state').innerHTML = chip(cur) + `<span class="sub">${uploading ? 'Uploading photo…' : dirty ? 'Not saved yet' : cur.id ? 'Saved' : ''}</span>`;
     sv.hidden = s !== 'draft'; sv.className = 'b ' + (owner() ? 'sec' : 'pri'); pub.hidden = !owner(); pub.textContent = s === 'draft' ? (later ? 'Schedule' : 'Publish') : 'Update'; pub.disabled = !!uploading || (s !== 'draft' && !dirty); sv.disabled = !!uploading || !dirty;
     $('bg-more').hidden = !cur.id; $('bg-top-w').hidden = $('bg-when').hidden = !owner(); $('bg-when-t').textContent = s === 'draft' ? 'Publish on' : s === 'planned' ? 'Goes live on' : 'Published on'; $('bg-when-h').hidden = s !== 'draft';
-    $('bg-slug-h').textContent = s === 'live' ? 'If you change this, links people already have will stop working.' : 'skdindia.com/blog/' + (E.slug.value || '…');
+    $('bg-slug-h').textContent = s === 'live' ? 'If you change this, links people already have will stop working.' : 'skdgroup.net/blog/' + (E.slug.value || '…');
   }
   function sync() { // things that follow the text
     if (autoSlug) E.slug.value = B.slugify(E.title.value) ? freeSlug(B.slugify(E.title.value), cur.id) : '';
     const c = collect(), w = B.plain(c.body), n = w ? w.split(' ').length : 0;
     $('bg-count').textContent = `${n} word${n === 1 ? '' : 's'} · ${c.minutes} min read`; ed.classList.toggle('mt0', !c.body.length);
     $('bg-ex-n').textContent = `${c.excerpt.length} of 160`; $('bg-ex-n').classList.toggle('late', c.excerpt.length > 160);
-    $('bg-g').innerHTML = `<span>skdindia.com › blog › ${esc(c.slug || '…')}</span><b>${esc(H.cut(c.seo_title || c.title || 'Title of your post', 60))}</b><p>${esc(H.cut(c.seo_desc || c.excerpt || w || 'The summary shows here.', 155))}</p>`;
+    $('bg-g').innerHTML = `<span>skdgroup.net › blog › ${esc(c.slug || '…')}</span><b>${esc(H.cut(c.seo_title || c.title || 'Title of your post', 60))}</b><p>${esc(H.cut(c.seo_desc || c.excerpt || w || 'The summary shows here.', 155))}</p>`;
   }
   const touched = () => { sync(); bar(); keep(); clearTimeout(histTimer); histTimer = setTimeout(record, 350); };
   function grow() { const t = E.title; t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }

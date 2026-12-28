@@ -54,6 +54,28 @@
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-store"
 
+# The old domain sends everyone to the same page on the new one
+[[redirects]]
+  from = "https://www.skdindia.com/*"
+  to = "https://www.skdgroup.net/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://skdindia.com/*"
+  to = "https://www.skdgroup.net/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "http://www.skdindia.com/*"
+  to = "https://www.skdgroup.net/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "http://skdindia.com/*"
+  to = "https://www.skdgroup.net/:splat"
+  status = 301
+  force = true
+
 # Setup files in the repo are not part of the website
 [[redirects]]
   from = "/DEPLOY.md"

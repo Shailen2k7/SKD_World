@@ -18,7 +18,8 @@ function inBody(html, id, inner, data) { // everything between the opening tag o
 }
 
 export default async (request, context) => {
-  const { pathname, origin, searchParams } = new URL(request.url);
+  const { pathname, origin, searchParams, search, hostname } = new URL(request.url);
+  if (/^(www\.)?skdindia\.com$/.test(hostname)) return new Response(null, { status: 301, headers: { location: B.SITE + pathname + search } }); // old domain
   if (pathname === '/blog-sitemap.xml') {
     const rows = await B.api(await settings(origin)).list(1000).catch(() => []);
     return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

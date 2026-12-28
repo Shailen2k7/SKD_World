@@ -1,6 +1,6 @@
 /* SKD Group CRM: dashboard, plots, enquiries, follow-ups, team. Used only by admin.html.
    Live mode uses Supabase (schema.sql + crm.sql + team.sql). Demo mode keeps everything in this browser. */
-import { initBlog, liveBlog, demoBlog } from './admin-blog.js?v=1';
+import { initBlog, liveBlog, demoBlog } from './admin-blog.js?v=2';
 const D = window.SKDPlots, F = D.fmt, cfg = window.SKD_CONFIG || {};
 const $ = (id) => document.getElementById(id);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];

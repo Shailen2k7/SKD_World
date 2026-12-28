@@ -5,7 +5,7 @@
 // Advertising use is off; visitors in Europe and the UK are measured without cookies.
 (function (w, d, id) {
   if (/[?&]cms=1\b/.test(location.search)) return;
-  if (!/(^|\.)skdindia\.com$/.test(location.hostname) && !/[?&]gtm=1\b/.test(location.search)) return;
+  if (!/(^|\.)(skdgroup\.net|skdindia\.com)$/.test(location.hostname) && !/[?&]gtm=1\b/.test(location.search)) return;
   w.dataLayer = w.dataLayer || [];
   function gtag() { w.dataLayer.push(arguments); }
   w.gtag = w.gtag || gtag;

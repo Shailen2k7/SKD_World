@@ -5,7 +5,7 @@
            {k:'video', id, cap}  {k:'hr'}      runs: [{t:text, b:1, i:1, u:link}] */
 (function (G) {
   'use strict';
-  var SITE = 'https://www.skdindia.com', WA = '919091010909';
+  var SITE = 'https://www.skdgroup.net', WA = '919091010909';
   var COLS = 'id,slug,title,excerpt,category,author,cover_url,cover_alt,cover_art,minutes,published_at,updated_at,featured';
   var esc = function (s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var img = function (u) { return /^(https:\/\/|assets\/|data:image\/(jpeg|png|webp);)/.test(u || '') ? u : ''; };
@@ -24,7 +24,7 @@
     return (c || []).map(function (r) {
       var h = esc(r.t).replace(/\n/g, '<br>'), u = link(r.u); if (!h) return '';
       if (r.i) h = '<em>' + h + '</em>'; if (r.b) h = '<strong>' + h + '</strong>';
-      if (u) { var out = /^https?:/i.test(u) && !/^https?:\/\/(www\.)?skdindia\.com(\/|$)/i.test(u); h = '<a href="' + esc(u) + '"' + (out ? ' target="_blank" rel="noopener"' : '') + '>' + h + '</a>'; }
+      if (u) { var out = /^https?:/i.test(u) && !/^https?:\/\/(www\.)?(skdgroup\.net|skdindia\.com)(\/|$)/i.test(u); h = '<a href="' + esc(u) + '"' + (out ? ' target="_blank" rel="noopener"' : '') + '>' + h + '</a>'; }
       return h;
     }).join('');
   }

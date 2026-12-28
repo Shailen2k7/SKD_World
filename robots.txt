@@ -2,5 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://www.skdindia.com/sitemap.xml
-Sitemap: https://www.skdindia.com/blog-sitemap.xml
+Sitemap: https://www.skdgroup.net/sitemap.xml
+Sitemap: https://www.skdgroup.net/blog-sitemap.xml
