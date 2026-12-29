@@ -26,21 +26,56 @@
   var startsLight = header && header.classList.contains('light');
   function onScroll() {
     if (!header || startsLight) return;
-    header.classList.toggle('solid', window.scrollY > 40);
+    header.classList.toggle('solid', window.scrollY > 40 || document.documentElement.classList.contains('menu-open'));
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // mobile menu
+  // mobile menu: icons, call and WhatsApp buttons are added here, so the links in the pages stay plain
   var btn = document.querySelector('.menu-btn');
   var mnav = document.querySelector('.mobile-nav');
   if (btn && mnav) {
-    btn.addEventListener('click', function () {
-      var open = mnav.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open);
-      btn.textContent = open ? '✕' : '☰';
-      if (header) header.classList.toggle('solid', open || window.scrollY > 40);
+    var ICON = {
+      'yamuna-expressway': '<path d="M8 3 4 21M16 3l4 18M12 4v3M12 11v3M12 18v3"/>',
+      dholera: '<path d="M3 21h18M5 21V8l6-4v17M11 10h8v11M8 10v.01M8 14v.01M15 14v.01M15 17.500v.01"/>',
+      anandvan: '<path d="M12 21v-8M12 16.500 9 14M12 3a5 5 0 0 0-4.600 7A4 4 0 0 0 8 17.500h8a4 4 0 0 0 .6-7.500A5 5 0 0 0 12 3z"/>',
+      plots: '<rect x="3.500" y="3.500" width="17" height="17" rx="2.500"/><path d="M3.500 10h17M11 10v10.500"/>',
+      blog: '<path d="M12 6.500C10 5 7 4.500 3.500 4.500v14c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2v-14C17 4.500 14 5 12 6.500zM12 6.500v14"/>',
+      about: '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M16 4.800a3.500 3.500 0 0 1 0 6.400M18.500 14.500a6.500 6.500 0 0 1 3 5.500"/>',
+      contact: '<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="m4 7.500 8 6 8-6"/>'
+    };
+    var links = mnav.querySelectorAll('a');
+    links.forEach(function (a, i) {
+      if (i === links.length - 1) { a.classList.add('m-cta'); return; } // "Book a site visit" is the main button
+      var key = (a.getAttribute('href') || '').split(/[?#]/)[0].split('/').pop().replace(/\.html$/, '');
+      if (ICON[key]) a.insertAdjacentHTML('afterbegin', '<span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICON[key] + '</svg></span>');
     });
+    var quick = document.createElement('div'); quick.className = 'm-quick'; quick.setAttribute('data-no-cms', '');
+    mnav.appendChild(quick);
+    btn.innerHTML = '<i></i><i></i><i></i>';
+    var root = document.documentElement;
+    var setMenu = function (open) {
+      if (open) { // copied each time, so a phone number changed in the CRM is used here too
+        quick.innerHTML = '';
+        [['.float .call', 'Call us', ''], ['.float .wa', 'WhatsApp', 'wa']].forEach(function (q) {
+          var from = document.querySelector(q[0]); if (!from) return;
+          var a = document.createElement('a'); a.href = from.getAttribute('href'); a.className = q[2];
+          a.innerHTML = from.innerHTML; a.appendChild(document.createTextNode(q[1])); quick.appendChild(a);
+        });
+        mnav.scrollTop = 0;
+      }
+      mnav.classList.toggle('open', open);
+      root.classList.toggle('menu-open', open);
+      btn.setAttribute('aria-expanded', open);
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      if (header) header.classList.toggle('solid', open || window.scrollY > 40);
+      [].forEach.call(document.body.children, function (el) { if (!el.contains(header) && el.tagName !== 'SCRIPT') el.inert = open; });
+    };
+    var isOpen = function () { return mnav.classList.contains('open'); };
+    btn.addEventListener('click', function () { setMenu(!isOpen()); });
+    mnav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { setMenu(false); btn.focus(); } });
+    window.addEventListener('resize', function () { if (isOpen() && window.innerWidth > 960) setMenu(false); });
   }
 
   // mark current page in nav
