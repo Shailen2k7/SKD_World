@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/video/anandvan-film-poster.jpg?v=2" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&amp;display=swap">
-<link rel="stylesheet" href="css/site.css?v=14">
+<link rel="stylesheet" href="css/site.css?v=16">
 <style>
 /* page: SKD Anandvan */
 .av-hero{width:100%;height:min(49.5vw,92vh);min-height:520px}
@@ -117,9 +117,6 @@
   .bsteps,.plan-facts{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
-  .av-hero{height:320px;min-height:0}
-  .av-hero video{object-position:0% 50%}
-  .av-hero+.stat-card-wrap{margin-top:20px}
   .sizes,.near,.pgrid,.bsteps{grid-template-columns:1fr}
   .life{grid-template-columns:1fr;grid-auto-rows:auto}
   .scene{min-height:220px}
@@ -133,6 +130,18 @@
   .size-card li b{text-align:left}
 }
 @media (max-width:640px){.sizes{grid-template-columns:minmax(0,1fr)}.size-card{padding:26px 22px}.size-card .top,.size-card .price{flex-wrap:wrap;gap:12px}}
+/* phones: the film has writing in it, so it is shown whole, under a white header, never cropped */
+@media (max-width:760px){
+  .hero.av-hero{display:block;height:auto;min-height:0;padding-top:76px;background:#fff;overflow:visible}
+  .hero.av-hero::after{display:none}
+  .hero.av-hero video{position:static;height:auto;aspect-ratio:16/9}
+  .hero.av-hero .hero-note{position:static;padding:10px 20px 0;background:none;font-size:12.5px;color:var(--ink-3);text-align:center}
+  .av-hero+.stat-card-wrap{margin-top:16px}
+  .site-header{color:var(--ink)}.site-header::before{opacity:1}
+  .site-header .brand .wm .wm-w{display:none}.site-header .brand .wm .wm-n{display:block}
+  .site-header .menu-btn{background:var(--peach)}
+  .xl{display:none}
+}
 </style>
 <script type="application/ld+json" data-seo>[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.skdgroup.net/"}, {"@type": "ListItem", "position": 2, "name": "SKD Anandvan", "item": "https://www.skdgroup.net/anandvan"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where exactly is SKD Anandvan?", "acceptedAnswer": {"@type": "Answer", "text": "At Anandpur village in the Dholera region of Gujarat, on Survey 41 and 48, 0.93 km from the Ahmedabad–Dholera Expressway."}}, {"@type": "Question", "name": "Is it inside the Dholera SIR?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is in a free zone outside the SIR town planning schemes, so your plot is not reshaped by a TP scheme."}}, {"@type": "Question", "name": "Why is the actual land smaller than the sale size?", "acceptedAnswer": {"@type": "Answer", "text": "The sale size includes your share of the roads, parks, clubhouse and temple. A 200 sq yd plot has 120 sq yd of actual land, and a 250 sq yd plot has 150 sq yd. Both are written on the layout."}}, {"@type": "Question", "name": "What approvals does the land have?", "acceptedAnswer": {"@type": "Answer", "text": "The land is NA approved, the NOC is received and the title is clear. We share copies before you pay anything."}}, {"@type": "Question", "name": "What is the price, and is there a payment plan?", "acceptedAnswer": {"@type": "Answer", "text": "Prices depend on the plot size and position. Call or WhatsApp us on +91 90910 10909 for the current price list."}}, {"@type": "Question", "name": "When can I build?", "acceptedAnswer": {"@type": "Answer", "text": "Ask us for the current development timeline on your visit. We will show you what is done and what comes next."}}]}]</script>
 <script type="application/ld+json" data-seo-page>[{"@context": "https://schema.org", "@type": "Place", "name": "SKD Anandvan", "description": "A 21.16-acre gated plotted township at Anandpur, Dholera, with 473 plots of 200, 250 and 300+ sq yd.", "url": "https://www.skdgroup.net/anandvan", "image": "https://www.skdgroup.net/assets/video/anandvan-film-poster.jpg", "address": {"@type": "PostalAddress", "streetAddress": "Anandpur", "addressLocality": "Dholera", "addressRegion": "Gujarat", "addressCountry": "IN"}}]</script>
@@ -174,7 +183,7 @@
 <!-- ===== HERO: SKD Anandvan 3D film ===== -->
 <section class="hero av-hero">
   <video data-bg autoplay muted loop playsinline preload="auto" poster="assets/video/anandvan-film-poster.jpg?v=2">
-    <source src="assets/video/anandvan-film-m.mp4?v=3" type="video/mp4" media="(max-width: 760px)">
+    <source src="assets/video/anandvan-film-m.mp4?v=4" type="video/mp4" media="(max-width: 760px)">
     <source src="assets/video/anandvan-film.mp4?v=3" type="video/mp4">
   </video>
   <h1 class="sr-only">SKD Anandvan, a gated plotted township at Anandpur, Dholera</h1>
@@ -435,6 +444,6 @@
 
 <script src="js/config.js?v=3"></script>
 <script src="js/cms.js?v=1"></script>
-<script src="js/site.js?v=9"></script>
+<script src="js/site.js?v=10"></script>
 </body>
 </html>

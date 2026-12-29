@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/video/dholera-3d-poster.jpg?v=2" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&amp;display=swap">
-<link rel="stylesheet" href="css/site.css?v=14">
+<link rel="stylesheet" href="css/site.css?v=16">
 <style>
 /* page: dholera */
 .dh-hero{height:90vh;min-height:640px}
@@ -110,9 +110,6 @@
   .bento{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
-  .dh-hero{height:400px;min-height:0}
-  .dh-hero video{object-position:60% 50%}
-  .dh-hero+.stat-card-wrap{margin-top:20px}
   .bento{grid-template-columns:1fr;grid-auto-rows:auto}
   .tile{min-height:240px}
   .tile.big,.tile.wide{grid-column:auto;grid-row:auto}
@@ -124,6 +121,18 @@
   .pair figure:last-child{transform:translateY(24px)}
   .amen{gap:12px}
   .amen figcaption{font-size:12.5px}
+}
+/* phones: the film has writing in it, so it is shown whole, under a white header, never cropped */
+@media (max-width:760px){
+  .hero.dh-hero{display:block;height:auto;min-height:0;padding-top:76px;background:#fff;overflow:visible}
+  .hero.dh-hero::after{display:none}
+  .hero.dh-hero video{position:static;height:auto;aspect-ratio:16/9}
+  .hero.dh-hero .hero-note{position:static;padding:10px 20px 0;background:none;font-size:12.5px;color:var(--ink-3);text-align:center}
+  .dh-hero+.stat-card-wrap{margin-top:16px}
+  .site-header{color:var(--ink)}.site-header::before{opacity:1}
+  .site-header .brand .wm .wm-w{display:none}.site-header .brand .wm .wm-n{display:block}
+  .site-header .menu-btn{background:var(--peach)}
+  .xl{display:none}
 }
 </style>
 <script type="application/ld+json" data-seo>{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.skdgroup.net/"}, {"@type": "ListItem", "position": 2, "name": "Why Dholera", "item": "https://www.skdgroup.net/dholera"}]}</script>
@@ -166,7 +175,7 @@
 <!-- ===== HERO: 3D flythrough ===== -->
 <section class="hero dh-hero">
   <video data-bg autoplay muted loop playsinline preload="auto" poster="assets/video/dholera-3d-poster.jpg?v=2">
-    <source src="assets/video/dholera-3d-m.mp4?v=3" type="video/mp4" media="(max-width: 760px)">
+    <source src="assets/video/dholera-3d-m.mp4?v=4" type="video/mp4" media="(max-width: 760px)">
     <source src="assets/video/dholera-3d.mp4?v=3" type="video/mp4">
   </video>
   <h1 class="sr-only">SKD Anandvan, Dholera: Dholera Is Being Built Before the City Arrives</h1>
@@ -395,6 +404,6 @@
 
 <script src="js/config.js?v=3"></script>
 <script src="js/cms.js?v=1"></script>
-<script src="js/site.js?v=9"></script>
+<script src="js/site.js?v=10"></script>
 </body>
 </html>

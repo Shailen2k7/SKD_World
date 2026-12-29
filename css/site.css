@@ -549,3 +549,8 @@ select:focus{outline:none;border-color:var(--saffron)}
   .home-hero .hero-note{bottom:76px}
   .home-hero:has(.xg) .hero-note{bottom:234px} /* Christmas: above Santa */
 }
+/* phones: on pages without a photo banner the Christmas lights would hang over the heading */
+@media (max-width:760px){body:not(:has(.hero,.page-hero.glass)) .xl{display:none}}
+/* short phones: keep the Christmas greeting above the banner text, never on it */
+@media (max-width:640px){.home-hero:has(.xg) .hero-content{padding-top:236px}}
+@media (max-width:640px){.page-hero.glass .wrap{padding-top:164px}}
